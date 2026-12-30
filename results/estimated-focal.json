@@ -1,0 +1,82 @@
+{
+  "experimentalOnly": true,
+  "assumptions": "One fixed fx = fy in processing pixels, centered principal point, no distortion, rigid square.",
+  "objective": "Per-corner 2D RMS in pixels. Refit rotation and translation for every view and focal candidate, including the nominal baseline.",
+  "width": 800,
+  "height": 450,
+  "baselineFx": 688,
+  "frames": 65,
+  "detected": 43,
+  "insetPx": 4,
+  "used": 37,
+  "gridPx": {
+    "min": 160,
+    "max": 1600,
+    "step": 8
+  },
+  "oneView": {
+    "algebraicPositiveFx": {
+      "p10": 267.0063,
+      "p50": 333.1023,
+      "p90": 416.1107
+    },
+    "nonpositiveOrUndefined": 3,
+    "profileFx": {
+      "p10": 184,
+      "p50": 328,
+      "p90": 432
+    },
+    "atGridLimit": 3
+  },
+  "temporalSplit": {
+    "policy": "First two thirds for fitting, final third for evaluation. Observations within one clip are correlated.",
+    "training": {
+      "count": 24,
+      "baselineRms": 0.9954,
+      "f": 400,
+      "rms": 0.6837
+    },
+    "heldOut": {
+      "count": 13,
+      "baselineRms": 0.8669,
+      "trainingFxRms": 0.179,
+      "nearestTrainingViewCornerRmsPx": {
+        "p10": 0.4003,
+        "p50": 0.7729,
+        "p90": 1.2778,
+        "max": 1.4448
+      }
+    }
+  },
+  "diagnosticOnly": {
+    "all": {
+      "baselineRms": 0.9522,
+      "f": 376,
+      "rms": 0.5582
+    },
+    "separateFitsSequentialThirds": [
+      {
+        "f": 464,
+        "rms": 0.937
+      },
+      {
+        "f": 344,
+        "rms": 0.1415
+      },
+      {
+        "f": 328,
+        "rms": 0.0968
+      }
+    ],
+    "reverseSplit": {
+      "lastTwoThirdsFx": 336,
+      "firstThirdBaselineRms": 1.1063,
+      "firstThirdLateFxRms": 0.9739
+    },
+    "heightBiasPx": {
+      "minusOneFx": 176,
+      "plusOneFx": 496
+    }
+  },
+  "limitations": "The same four corners determine the per-view pose and its residual. Lower error cannot verify focal length, distance, square dimensions, distortion or stability across new viewpoints. The height bias test changes measured vertical extent by ±1 px. Percentiles are descriptive, not confidence intervals."
+}

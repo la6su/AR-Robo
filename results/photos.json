@@ -1,0 +1,86 @@
+{
+  "basis": "AprilTag 3.4.5 regression detections. Same ID, centre within 4 px. Strict adds hamming <= 1 and margin >= 20, no pose gate.",
+  "rows": [
+    {
+      "file": "33369213973_9d9bb4cc96_c.jpg",
+      "q": 1,
+      "refine": false,
+      "references": 12,
+      "matched": 12,
+      "strict": 12,
+      "other": 0
+    },
+    {
+      "file": "33369213973_9d9bb4cc96_c.jpg",
+      "q": 1,
+      "refine": true,
+      "references": 12,
+      "matched": 12,
+      "strict": 12,
+      "other": 0
+    },
+    {
+      "file": "33369213973_9d9bb4cc96_c.jpg",
+      "q": 2,
+      "refine": true,
+      "references": 12,
+      "matched": 9,
+      "strict": 9,
+      "other": 0
+    },
+    {
+      "file": "34085369442_304b6bafd9_c.jpg",
+      "q": 1,
+      "refine": false,
+      "references": 25,
+      "matched": 25,
+      "strict": 25,
+      "other": 0
+    },
+    {
+      "file": "34085369442_304b6bafd9_c.jpg",
+      "q": 1,
+      "refine": true,
+      "references": 25,
+      "matched": 24,
+      "strict": 24,
+      "other": 0
+    },
+    {
+      "file": "34085369442_304b6bafd9_c.jpg",
+      "q": 2,
+      "refine": true,
+      "references": 25,
+      "matched": 18,
+      "strict": 18,
+      "other": 0
+    },
+    {
+      "file": "34139872896_defdb2f8d9_c.jpg",
+      "q": 1,
+      "refine": false,
+      "references": 10,
+      "matched": 10,
+      "strict": 10,
+      "other": 0
+    },
+    {
+      "file": "34139872896_defdb2f8d9_c.jpg",
+      "q": 1,
+      "refine": true,
+      "references": 10,
+      "matched": 10,
+      "strict": 10,
+      "other": 0
+    },
+    {
+      "file": "34139872896_defdb2f8d9_c.jpg",
+      "q": 2,
+      "refine": true,
+      "references": 10,
+      "matched": 7,
+      "strict": 7,
+      "other": 0
+    }
+  ]
+}

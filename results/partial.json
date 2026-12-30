@@ -1,0 +1,1352 @@
+{
+  "method": "Synthetic grayscale 640x480, f=550, 30 Hz, same AprilTag WASM results for both branches. Clock is extra matching time on attempts only, including first JIT and failures. Half-frame cases are ideal aligned squares. 16 inclined moving views with 18 masked frames each, asymmetric wavy midtone mask, tag sizes 112/160, blur and noise. Levels repeat four of those trajectories with mask intensities 35, 80, 145, 185, 225 plus a 9-level modulation. Partial error is for accepted edge matches before smoothing, corner error includes hidden corners. Visible includes fade. No physical camera.",
+  "node": "v26.13.1",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+  "partial": {
+    "clockMs": {
+      "n": 729,
+      "p50": 0.528,
+      "p95": 0.99,
+      "max": 9.197
+    },
+    "centerPx": {
+      "n": 720,
+      "p50": 0.108,
+      "p95": 0.288,
+      "max": 0.575
+    },
+    "cornersRmsPx": {
+      "n": 713,
+      "p50": 0.219,
+      "p95": 0.592,
+      "max": 1.005
+    }
+  },
+  "summary": {
+    "runs": 16,
+    "rawMisses": 288,
+    "matched": 288,
+    "baselineLosses": 16,
+    "newLosses": 0,
+    "baselineOpaque": 64,
+    "newOpaque": 288
+  },
+  "levels": [
+    {
+      "level": 35,
+      "misses": 72,
+      "matched": 54,
+      "losses": 1,
+      "maxPx": 0.283
+    },
+    {
+      "level": 80,
+      "misses": 72,
+      "matched": 72,
+      "losses": 0,
+      "maxPx": 0.348
+    },
+    {
+      "level": 145,
+      "misses": 72,
+      "matched": 72,
+      "losses": 0,
+      "maxPx": 0.351
+    },
+    {
+      "level": 185,
+      "misses": 72,
+      "matched": 72,
+      "losses": 0,
+      "maxPx": 0.342
+    },
+    {
+      "level": 225,
+      "misses": 72,
+      "matched": 67,
+      "losses": 1,
+      "maxPx": 0.359
+    }
+  ],
+  "oldEdge": {
+    "n": 40,
+    "misses": 7,
+    "decodedBestMs": 533.333,
+    "partialCenterPx": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "partialCornersRmsPx": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "baseline": {
+      "bestMs": 633.333,
+      "losses": 1,
+      "fullAlphaOnMiss": 4,
+      "allVisibleMissErrorPx": {
+        "n": 7,
+        "p50": 6.72,
+        "p95": 17.28,
+        "max": 17.28
+      },
+      "sameFramesErrorPx": {
+        "n": 7,
+        "p50": 6.72,
+        "p95": 17.28,
+        "max": 17.28
+      }
+    },
+    "experiment": {
+      "bestMs": 1300,
+      "losses": 0,
+      "fullAlphaOnMiss": 7,
+      "allVisibleMissErrorPx": {
+        "n": 7,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "sameFramesErrorPx": {
+        "n": 7,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      }
+    }
+  },
+  "boundaries": {
+    "right": {
+      "n": 40,
+      "misses": 22,
+      "decodedBestMs": 333.333,
+      "partialCenterPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "partialCornersRmsPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "baseline": {
+        "bestMs": 333.333,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        }
+      },
+      "experiment": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 22,
+        "allVisibleMissErrorPx": {
+          "n": 22,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    "left": {
+      "n": 40,
+      "misses": 22,
+      "decodedBestMs": 333.333,
+      "partialCenterPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "partialCornersRmsPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "baseline": {
+        "bestMs": 333.333,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        }
+      },
+      "experiment": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 22,
+        "allVisibleMissErrorPx": {
+          "n": 22,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    "top": {
+      "n": 40,
+      "misses": 22,
+      "decodedBestMs": 333.333,
+      "partialCenterPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "partialCornersRmsPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "baseline": {
+        "bestMs": 333.333,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        }
+      },
+      "experiment": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 22,
+        "allVisibleMissErrorPx": {
+          "n": 22,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    "bottom": {
+      "n": 40,
+      "misses": 22,
+      "decodedBestMs": 333.333,
+      "partialCenterPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "partialCornersRmsPx": {
+        "n": 22,
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "baseline": {
+        "bestMs": 333.333,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 17.665,
+          "p95": 29.068,
+          "max": 29.068
+        }
+      },
+      "experiment": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 22,
+        "allVisibleMissErrorPx": {
+          "n": 22,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "full": {
+    "n": 72,
+    "misses": 36,
+    "decodedBestMs": 566.667,
+    "partialCenterPx": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "partialCornersRmsPx": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    },
+    "baseline": {
+      "bestMs": 700,
+      "losses": 1,
+      "fullAlphaOnMiss": 4,
+      "allVisibleMissErrorPx": {
+        "n": 10,
+        "p50": 5.18,
+        "p95": 20.246,
+        "max": 20.246
+      },
+      "sameFramesErrorPx": {
+        "n": 10,
+        "p50": 5.18,
+        "p95": 20.246,
+        "max": 20.246
+      }
+    },
+    "experiment": {
+      "bestMs": 700,
+      "losses": 1,
+      "fullAlphaOnMiss": 4,
+      "allVisibleMissErrorPx": {
+        "n": 10,
+        "p50": 5.18,
+        "p95": 20.246,
+        "max": 20.246
+      },
+      "sameFramesErrorPx": {
+        "n": 10,
+        "p50": 5.18,
+        "p95": 20.246,
+        "max": 20.246
+      }
+    }
+  },
+  "rapid": [
+    {
+      "n": 40,
+      "misses": 0,
+      "decodedBestMs": 1300,
+      "partialCenterPx": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "partialCornersRmsPx": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "baseline": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 0,
+        "allVisibleMissErrorPx": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "sameFramesErrorPx": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        }
+      },
+      "experiment": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 0,
+        "allVisibleMissErrorPx": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "sameFramesErrorPx": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "n": 40,
+      "misses": 1,
+      "decodedBestMs": 733.333,
+      "partialCenterPx": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "partialCornersRmsPx": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "baseline": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 1,
+        "allVisibleMissErrorPx": {
+          "n": 1,
+          "p50": 26.464,
+          "p95": 26.464,
+          "max": 26.464
+        },
+        "sameFramesErrorPx": {
+          "n": 1,
+          "p50": 26.464,
+          "p95": 26.464,
+          "max": 26.464
+        }
+      },
+      "experiment": {
+        "bestMs": 1300,
+        "losses": 0,
+        "fullAlphaOnMiss": 1,
+        "allVisibleMissErrorPx": {
+          "n": 1,
+          "p50": 26.464,
+          "p95": 26.464,
+          "max": 26.464
+        },
+        "sameFramesErrorPx": {
+          "n": 1,
+          "p50": 26.464,
+          "p95": 26.464,
+          "max": 26.464
+        }
+      }
+    },
+    {
+      "n": 40,
+      "misses": 14,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "partialCornersRmsPx": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "baseline": {
+        "bestMs": 200,
+        "losses": 4,
+        "fullAlphaOnMiss": 5,
+        "allVisibleMissErrorPx": {
+          "n": 9,
+          "p50": 62.384,
+          "p95": 135.903,
+          "max": 135.903
+        },
+        "sameFramesErrorPx": {
+          "n": 9,
+          "p50": 62.384,
+          "p95": 135.903,
+          "max": 135.903
+        }
+      },
+      "experiment": {
+        "bestMs": 200,
+        "losses": 4,
+        "fullAlphaOnMiss": 5,
+        "allVisibleMissErrorPx": {
+          "n": 9,
+          "p50": 62.384,
+          "p95": 135.903,
+          "max": 135.903
+        },
+        "sameFramesErrorPx": {
+          "n": 9,
+          "p50": 62.384,
+          "p95": 135.903,
+          "max": 135.903
+        }
+      }
+    }
+  ],
+  "masked": [
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.092,
+        "p95": 0.196,
+        "max": 0.196
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.157,
+        "p95": 0.327,
+        "max": 0.327
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 4.451,
+          "p95": 18.689,
+          "max": 18.689
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 4.451,
+          "p95": 18.689,
+          "max": 18.689
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.439,
+          "p95": 1.152,
+          "max": 1.152
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.202,
+          "p95": 1.152,
+          "max": 1.152
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.269,
+        "p95": 0.332,
+        "max": 0.332
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.506,
+        "p95": 0.616,
+        "max": 0.616
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 4.691,
+          "p95": 17.311,
+          "max": 17.311
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 4.691,
+          "p95": 17.311,
+          "max": 17.311
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.351,
+          "p95": 1.133,
+          "max": 1.133
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.38,
+          "p95": 1.133,
+          "max": 1.133
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.109,
+        "p95": 0.222,
+        "max": 0.222
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.197,
+        "p95": 0.38,
+        "max": 0.38
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 4.381,
+          "p95": 17.301,
+          "max": 17.301
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 4.381,
+          "p95": 17.301,
+          "max": 17.301
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.116,
+          "p95": 0.249,
+          "max": 0.249
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.101,
+          "p95": 0.182,
+          "max": 0.182
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.227,
+        "p95": 0.351,
+        "max": 0.351
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.323,
+        "p95": 0.476,
+        "max": 0.476
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 6.802,
+          "p95": 25.787,
+          "max": 25.787
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 6.802,
+          "p95": 25.787,
+          "max": 25.787
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.341,
+          "p95": 0.569,
+          "max": 0.569
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.313,
+          "p95": 0.467,
+          "max": 0.467
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.191,
+        "p95": 0.296,
+        "max": 0.296
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.467,
+        "p95": 0.818,
+        "max": 0.818
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 3.873,
+          "p95": 13.82,
+          "max": 13.82
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 3.873,
+          "p95": 13.82,
+          "max": 13.82
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.196,
+          "p95": 0.554,
+          "max": 0.554
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.301,
+          "p95": 0.554,
+          "max": 0.554
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.099,
+        "p95": 0.351,
+        "max": 0.351
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.201,
+        "p95": 0.672,
+        "max": 0.672
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 3.232,
+          "p95": 12.968,
+          "max": 12.968
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 3.232,
+          "p95": 12.968,
+          "max": 12.968
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.105,
+          "p95": 0.365,
+          "max": 0.365
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.141,
+          "p95": 0.365,
+          "max": 0.365
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.073,
+        "p95": 0.205,
+        "max": 0.205
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.137,
+        "p95": 0.35,
+        "max": 0.35
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 4.973,
+          "p95": 20.96,
+          "max": 20.96
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 4.973,
+          "p95": 20.96,
+          "max": 20.96
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.299,
+          "p95": 0.955,
+          "max": 0.955
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.299,
+          "p95": 0.955,
+          "max": 0.955
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.144,
+        "p95": 0.367,
+        "max": 0.367
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.249,
+        "p95": 0.559,
+        "max": 0.559
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 8.73,
+          "p95": 33.538,
+          "max": 33.538
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 8.73,
+          "p95": 33.538,
+          "max": 33.538
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.144,
+          "p95": 0.367,
+          "max": 0.367
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.095,
+          "p95": 0.367,
+          "max": 0.367
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.14,
+        "p95": 0.28,
+        "max": 0.28
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.272,
+        "p95": 0.536,
+        "max": 0.536
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 8.459,
+          "p95": 31.254,
+          "max": 31.254
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 8.459,
+          "p95": 31.254,
+          "max": 31.254
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.14,
+          "p95": 0.28,
+          "max": 0.28
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.13,
+          "p95": 0.28,
+          "max": 0.28
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.143,
+        "p95": 0.204,
+        "max": 0.204
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.251,
+        "p95": 0.391,
+        "max": 0.391
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 4.826,
+          "p95": 19.118,
+          "max": 19.118
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 4.826,
+          "p95": 19.118,
+          "max": 19.118
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.381,
+          "p95": 0.623,
+          "max": 0.623
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.179,
+          "p95": 0.591,
+          "max": 0.591
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.235,
+        "p95": 0.333,
+        "max": 0.333
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.48,
+        "p95": 0.716,
+        "max": 0.716
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 6.302,
+          "p95": 22.34,
+          "max": 22.34
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 6.302,
+          "p95": 22.34,
+          "max": 22.34
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.237,
+          "p95": 1.167,
+          "max": 1.167
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.254,
+          "p95": 1.167,
+          "max": 1.167
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.224,
+        "p95": 0.575,
+        "max": 0.575
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.448,
+        "p95": 1.005,
+        "max": 1.005
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 6.323,
+          "p95": 25.216,
+          "max": 25.216
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 6.323,
+          "p95": 25.216,
+          "max": 25.216
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.237,
+          "p95": 0.575,
+          "max": 0.575
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.237,
+          "p95": 0.575,
+          "max": 0.575
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.072,
+        "p95": 0.177,
+        "max": 0.177
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.16,
+        "p95": 0.338,
+        "max": 0.338
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 4.765,
+          "p95": 16.597,
+          "max": 16.597
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 4.765,
+          "p95": 16.597,
+          "max": 16.597
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.547,
+          "p95": 0.89,
+          "max": 0.89
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.646,
+          "p95": 0.89,
+          "max": 0.89
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.133,
+        "p95": 0.281,
+        "max": 0.281
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.238,
+        "p95": 0.53,
+        "max": 0.53
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 3.805,
+          "p95": 13.855,
+          "max": 13.855
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 3.805,
+          "p95": 13.855,
+          "max": 13.855
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.241,
+          "p95": 1.02,
+          "max": 1.02
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.239,
+          "p95": 0.953,
+          "max": 0.953
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.103,
+        "p95": 0.276,
+        "max": 0.276
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.236,
+        "p95": 0.421,
+        "max": 0.421
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 4.306,
+          "p95": 16.356,
+          "max": 16.356
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 4.306,
+          "p95": 16.356,
+          "max": 16.356
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.194,
+          "p95": 0.884,
+          "max": 0.884
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.211,
+          "p95": 0.884,
+          "max": 0.884
+        }
+      }
+    },
+    {
+      "n": 30,
+      "misses": 18,
+      "decodedBestMs": 166.667,
+      "partialCenterPx": {
+        "n": 18,
+        "p50": 0.097,
+        "p95": 0.286,
+        "max": 0.286
+      },
+      "partialCornersRmsPx": {
+        "n": 18,
+        "p50": 0.185,
+        "p95": 0.389,
+        "max": 0.389
+      },
+      "baseline": {
+        "bestMs": 300,
+        "losses": 1,
+        "fullAlphaOnMiss": 4,
+        "allVisibleMissErrorPx": {
+          "n": 10,
+          "p50": 8.363,
+          "p95": 30.809,
+          "max": 30.809
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 8.363,
+          "p95": 30.809,
+          "max": 30.809
+        }
+      },
+      "experiment": {
+        "bestMs": 966.667,
+        "losses": 0,
+        "fullAlphaOnMiss": 18,
+        "allVisibleMissErrorPx": {
+          "n": 18,
+          "p50": 0.107,
+          "p95": 0.286,
+          "max": 0.286
+        },
+        "sameFramesErrorPx": {
+          "n": 10,
+          "p50": 0.097,
+          "p95": 0.286,
+          "max": 0.286
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,729 @@
+{
+  "live": {
+    "source": "2026-12-30T00:00:13.601Z",
+    "n": 438,
+    "before": {
+      "detected": 361,
+      "longestRawMs": 6499.699999999255,
+      "interruptions": 30
+    },
+    "after": {
+      "detected": 438,
+      "longestRawMs": 43666,
+      "interruptions": 0
+    },
+    "beforeMs": {
+      "median": 1.799999998882413,
+      "p95": 6.5
+    },
+    "afterMs": {
+      "median": 2.699999999254942,
+      "p95": 3.800000000745058
+    },
+    "correctedBits": 22,
+    "reprojection": {
+      "median": 0.6569392439091271,
+      "p95": 1.6032144544678377
+    },
+    "byClip": {
+      "Оживление": {
+        "visible": 139,
+        "playheadSamples": 73,
+        "nonempty": 14,
+        "scaleSamples": 139
+      },
+      "Парение": {
+        "visible": 76,
+        "playheadSamples": 50,
+        "nonempty": 7,
+        "scaleSamples": 1
+      },
+      "Вращение": {
+        "visible": 73,
+        "playheadSamples": 64,
+        "nonempty": 8,
+        "scaleSamples": 1
+      },
+      "Прыжок": {
+        "visible": 76,
+        "playheadSamples": 31,
+        "nonempty": 7,
+        "scaleSamples": 1
+      },
+      "Покачивание": {
+        "visible": 74,
+        "playheadSamples": 46,
+        "nonempty": 8,
+        "scaleSamples": 1
+      }
+    }
+  },
+  "liveWithDigitalMask": [
+    [
+      18,
+      1671,
+      "visible",
+      "tracking"
+    ],
+    [
+      19,
+      1771,
+      "brief",
+      "predicted"
+    ],
+    [
+      20,
+      1871,
+      "visible",
+      "tracking"
+    ],
+    [
+      21,
+      1971,
+      "visible",
+      "tracking"
+    ],
+    [
+      22,
+      2071,
+      "visible",
+      "tracking"
+    ],
+    [
+      23,
+      2188,
+      "visible",
+      "tracking"
+    ],
+    [
+      24,
+      2271,
+      "visible",
+      "tracking"
+    ],
+    [
+      25,
+      2371,
+      "visible",
+      "tracking"
+    ],
+    [
+      26,
+      2487,
+      "visible",
+      "tracking"
+    ],
+    [
+      27,
+      2588,
+      "visible",
+      "tracking"
+    ],
+    [
+      28,
+      2671,
+      "visible",
+      "tracking"
+    ],
+    [
+      29,
+      2771,
+      "visible",
+      "tracking"
+    ],
+    [
+      30,
+      2871,
+      "visible",
+      "tracking"
+    ],
+    [
+      31,
+      2971,
+      "visible",
+      "tracking"
+    ],
+    [
+      32,
+      3071,
+      "visible",
+      "tracking"
+    ],
+    [
+      33,
+      3171,
+      "visible",
+      "tracking"
+    ],
+    [
+      34,
+      3288,
+      "visible",
+      "tracking"
+    ],
+    [
+      35,
+      3371,
+      "visible",
+      "tracking"
+    ],
+    [
+      36,
+      3471,
+      "visible",
+      "tracking"
+    ],
+    [
+      37,
+      3571,
+      "half",
+      "partial"
+    ],
+    [
+      38,
+      3671,
+      "half",
+      "partial"
+    ],
+    [
+      39,
+      3771,
+      "half",
+      "partial"
+    ],
+    [
+      40,
+      3871,
+      "half",
+      "partial"
+    ],
+    [
+      41,
+      3971,
+      "half",
+      "partial"
+    ],
+    [
+      42,
+      4071,
+      "half",
+      "partial"
+    ],
+    [
+      43,
+      4172,
+      "visible",
+      "partial"
+    ],
+    [
+      44,
+      4288,
+      "visible",
+      "tracking"
+    ],
+    [
+      45,
+      4371,
+      "visible",
+      "tracking"
+    ],
+    [
+      46,
+      4471,
+      "visible",
+      "tracking"
+    ],
+    [
+      47,
+      4571,
+      "visible",
+      "tracking"
+    ],
+    [
+      48,
+      4670,
+      "visible",
+      "tracking"
+    ],
+    [
+      49,
+      4771,
+      "visible",
+      "tracking"
+    ],
+    [
+      50,
+      4888,
+      "visible",
+      "tracking"
+    ],
+    [
+      51,
+      4971,
+      "visible",
+      "tracking"
+    ],
+    [
+      52,
+      5070,
+      "visible",
+      "tracking"
+    ],
+    [
+      53,
+      5170,
+      "visible",
+      "tracking"
+    ],
+    [
+      54,
+      5270,
+      "visible",
+      "tracking"
+    ],
+    [
+      55,
+      5371,
+      "visible",
+      "tracking"
+    ],
+    [
+      56,
+      5471,
+      "visible",
+      "tracking"
+    ],
+    [
+      57,
+      5570,
+      "visible",
+      "tracking"
+    ],
+    [
+      58,
+      5670,
+      "visible",
+      "tracking"
+    ],
+    [
+      59,
+      5770,
+      "visible",
+      "tracking"
+    ],
+    [
+      60,
+      5887,
+      "visible",
+      "tracking"
+    ],
+    [
+      61,
+      5988,
+      "visible",
+      "tracking"
+    ],
+    [
+      62,
+      6071,
+      "visible",
+      "tracking"
+    ],
+    [
+      63,
+      6170,
+      "full",
+      "predicted"
+    ],
+    [
+      64,
+      6270,
+      "full",
+      "fading"
+    ],
+    [
+      65,
+      6371,
+      "full",
+      "fading"
+    ],
+    [
+      66,
+      6471,
+      "full",
+      "lost"
+    ],
+    [
+      67,
+      6571,
+      "full",
+      "lost"
+    ],
+    [
+      68,
+      6670,
+      "full",
+      "lost"
+    ],
+    [
+      69,
+      6771,
+      "full",
+      "lost"
+    ],
+    [
+      70,
+      6871,
+      "full",
+      "lost"
+    ],
+    [
+      71,
+      6971,
+      "full",
+      "lost"
+    ],
+    [
+      72,
+      7087,
+      "full",
+      "lost"
+    ],
+    [
+      73,
+      7171,
+      "full",
+      "lost"
+    ],
+    [
+      74,
+      7271,
+      "full",
+      "lost"
+    ],
+    [
+      75,
+      7371,
+      "visible",
+      "lost"
+    ],
+    [
+      76,
+      7471,
+      "visible",
+      "lost"
+    ],
+    [
+      77,
+      7571,
+      "visible",
+      "tracking"
+    ],
+    [
+      78,
+      7670,
+      "visible",
+      "tracking"
+    ],
+    [
+      79,
+      7770,
+      "visible",
+      "tracking"
+    ]
+  ],
+  "synthetic": {
+    "description": "Ideal pixels and measured quadrilateral, shift left, 10Hz, half visible at max offset",
+    "center": 304,
+    "edge": [
+      {
+        "i": 0,
+        "shift": 0,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 1,
+        "shift": 0,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 2,
+        "shift": 0,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 3,
+        "shift": 15,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 4,
+        "shift": 30,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 5,
+        "shift": 46,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 6,
+        "shift": 61,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 7,
+        "shift": 76,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 8,
+        "shift": 91,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 9,
+        "shift": 106,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 10,
+        "shift": 122,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 11,
+        "shift": 137,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 12,
+        "shift": 152,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 13,
+        "shift": 167,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 14,
+        "shift": 182,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 15,
+        "shift": 198,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 16,
+        "shift": 213,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 17,
+        "shift": 228,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 18,
+        "shift": 243,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 19,
+        "shift": 258,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 20,
+        "shift": 274,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 21,
+        "shift": 289,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 22,
+        "shift": 304,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 23,
+        "shift": 304,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 24,
+        "shift": 304,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 25,
+        "shift": 304,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 26,
+        "shift": 289,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 27,
+        "shift": 274,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 28,
+        "shift": 258,
+        "state": "partial",
+        "alpha": 1
+      },
+      {
+        "i": 29,
+        "shift": 243,
+        "state": "predicted",
+        "alpha": 1
+      },
+      {
+        "i": 30,
+        "shift": 228,
+        "state": "fading",
+        "alpha": 0.84375
+      },
+      {
+        "i": 31,
+        "shift": 213,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 32,
+        "shift": 198,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 33,
+        "shift": 182,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 34,
+        "shift": 167,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 35,
+        "shift": 152,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 36,
+        "shift": 137,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 37,
+        "shift": 122,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 38,
+        "shift": 106,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 39,
+        "shift": 91,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 40,
+        "shift": 76,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 41,
+        "shift": 61,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 42,
+        "shift": 46,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 43,
+        "shift": 30,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 44,
+        "shift": 15,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 45,
+        "shift": 0,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 46,
+        "shift": 0,
+        "state": "tracking",
+        "alpha": 1
+      },
+      {
+        "i": 47,
+        "shift": 0,
+        "state": "tracking",
+        "alpha": 1
+      }
+    ]
+  }
+}

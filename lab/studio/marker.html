@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumo · Метка ID 0</title>
+    <link rel="icon" href="lumo.svg" />
+    <style>
+      body {
+        margin: 0;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        height: 100dvh;
+      }
+      button {
+        background: white;
+        border: 0;
+        padding: 0;
+        cursor: zoom-in;
+      }
+      img {
+        display: block;
+        width: min(100vw, 100dvh);
+      }
+    </style>
+  </head>
+  <body>
+    <button aria-label="Показать метку на весь экран">
+      <img src="../tag36h11-0.svg" alt="AprilTag 36h11, ID 0" />
+    </button>
+    <script>
+      document.querySelector('button').onclick = async () => {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen?.();
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "contrast": 24,
+  "engine": "v26.13.1",
+  "platform": "darwin",
+  "arch": "x64",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+  "width": 640,
+  "height": 480,
+  "visible": 120,
+  "negative": 20,
+  "timedPasses": 3,
+  "metric": "Gray pixels to tracker result, 360 visible frame times per configuration. Counts for one pass.",
+  "results": [
+    {
+      "mode": "full",
+      "size": 32,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 7.129,
+      "p95_ms": 9.711,
+      "p95_corner_px": 0.143
+    },
+    {
+      "mode": "fast",
+      "size": 32,
+      "found": 114,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 4.075,
+      "p95_ms": 5.609,
+      "p95_corner_px": 0.142
+    },
+    {
+      "mode": "adaptive",
+      "size": 32,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 0.611,
+      "p95_ms": 1.123,
+      "p95_corner_px": 0.144
+    },
+    {
+      "mode": "full",
+      "size": 96,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 8.044,
+      "p95_ms": 10.704,
+      "p95_corner_px": 0.138
+    },
+    {
+      "mode": "fast",
+      "size": 96,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 4.934,
+      "p95_ms": 5.772,
+      "p95_corner_px": 0.138
+    },
+    {
+      "mode": "adaptive",
+      "size": 96,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 1.028,
+      "p95_ms": 1.638,
+      "p95_corner_px": 0.138
+    },
+    {
+      "mode": "full",
+      "size": 180,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 8.003,
+      "p95_ms": 10.616,
+      "p95_corner_px": 0.127
+    },
+    {
+      "mode": "fast",
+      "size": 180,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 4.367,
+      "p95_ms": 6.277,
+      "p95_corner_px": 0.128
+    },
+    {
+      "mode": "adaptive",
+      "size": 180,
+      "found": 120,
+      "fp": 0,
+      "retries": 0,
+      "p50_ms": 2.229,
+      "p95_ms": 3.345,
+      "p95_corner_px": 0.127
+    }
+  ]
+}

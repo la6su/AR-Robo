@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Скат · Стабильность на метке</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --paper: #fff;
+      --fg: #1f233b;
+      --sub: #595f75;
+      --grid: #e4e6f0;
+      --a: #7452e5;
+      --b: #008276;
+      --miss: #cc570c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --paper: #191e31;
+        --fg: #f6f7ff;
+        --sub: #adb3cc;
+        --grid: #303650;
+        --a: #b9a2ff;
+        --b: #53dfce;
+        --miss: #ffac73;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1070px;
+      margin: 0 auto;
+      padding: clamp(16px, 4vw, 48px);
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    small,
+    p {
+      color: var(--sub);
+    }
+    small {
+      font-weight: 600;
+      letter-spacing: 0.07em;
+    }
+    h1 {
+      font-size: clamp(25px, 4.2vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin: 12px 0 24px;
+    }
+    nav,
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    button,
+    select {
+      font: inherit;
+      border: 1px solid var(--grid);
+      border-radius: 11px;
+      padding: 8px 12px;
+      color: inherit;
+      background: var(--paper);
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      background: var(--a);
+      color: var(--paper);
+    }
+    main {
+      border: 1px solid var(--grid);
+      background: var(--paper);
+      border-radius: 22px;
+      padding: clamp(12px, 3vw, 26px);
+    }
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    footer {
+      gap: 16px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(240px, 36vh, 360px);
+      touch-action: pan-y;
+    }
+    input {
+      width: 100%;
+      accent-color: var(--a);
+    }
+    output {
+      display: block;
+      min-height: 44px;
+      font-size: 14px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    strong {
+      font-size: 19px;
+    }
+  </style>
+  <small>LUMO　/　ZET　·　ЯНДЕКС　·　720p</small>
+  <h1>Как скат держится на метке</h1>
+  <nav aria-label="Участок замера"></nav>
+  <main>
+    <section>
+      <strong id="headline"></strong
+      ><select id="axis" aria-label="Величина">
+        <option>По горизонтали, px</option>
+        <option>По вертикали, px</option>
+        <option>Поворот, °</option>
+        <option>Глубина, мм</option>
+      </select>
+    </section>
+    <footer>
+      <span style="color: var(--b)">━ Детектор</span><span style="color: var(--a)">━ Скат</span
+      ><span style="color: var(--miss)">▧ Без полного ID</span>
+    </footer>
+    <canvas aria-label="Положение по времени от начала теста"></canvas>
+    <input type="range" min="0" value="0" aria-label="Кадр" />
+    <output></output>
+    <p id="note"></p>
+  </main>
+  <p>
+    Показаны данные позы на каждом кадре камеры, до промежуточной отрисовки. Координаты центра приведены
+    к 800 × 450. Поворот измерен в плоскости изображения. Глубина оценочная при стороне метки 80 мм.
+  </p>
+  <script>
+    const data = /* data */ [];
+    const $ = (q) => document.querySelector(q),
+      c = $('canvas'),
+      ctx = c.getContext('2d'),
+      seek = $('input');
+    const fmt = (x, n = 2) => (x == null ? '—' : x.toFixed(n).replace('.', ','));
+    const [still, move, turn] = data;
+    const groups = [
+      [
+        'Потеря и возврат',
+        move.filter((r) => r[0] >= 20.7 && r[0] < 22.7),
+        'Полосы обозначают пропуски распознавания. Фиолетовая линия в этих интервалах показывает прогноз или затухание.',
+      ],
+      [
+        'Покой',
+        still,
+        'Первые секунды включают установку метки. Для оценки малого дрейфа откройте следующий участок.',
+      ],
+      [
+        'После 2 с',
+        still.filter((r) => r[0] >= 2),
+        'Шкала увеличена. Следите за численными значениями по вертикали.',
+      ],
+      [
+        'Перемещение',
+        move,
+        'В начале этого этапа метка оставалась почти неподвижной около девяти секунд.',
+      ],
+      [
+        'Повороты',
+        turn,
+        'Здесь видны одновременно перемещение и поворот. Сравните угол до и после сглаживания.',
+      ],
+    ];
+    let rows;
+    function choose(i) {
+      rows = groups[i][1];
+      seek.max = rows.length - 1;
+      seek.value = Math.max(
+        0,
+        rows.findIndex((r) => r[1] === 656)
+      );
+      document.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+      $('#headline').textContent = rows.filter((r) => r[3]).length + ' из ' + rows.length + ' с ID 0';
+      $('#note').textContent = groups[i][2];
+      draw();
+    }
+    function draw() {
+      const w = c.clientWidth,
+        h = c.clientHeight,
+        d = devicePixelRatio,
+        axis = $('select').selectedIndex;
+      c.width = w * d;
+      c.height = h * d;
+      ctx.scale(d, d);
+      const colors = getComputedStyle(document.documentElement),
+        color = (id) => colors.getPropertyValue('--' + id);
+      const values = rows.flatMap((r) => [r[3]?.[axis], r[4]?.[axis]]).filter(Number.isFinite);
+      const bottom = Math.min(...values),
+        range = Math.max(0.001, Math.max(...values) - bottom);
+      const start = rows[0][0],
+        dt = rows.at(-1)[0] - start;
+      const x = (t) => 66 + ((w - 86) * (t - start)) / dt,
+        y = (v) => h - 32 - ((v - bottom) * (h - 56)) / range;
+      function line(a, b, f, g, s) {
+        ctx.beginPath();
+        ctx.moveTo(a, b);
+        ctx.lineTo(f, g);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = color(s);
+        ctx.stroke();
+      }
+      ctx.fillStyle = color('sub');
+      ctx.font = '11px system-ui';
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 4; i++) {
+        const v = bottom + (range * i) / 4;
+        line(66, y(v), w - 20, y(v), 'grid');
+        ctx.fillText(fmt(v, range < 0.1 ? 3 : 2), 60, y(v) + 4);
+      }
+      ctx.textAlign = 'center';
+      const n = w < 520 ? 3 : 6;
+      for (let i = 0; i <= n; i++) {
+        const t = start + (i * dt) / n;
+        ctx.fillText(fmt(t, 1) + ' с', x(t), h - 9);
+      }
+      for (const [i, r] of rows.entries())
+        if (!r[3]) {
+          ctx.fillStyle = color('miss');
+          ctx.globalAlpha = 0.18;
+          ctx.fillRect(x(r[0]), 10, x(rows[i + 1]?.[0] ?? r[0]) - x(r[0]), h - 32);
+          ctx.globalAlpha = 1;
+        }
+      for (let k = 3; k <= 4; k++) {
+        let pen = false;
+        ctx.strokeStyle = color(k === 3 ? 'b' : 'a');
+        ctx.lineWidth = k === 3 ? 1.5 : 2;
+        ctx.beginPath();
+        for (const r of rows) {
+          if (!r[k]) {
+            pen = false;
+            continue;
+          }
+          ctx[pen ? 'lineTo' : 'moveTo'](x(r[0]), y(r[k][axis]));
+          pen = true;
+        }
+        ctx.stroke();
+      }
+      const r = rows[+seek.value];
+      line(x(r[0]), 8, x(r[0]), h - 28, 'sub');
+      $('output').textContent =
+        fmt(r[0], 3) +
+        ' с  ·  Кадр ' +
+        r[1] +
+        '  ·  ' +
+        ({
+          tracking: 'Метка найдена',
+          predicted: 'Прогноз',
+          fading: 'Затухание',
+          partial: 'Частичная поза',
+        }[r[2]] ?? 'Нет позы') +
+        '  ·  Детектор ' +
+        fmt(r[3]?.[axis], 3) +
+        '  ·  Скат ' +
+        fmt(r[4]?.[axis], 3);
+    }
+    groups.forEach(([label], i) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.onclick = () => choose(i);
+      $('nav').append(b);
+    });
+    c.onpointermove = (e) => {
+      const t = rows[0][0] + ((e.offsetX - 66) / (c.clientWidth - 86)) * (rows.at(-1)[0] - rows[0][0]);
+      seek.value = rows.reduce((i, r, j) => (Math.abs(r[0] - t) < Math.abs(rows[i][0] - t) ? j : i), 0);
+      draw();
+    };
+    seek.oninput = draw;
+    $('select').onchange = draw;
+    window.onresize = draw;
+    matchMedia('(prefers-color-scheme:dark)').onchange = draw;
+    choose(0);
+  </script>
+</html>

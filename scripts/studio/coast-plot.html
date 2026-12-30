@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Прогноз после оптического потока · ZET</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --paper: #fff;
+      --fg: #1f233b;
+      --sub: #595f75;
+      --grid: #e4e6f0;
+      --a: #7452e5;
+      --b: #008276;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --paper: #191e31;
+        --fg: #f6f7ff;
+        --sub: #adb3cc;
+        --grid: #303650;
+        --a: #b9a2ff;
+        --b: #53dfce;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1070px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 48px);
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      margin: 7px 0;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+    small,
+    p,
+    footer {
+      font-size: 14px;
+      color: var(--sub);
+    }
+    header {
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      color: var(--a);
+      font-size: 13px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    section {
+      padding: clamp(14px, 2.4vw, 24px);
+      background: var(--paper);
+      border: 1px solid var(--grid);
+      border-radius: 20px;
+      min-width: 0;
+    }
+    section:last-child {
+      grid-column: 1/-1;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    .a,
+    a {
+      color: var(--a);
+    }
+    .b {
+      color: var(--b);
+    }
+    svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+      margin: 10px 0;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--sub);
+    }
+    select {
+      font: inherit;
+      background: var(--bg);
+      border: 1px solid var(--grid);
+      border-radius: 10px;
+      padding: 6px;
+      color: var(--fg);
+    }
+    button {
+      cursor: pointer;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--grid);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font: inherit;
+    }
+    button[aria-pressed='true'] {
+      background: var(--a);
+      border-color: transparent;
+      color: var(--paper);
+    }
+    #turns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 15px auto;
+    }
+    #turns button {
+      flex: 1;
+    }
+    #turntext {
+      font-size: 16px;
+    }
+    @media (max-width: 780px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      #turns button {
+        flex: 1 1 17%;
+      }
+    }
+    .main {
+      grid-column: 1/-1;
+    }
+    .main p {
+      margin: 8px 0;
+    }
+    #turns {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+    }
+    #turns button {
+      padding: 8px 0;
+    }
+    #turns button:hover {
+      border-color: var(--a);
+    }
+    #turntext {
+      line-height: 1.55;
+    }
+    #track {
+      margin-bottom: 0;
+    }
+    #scrub {
+      width: calc(100% - 55px);
+      margin: 0 20px 10px 35px;
+      accent-color: var(--b);
+      cursor: pointer;
+    }
+    .readout {
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .readout span {
+      white-space: nowrap;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    th,
+    td {
+      padding: 10px 4px;
+      border-top: 1px solid var(--grid);
+      text-align: right;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    td:not(:first-child) {
+      white-space: nowrap;
+    }
+    th {
+      color: var(--sub);
+    }
+    section {
+      margin-bottom: 16px;
+    }
+    article {
+      margin: 0 0 12px;
+    }
+    article section:last-child {
+      grid-column: auto;
+    }
+    strong {
+      color: var(--fg);
+    }
+    #stress {
+      border-left: 4px solid var(--a);
+    }
+    @media (max-width: 620px) {
+      #turns {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .readout {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        font-size: 13px;
+        padding: 9px;
+      }
+      table {
+        font-size: 13px;
+      }
+      #turntext {
+        font-size: 14px;
+      }
+      h1 {
+        line-height: 1.2;
+      }
+    }
+  </style>
+  <header>LUMO &nbsp;/&nbsp; ПОВТОР ЗАМЕРА &nbsp;·&nbsp; ZET <span>Яндекс · 720p</span></header>
+  <h1>Как скат догоняет метку на развороте</h1>
+  <p id="subtitle"></p>
+  <section class="main">
+    <div class="row">
+      <h2>Кадр повторного захвата</h2>
+      <select aria-label="Координата" id="axis">
+        <option value="0">По горизонтали</option>
+        <option value="1">По вертикали</option>
+      </select>
+    </div>
+    <nav id="turns" aria-label="Выбрать возврат"></nav>
+    <div class="row">
+      <b>● Метка</b><b class="a">◯ Было</b><b class="b">● Стало</b><small>Положение, px</small>
+    </div>
+    <svg id="track" role="img" aria-label="Траектории до и после. Затенён участок без ID"></svg>
+    <input id="scrub" type="range" min="0" aria-label="Изучить один кадр" step="1" />
+    <div class="readout">
+      <b id="frame"></b><span id="marker"></span><span id="before" class="a"></span
+      ><span id="after" class="b"></span>
+    </div>
+    <p id="turntext"></p>
+    <small
+      >Ползунок выбирает кадр камеры. В затенённом промежутке ID не читался. Когда линии совпадают,
+      траектория осталась прежней.</small
+    >
+  </section>
+  <article>
+    <section>
+      <h2 id="heading"></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Метрика</th>
+            <th class="a">Было</th>
+            <th class="b">Стало</th>
+          </tr>
+        </thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <p>
+        Время отсчитывается от первой отрисовки с повторно прочитанным ID. Прочерк означает, что
+        измерение недоступно или коррекцию прервал новый пропуск.
+      </p>
+    </section>
+    <section>
+      <h2>Проверка с двумя скрытыми кадрами</h2>
+      <p id="fast"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Ошибка, медиана</th>
+            <th class="a">Было</th>
+            <th class="b">Стало</th>
+          </tr>
+        </thead>
+        <tbody id="mask"></tbody>
+      </table>
+      <p id="turnmask"></p>
+    </section>
+  </article>
+  <section id="stress">
+    <h2>Что будет, если метка резко развернётся под рукой</h2>
+    <p id="risk"></p>
+    <small
+      >Это искусственный разворот на 180° с тем же шагом и интервалами камеры. Такой разворот во время
+      перекрытия нельзя подтвердить по журналу.</small
+    >
+  </section>
+  <footer>
+    <span>«Плавание» · координаты 800 × 450</span><a href="zet-coast-replay.md">Методика</a
+    ><a href="zet-coast-replay.json">Данные</a><a href="zet-turns-live.html">Исходный замер</a>
+  </footer>
+  <script>
+    const data = /* data */ null;
+    const el = (id) => document.getElementById(id);
+    const fmt = (v, u = ' px') => (v == null ? '—' : v.toFixed(1).replace('.', ',') + u);
+    const scrub = el('scrub'),
+      axis = el('axis');
+    const { events, samples, masked, stress } = data;
+    el('subtitle').textContent =
+      data.frames +
+      ' кадра камеры · ' +
+      data.draws +
+      ' отрисовок · ' +
+      events.length +
+      ' возвратов. Изменился прогноз на кадрах ' +
+      data.changes.join(' и ') +
+      '.';
+    let selected = events.reduce((a, b) => (a.before.firstError > b.before.firstError ? a : b)),
+      windowRows;
+    function table(id, rows, comparison) {
+      el(id).replaceChildren();
+      for (const [name, key, units] of rows) {
+        const tr = el(id).insertRow();
+        tr.insertCell().textContent = name;
+        for (const k of ['before', 'after'])
+          tr.insertCell().textContent = fmt(comparison[k]?.[key], units);
+      }
+    }
+    function plot() {
+      const svg = el('track'),
+        w = svg.clientWidth,
+        h = w > 520 ? 275 : 215,
+        k = +axis.value;
+      const n = windowRows.length;
+      const coord = (d, key) => d[key]?.[k];
+      const keys = ['marker', 'before', 'after'];
+      const values = windowRows.flatMap((d) => keys.map((key) => coord(d, key))).filter(Number.isFinite);
+      const min = Math.floor(Math.min(...values) / 10) * 10,
+        max = Math.max(min + 10, Math.ceil(Math.max(...values) / 10) * 10);
+      const x = (i) => 42 + ((w - 69) * i) / (n - 1),
+        y = (v) => h - 29 - ((h - 45) * (v - min)) / (max - min);
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      const point = windowRows[+scrub.value];
+      const restore = windowRows.findIndex((d) => d.frame === selected.frame);
+      const left = x(restore - selected.before.missed - 0.5);
+      let html =
+        '<rect fill="var(--a)" opacity=".08" y="6" x="' +
+        left +
+        '" width="' +
+        (x(restore - 0.5) - left) +
+        '" height="' +
+        (h - 31) +
+        '" rx="6"/>';
+      for (let i = 0; i < 5; i++) {
+        const v = min + ((max - min) * i) / 4;
+        html +=
+          '<text x="32" y="' +
+          (y(v) + 4) +
+          '" text-anchor="end">' +
+          Math.round(v) +
+          '</text><path d="M37 ' +
+          y(v) +
+          ' H' +
+          (w - 22) +
+          '" stroke="var(--grid)"/>';
+      }
+      for (let i = 0; i < n; i++)
+        if (i === restore || i === 0 || i === n - 1 || w > 700)
+          html +=
+            '<text text-anchor="middle" x="' +
+            x(i) +
+            '" y="' +
+            (h - 6) +
+            '">' +
+            windowRows[i].frame +
+            '</text>';
+      html +=
+        '<path stroke="var(--sub)" stroke-dasharray="3,4" d="M' +
+        x(+scrub.value) +
+        ' 5 V' +
+        (h - 22) +
+        '"/>';
+      for (const [key, color, radius] of [
+        ['marker', 'var(--fg)', 6.7],
+        ['before', 'var(--a)', 4.7],
+        ['after', 'var(--b)', 2.9],
+      ]) {
+        let curve = '',
+          dots = '',
+          cmd = 'M';
+        windowRows.forEach((d, i) => {
+          const v = coord(d, key);
+          if (v == null) {
+            cmd = 'M';
+            return;
+          }
+          curve += cmd + x(i) + ' ' + y(v);
+          cmd = 'L';
+          dots +=
+            '<circle cx="' +
+            x(i) +
+            '" cy="' +
+            y(v) +
+            '" r="' +
+            radius +
+            '" fill="' +
+            (key === 'before' ? 'var(--paper)' : color) +
+            '" stroke="' +
+            color +
+            '" stroke-width="1.5"/>';
+        });
+        html +=
+          '<path d="' +
+          curve +
+          '" fill="none" stroke="' +
+          color +
+          '" stroke-width="' +
+          (key === 'marker' ? 3 : 2) +
+          '" ' +
+          (key === 'before' ? 'stroke-dasharray="6,4"' : '') +
+          '/>' +
+          dots;
+        el(key).textContent =
+          { marker: 'Метка ', before: 'Было ', after: 'Стало ' }[key] + fmt(coord(point, key));
+      }
+      svg.innerHTML = html;
+      el('frame').textContent = 'Кадр ' + point.frame;
+      scrub.setAttribute('aria-valuetext', 'Кадр ' + point.frame);
+    }
+    function select(event) {
+      selected = event;
+      const { frame, before, after } = event;
+      for (const b of el('turns').children) b.setAttribute('aria-pressed', +b.textContent === frame);
+      windowRows = samples.filter((d) => d.frame >= frame - 7 && d.frame <= frame + 6);
+      scrub.max = windowRows.length - 1;
+      scrub.value = windowRows.findIndex((d) => d.frame === frame);
+      el('heading').textContent = 'Возврат на кадре ' + frame;
+      table(
+        'metrics',
+        [
+          ['Сдвиг цели', 'gap'],
+          ['Ошибка привязки', 'firstError'],
+          ['Первый шаг', 'firstStep'],
+          ['Пик шага', 'peak'],
+          ['До 1 px от цели', 'within1', ' мс'],
+          ['До совпадения', 'settled', ' мс'],
+        ],
+        event
+      );
+      el('turntext').textContent =
+        before.firstError - after.firstError > 0.01
+          ? 'После частичного распознавания скат продолжил движение с замедлением. При возврате ID ошибка стала меньше на ' +
+            fmt(before.firstError - after.firstError) +
+            '.'
+          : after.pastX > 0
+            ? 'На первом кадре с ID скат остался впереди метки по горизонтали на ' +
+              fmt(after.pastX) +
+              '. Обе версии ведут себя одинаково.'
+            : 'В этом эпизоде прогноз шёл от полной детекции. Положение ската в обеих версиях совпадает.';
+      plot();
+    }
+    for (const e of events) {
+      const b = document.createElement('button');
+      b.textContent = e.frame;
+      b.onclick = () => select(e);
+      el('turns').append(b);
+    }
+    const fast = masked.fast;
+    el('fast').textContent =
+      'Из ' +
+      masked.all.n +
+      ' окон в ' +
+      fast.n +
+      ' смещение достигло порога оптического потока. Ниже показана ошибка в этих быстрых проходах.';
+    table(
+      'mask',
+      [
+        ['Первый пропуск', 'first'],
+        ['Второй пропуск', 'second'],
+      ],
+      fast
+    );
+    el('turnmask').textContent =
+      'В ' +
+      masked.turns.n +
+      ' окнах движение меняло направление. Быстрых разворотов среди них — ' +
+      masked.fastTurns.n +
+      '. По этим данным оценить риск резкого скрытого разворота нельзя.';
+    if (stress.length) {
+      const test = stress[0];
+      el('risk').textContent =
+        'В имитации на кадре ' +
+        test.frame +
+        ' при видимой смене направления прогноз остановился. При развороте сразу после исчезновения метки скат продолжил путь ещё на ' +
+        fmt(test.hidden.after[1].travel) +
+        '. Ошибка на втором скрытом кадре выросла с ' +
+        fmt(test.hidden.before[1].error) +
+        ' до ' +
+        fmt(test.hidden.after[1].error) +
+        '.';
+    } else el('stress').hidden = true;
+    select(selected);
+    scrub.oninput = axis.onchange = plot;
+    addEventListener('resize', plot);
+  </script>
+</html>

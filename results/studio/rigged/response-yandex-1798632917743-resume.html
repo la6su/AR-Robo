@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скат на ZET · Возврат ID</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f5f9;
+      --panel: white;
+      --fg: #1e2040;
+      --muted: #59617c;
+      --grid: #dce1ea;
+      --old: #a44c13;
+      --new: #5740cf;
+      --area: #1bbca021;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --panel: #1a2035;
+        --fg: #f6f7ff;
+        --muted: #bac2dc;
+        --grid: #3c445d;
+        --old: #ffb36e;
+        --new: #beacff;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+      margin: auto;
+      max-width: 950px;
+      padding: clamp(12px, 4vw, 36px);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 0.6em;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    small,
+    p,
+    footer {
+      color: var(--muted);
+    }
+    small {
+      font-weight: 700;
+      letter-spacing: 0.07em;
+    }
+    nav,
+    header,
+    #summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    a,
+    section {
+      background: var(--panel);
+      border-radius: 16px;
+    }
+    a {
+      color: var(--fg);
+      text-decoration: none;
+      padding: 7px 13px;
+      border: 1px solid var(--grid);
+    }
+    a[aria-current='true'] {
+      background: var(--fg);
+      color: var(--panel);
+    }
+    section {
+      padding: clamp(12px, 3vw, 24px);
+    }
+    header {
+      gap: 20px;
+      font-weight: 650;
+    }
+    #summary > div {
+      flex: auto;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    b {
+      font-size: 19px;
+      display: block;
+    }
+    .old {
+      color: var(--old);
+    }
+    .new {
+      color: var(--new);
+    }
+    svg {
+      width: 100%;
+      display: block;
+      touch-action: pan-y;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--muted);
+    }
+    input {
+      width: 100%;
+      accent-color: var(--new);
+      margin: 8px 0;
+    }
+    output {
+      display: block;
+      text-align: center;
+      min-height: 1.6em;
+    }
+    footer {
+      font-size: 14px;
+      padding-top: 16px;
+    }
+    @media (max-width: 550px) {
+      nav {
+        gap: 5px;
+      }
+      a {
+        padding: 6px 9px;
+      }
+      #summary > div {
+        padding: 8px;
+      }
+      b {
+        font-size: 16px;
+      }
+      header {
+        gap: 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <small>LUMO · ZET · ПОВТОР ПО ЖУРНАЛУ</small>
+  <h1>Как скат догоняет метку</h1>
+  <p>
+    Шесть проходов с изменениями из 32. Пунктир отмечает возвраты ID, при которых раньше заново
+    запускалась коррекция положения.
+  </p>
+  <nav aria-label="Проходы"></nav>
+  <section>
+    <h2 id="head"></h2>
+    <p id="info"></p>
+    <div id="summary"></div>
+    <header><span class="old">● Прежняя версия</span><span class="new">● Новая версия</span></header>
+    <div id="charts"></div>
+    <input type="range" min="0" value="0" id="cursor" aria-label="Кадр камеры" />
+    <output id="readout" for="cursor"></output>
+  </section>
+  <footer>
+    Горизонтальная ошибка показана по кадрам камеры в масштабе 800 × 450. Положительные значения означают
+    отставание, отрицательные — опережение. Зелёная полоса отмечает допуск ±5 px. Шаг и рывок вычислены
+    на тактах экрана по двум координатам. Рывок равен длине третьей разности положения. Задержка камеры и
+    физический вывод на монитор в расчёт не входят.
+  </footer>
+  <script>
+    const data = [{"index":22,"mask":0,"lead":0,"oldStarts":1,"newStarts":0,"skipped":[{"frame":1201,"ms":30.5,"duration":68,"from":30.5,"to":150.5,"before":{"error":2.8129,"lag":8.3515,"overshoot":2.0638,"step":16.9048,"change":15.3375,"jerk":29.0873},"after":{"error":1.8536,"lag":3.8188,"overshoot":2.3057,"step":14.9535,"change":14.9535,"jerk":28.6852}}],"full":{"from":0,"to":450,"before":{"error":1.761,"lag":8.3515,"overshoot":2.1655,"step":16.9048,"change":16.3027,"jerk":32.6055},"after":{"error":1.3516,"lag":3.8188,"overshoot":2.3057,"step":16.3027,"change":16.3027,"jerk":32.6055}},"frames":[{"ms":0,"frame":1200,"media":42610,"state":"partial","source":375.4943,"a":373.3528,"b":373.3528,"oldStart":false,"newStart":false,"duration":0},{"ms":30.5,"frame":1201,"media":42644,"state":"tracking","source":361.7636,"a":370.1152,"b":365.5824,"oldStart":true,"newStart":false,"duration":68},{"ms":59.1,"frame":1202,"media":42677.033,"state":"tracking","source":347.8985,"a":350.3442,"b":348.4642,"oldStart":false,"newStart":false,"duration":68},{"ms":92.7,"frame":1203,"media":42710.033,"state":"tracking","source":333.431,"a":331.3672,"b":331.1253,"oldStart":false,"newStart":false,"duration":68},{"ms":126.6,"frame":1204,"media":42744.033,"state":"tracking","source":319.2077,"a":317.4146,"b":317.4146,"oldStart":false,"newStart":false,"duration":0},{"ms":159.6,"frame":1205,"media":42777.033,"state":"tracking","source":304.6509,"a":302.9554,"b":302.9554,"oldStart":false,"newStart":false,"duration":0},{"ms":175.5,"frame":1206,"media":42810,"state":"tracking","source":289.9865,"a":288.4944,"b":288.4944,"oldStart":false,"newStart":false,"duration":0},{"ms":226.5,"frame":1207,"media":42844.033,"state":"tracking","source":275.8143,"a":273.6488,"b":273.6488,"oldStart":false,"newStart":false,"duration":0},{"ms":242.2,"frame":1208,"media":42877,"state":"tracking","source":261.1383,"a":259.0637,"b":259.0637,"oldStart":false,"newStart":false,"duration":0},{"ms":275.5,"frame":1209,"media":42910.033,"state":"tracking","source":246.4891,"a":244.8195,"b":244.8195,"oldStart":false,"newStart":false,"duration":0},{"ms":308.7,"frame":1210,"media":42944.033,"state":"tracking","source":241.142,"a":241.2931,"b":241.2931,"oldStart":false,"newStart":false,"duration":0},{"ms":343.2,"frame":1211,"media":42977,"state":"tracking","source":240.833,"a":240.6603,"b":240.6603,"oldStart":false,"newStart":false,"duration":0},{"ms":375.9,"frame":1212,"media":43010.033,"state":"tracking","source":240.8041,"a":240.9556,"b":240.9556,"oldStart":false,"newStart":false,"duration":0},{"ms":409,"frame":1213,"media":43044.033,"state":"tracking","source":240.7594,"a":241.1516,"b":241.1516,"oldStart":false,"newStart":false,"duration":0},{"ms":442.4,"frame":1214,"media":43077.033,"state":"tracking","source":240.8071,"a":241.1528,"b":241.1528,"oldStart":false,"newStart":false,"duration":0}],"ticks":[[7,16.3027,16.3027,20.4488,20.4488],[24.5,0,0,32.6055,32.6055],[40.5,5.3281,7.8124,21.616,24.0956],[57.3,3.0703,5.2083,7.5858,10.4165],[74.4,16.9048,11.9459,16.0936,9.3493],[90.7,1.6609,2.3892,29.0873,16.3098],[107.6,15.3375,14.9535,28.9193,22.1141],[124.6,0,0,29.0261,27.5215],[140.1,13.7822,13.7822,29.0711,28.6852],[157.8,0,0,27.5645,27.5645],[173.5,14.46,14.46,28.213,28.213],[190.3,14.4817,14.4817,14.4648,14.4648],[206.9,0,0,14.5298,14.5298],[224.6,0,0,14.4817,14.4817],[240.4,14.8673,14.8673,14.8673,14.8673],[257.1,14.607,14.607,15.1276,15.1276],[273.6,0,0,14.3467,14.3467],[290.5,14.2647,14.2647,28.8717,28.8717],[306.9,0,0,28.5295,28.5295],[324.5,3.5326,3.5326,17.7972,17.7972],[340.9,0,0,7.0651,7.0651],[358.6,0.6766,0.6766,4.2091,4.2091],[373.7,0,0,1.3532,1.3532],[390.4,0.3351,0.3351,0.3419,0.3419],[407.3,0,0,0.6702,0.6702],[423.7,0.1998,0.1998,0.5344,0.5344],[440.3,0,0,0.3995,0.3995]]},{"index":23,"mask":133,"lead":83,"oldStarts":2,"newStarts":1,"skipped":[{"frame":1244,"ms":133.2,"duration":71,"from":133.2,"to":253.2,"before":{"error":1.9785,"lag":8.9192,"overshoot":0,"step":17.6027,"change":15.4889,"jerk":29.6228},"after":{"error":0.5381,"lag":1.6096,"overshoot":0.5567,"step":12.2758,"change":10.113,"jerk":26.7474}}],"full":{"from":0,"to":300,"before":{"error":9.1478,"lag":50.0112,"overshoot":0,"step":22.8949,"change":22.3505,"jerk":33.8378},"after":{"error":8.1611,"lag":50.0112,"overshoot":0.5567,"step":22.8949,"change":22.3505,"jerk":33.8378}},"stableMs":{"before":159.7,"after":99.5},"late":{"from":120,"to":300,"before":{"error":1.962,"lag":8.9192,"overshoot":0,"step":17.6027,"change":17.3326,"jerk":30.0647},"after":{"error":0.5707,"lag":1.6096,"overshoot":0.5567,"step":12.2758,"change":17.3326,"jerk":30.0647}},"frames":[{"ms":0,"frame":1240,"media":43943,"state":"tracking","source":326.2259,"a":376.2371,"b":376.2371,"oldStart":true,"newStart":true,"duration":120},{"ms":26.6,"frame":1241,"media":43977,"state":"tracking","source":311.8398,"a":345.5611,"b":345.5611,"oldStart":false,"newStart":false,"duration":120},{"ms":59.6,"frame":1242,"media":44010.033,"state":"tracking","source":297.1109,"a":314.1104,"b":314.1104,"oldStart":false,"newStart":false,"duration":120},{"ms":99.5,"frame":1243,"media":44043.033,"state":"partial","source":283.3186,"a":284.6602,"b":284.6602,"oldStart":false,"newStart":false,"duration":120},{"ms":133.2,"frame":1244,"media":44077,"state":"tracking","source":268.3874,"a":277.3065,"b":269.997,"oldStart":true,"newStart":false,"duration":71},{"ms":159.7,"frame":1245,"media":44110.033,"state":"tracking","source":253.6458,"a":257.0541,"b":254.0457,"oldStart":false,"newStart":false,"duration":71},{"ms":192.9,"frame":1246,"media":44143,"state":"tracking","source":242.0532,"a":242.1952,"b":241.4966,"oldStart":false,"newStart":false,"duration":71},{"ms":226.3,"frame":1247,"media":44176,"state":"tracking","source":240.9522,"a":241.2124,"b":241.2124,"oldStart":false,"newStart":false,"duration":0},{"ms":260.1,"frame":1248,"media":44210,"state":"tracking","source":240.7714,"a":241.1651,"b":241.1651,"oldStart":false,"newStart":false,"duration":0},{"ms":294.3,"frame":1249,"media":44243,"state":"tracking","source":240.7743,"a":241.1367,"b":241.1367,"oldStart":false,"newStart":false,"duration":0},{"ms":326.5,"frame":1250,"media":44276,"state":"tracking","source":240.8071,"a":241.1138,"b":241.1138,"oldStart":false,"newStart":false,"duration":0},{"ms":360.1,"frame":1251,"media":44310,"state":"tracking","source":240.833,"a":241.0946,"b":241.0946,"oldStart":false,"newStart":false,"duration":0},{"ms":392.9,"frame":1252,"media":44343.033,"state":"tracking","source":240.977,"a":241.1014,"b":241.1014,"oldStart":false,"newStart":false,"duration":0},{"ms":427,"frame":1253,"media":44376.033,"state":"tracking","source":240.9294,"a":241.104,"b":241.104,"oldStart":false,"newStart":false,"duration":0}],"ticks":[[7.3,22.3505,22.3505,22.3454,22.3454],[24.2,10.8633,10.8633,33.8378,33.8378],[40.9,22.8949,22.8949,23.5187,23.5187],[57.3,7.8226,7.8226,27.113,27.113],[74.5,22.3564,22.3564,29.5925,29.5925],[91.6,6.1835,6.1835,30.7131,30.7131],[108.3,18.9154,18.9154,28.9056,28.9056],[126.3,1.5828,1.5828,30.0647,30.0647],[140.5,5.3306,10.9983,21.08,26.7474],[157.4,3.4689,3.701,5.6095,16.7127],[174.1,17.6027,12.2758,15.9956,15.872],[190.7,2.1139,2.4552,29.6228,18.3955],[207.3,11.0271,10.113,24.4021,17.4785],[224,0,0,19.9403,17.7709],[240.8,0.2848,0.2848,11.3119,10.3978],[257.5,0,0,0.5697,0.5697],[274.2,0.0475,0.0475,0.3324,0.3324],[291.2,0,0,0.095,0.095],[307.3,0.0285,0.0285,0.076,0.076],[324.1,0,0,0.057,0.057],[340.8,0.0229,0.0229,0.0514,0.0514],[357.6,0,0,0.0457,0.0457],[374.2,0.0193,0.0193,0.0422,0.0422],[390.5,0,0,0.0386,0.0386],[407.7,0.0071,0.0071,0.0129,0.0129],[424.2,0,0,0.0142,0.0142],[440.8,0.0029,0.0029,0.0094,0.0094]]},{"index":27,"mask":133,"lead":83,"oldStarts":2,"newStarts":1,"skipped":[{"frame":1390,"ms":134.5,"duration":80,"from":134.5,"to":254.5,"before":{"error":3.593,"lag":11.607,"overshoot":0,"step":15.5333,"change":14.3293,"jerk":26.1145},"after":{"error":1.4851,"lag":5.0464,"overshoot":0.6118,"step":12.8457,"change":12.8457,"jerk":25.6851}}],"full":{"from":0,"to":300,"before":{"error":10.6616,"lag":49.187,"overshoot":0,"step":23.9032,"change":23.9032,"jerk":37.6178},"after":{"error":9.4598,"lag":49.187,"overshoot":0.6118,"step":23.9032,"change":23.9032,"jerk":37.6178}},"stableMs":{"before":195.9,"after":166.8},"late":{"from":120,"to":300,"before":{"error":3.2621,"lag":11.607,"overshoot":0,"step":15.5333,"change":15.6482,"jerk":26.4912},"after":{"error":1.4452,"lag":5.0464,"overshoot":0.6118,"step":12.8457,"change":15.6482,"jerk":26.4912}},"frames":[{"ms":0,"frame":1386,"media":48808,"state":"tracking","source":327.008,"a":376.195,"b":376.195,"oldStart":true,"newStart":true,"duration":120},{"ms":28.8,"frame":1387,"media":48841.033,"state":"tracking","source":313.0303,"a":346.8206,"b":346.8206,"oldStart":false,"newStart":false,"duration":120},{"ms":68.5,"frame":1388,"media":48875.033,"state":"tracking","source":297.8351,"a":312.8996,"b":312.8996,"oldStart":false,"newStart":false,"duration":120},{"ms":101.7,"frame":1389,"media":48908,"state":"predicted","source":284.0745,"a":288.6836,"b":288.6836,"oldStart":false,"newStart":false,"duration":120},{"ms":134.5,"frame":1390,"media":48941.033,"state":"tracking","source":269.2708,"a":280.8778,"b":274.3172,"oldStart":true,"newStart":false,"duration":80},{"ms":166.8,"frame":1391,"media":48975.033,"state":"tracking","source":254.3344,"a":261.1336,"b":256.6874,"oldStart":false,"newStart":false,"duration":80},{"ms":195.9,"frame":1392,"media":49008.033,"state":"tracking","source":242.4636,"a":243.4152,"b":241.8518,"oldStart":false,"newStart":false,"duration":80},{"ms":228.6,"frame":1393,"media":49041.033,"state":"tracking","source":241.0953,"a":241.1958,"b":241.1958,"oldStart":false,"newStart":false,"duration":0},{"ms":262,"frame":1394,"media":49075.033,"state":"tracking","source":240.9612,"a":241.1934,"b":241.1934,"oldStart":false,"newStart":false,"duration":0},{"ms":295.8,"frame":1395,"media":49108,"state":"tracking","source":240.9731,"a":241.1909,"b":241.1909,"oldStart":false,"newStart":false,"duration":0},{"ms":328.5,"frame":1396,"media":49141.033,"state":"tracking","source":240.9761,"a":241.188,"b":241.188,"oldStart":false,"newStart":false,"duration":0},{"ms":361.9,"frame":1397,"media":49174,"state":"tracking","source":240.9264,"a":241.1859,"b":241.1859,"oldStart":false,"newStart":false,"duration":0},{"ms":395.7,"frame":1398,"media":49208.033,"state":"tracking","source":240.9482,"a":241.1847,"b":241.1847,"oldStart":false,"newStart":false,"duration":0},{"ms":428.4,"frame":1399,"media":49241.033,"state":"tracking","source":240.9462,"a":241.1831,"b":241.1831,"oldStart":false,"newStart":false,"duration":0}],"ticks":[[10,23.9032,23.9032,23.9124,23.9124],[26.5,10.1886,10.1886,37.6178,37.6178],[43.9,20.6755,20.6755,24.2014,24.2014],[60.1,7.8641,7.8641,23.2996,23.2996],[76.2,21.411,21.411,26.3581,26.3581],[93.1,6.0481,6.0481,28.9098,28.9098],[110.2,16.8911,16.8911,26.206,26.206],[126.3,1.243,1.243,26.4912,26.4912],[143.1,6.8884,11.2832,21.2911,25.6851],[159.4,3.8332,7.5221,8.7011,13.8019],[176,15.5333,10.1352,14.7561,6.3832],[193.2,2.771,2.027,24.4702,10.7407],[209.3,14.5563,12.8457,24.5439,18.9216],[226.3,0.227,0,26.1145,23.667],[242.5,0.6569,0.6569,14.7589,13.5023],[259.8,0,0,1.0869,1.3138],[276.3,0.0028,0.0028,0.6593,0.6593],[293.6,0,0,0.0056,0.0056],[311,0.0033,0.0033,0.0061,0.0061],[326,0,0,0.0066,0.0066],[344.7,0.0029,0.0029,0.006,0.006],[359.9,0,0,0.0058,0.0058],[376.8,0.0022,0.0022,0.0051,0.0051],[393,0,0,0.0045,0.0045],[410.3,0.0021,0.0021,0.0042,0.0042],[426.4,0,0,0.0043,0.0043],[443.1,0.0016,0.0016,0.0032,0.0032]]},{"index":30,"mask":0,"lead":0,"oldStarts":3,"newStarts":2,"skipped":[{"frame":1493,"ms":66.2,"duration":74,"from":66.2,"to":186.2,"before":{"error":6.0205,"lag":13.6001,"overshoot":0,"step":15.8115,"change":15.3428,"jerk":29.5158},"after":{"error":3.0058,"lag":3.3747,"overshoot":0,"step":15.5823,"change":15.5823,"jerk":29.1794}}],"full":{"from":0,"to":450,"before":{"error":4.3609,"lag":13.6001,"overshoot":3.5094,"step":21.1626,"change":21.1626,"jerk":42.3252},"after":{"error":3.155,"lag":13.3159,"overshoot":3.5094,"step":21.1626,"change":21.1626,"jerk":42.3252}},"frames":[{"ms":0,"frame":1491,"media":52307.033,"state":"tracking","source":376.7073,"a":390.0232,"b":390.0232,"oldStart":true,"newStart":true,"duration":71},{"ms":34.7,"frame":1492,"media":52340,"state":"partial","source":363.4474,"a":369.7095,"b":369.7095,"oldStart":false,"newStart":false,"duration":71},{"ms":66.2,"frame":1493,"media":52373.033,"state":"tracking","source":348.9851,"a":362.5852,"b":351.0998,"oldStart":true,"newStart":false,"duration":74},{"ms":101.1,"frame":1494,"media":52407,"state":"partial","source":334.6669,"a":342.3914,"b":337.9256,"oldStart":false,"newStart":false,"duration":74},{"ms":133.6,"frame":1495,"media":52440.033,"state":"partial","source":320.6642,"a":323.8667,"b":323.5558,"oldStart":false,"newStart":false,"duration":74},{"ms":170.9,"frame":1496,"media":52473,"state":"partial","source":306.029,"a":309.4037,"b":309.4037,"oldStart":false,"newStart":false,"duration":0},{"ms":200.8,"frame":1497,"media":52506,"state":"partial","source":291.2584,"a":288.2724,"b":288.2724,"oldStart":false,"newStart":false,"duration":0},{"ms":233.8,"frame":1498,"media":52540.033,"state":"partial","source":277.4092,"a":273.8998,"b":273.8998,"oldStart":false,"newStart":false,"duration":0},{"ms":268.2,"frame":1499,"media":52573.033,"state":"partial","source":262.4023,"a":259.0575,"b":259.0575,"oldStart":false,"newStart":false,"duration":0},{"ms":284,"frame":1500,"media":52606,"state":"partial","source":247.6567,"a":244.6383,"b":244.6383,"oldStart":false,"newStart":false,"duration":0},{"ms":333.2,"frame":1501,"media":52640.033,"state":"tracking","source":241.3725,"a":243.9763,"b":243.9763,"oldStart":true,"newStart":true,"duration":50},{"ms":362.5,"frame":1502,"media":52673.033,"state":"tracking","source":240.98,"a":242.3611,"b":242.3611,"oldStart":false,"newStart":false,"duration":50},{"ms":395.7,"frame":1503,"media":52706,"state":"tracking","source":240.9979,"a":241.7315,"b":241.7315,"oldStart":false,"newStart":false,"duration":0},{"ms":411.7,"frame":1504,"media":52740,"state":"tracking","source":240.9691,"a":241.6383,"b":241.6383,"oldStart":false,"newStart":false,"duration":0}],"ticks":[[10,5.7316,5.7316,5.9021,5.9021],[26.9,3.2424,3.2424,8.2208,8.2208],[42.9,16.1669,16.1669,15.4138,15.4138],[60.1,1.9853,1.9853,27.1064,27.1064],[76.6,6.2925,15.5823,18.4891,27.7789],[93.4,3.412,0,7.1879,29.1794],[109.8,15.8115,13.0111,15.2801,28.593],[126.3,2.1258,0,26.0855,26.0221],[143.3,15.3428,14.3914,26.9028,27.4023],[160.2,0,0,28.5598,28.7827],[176.3,14.1731,14.1731,29.5158,28.5644],[193.3,0,0,28.3461,28.3461],[209.9,21.1626,21.1626,35.3357,35.3357],[226.2,0,0,42.3252,42.3252],[243.3,14.3952,14.3952,35.5578,35.5578],[260.2,0,0,28.7905,28.7905],[276.9,14.8623,14.8623,29.2575,29.2575],[292.8,14.4421,14.4421,15.2829,15.2829],[309.4,0,0,14.0221,14.0221],[326.5,0,0,14.4421,14.4421],[342.8,1.2098,1.2098,1.2098,1.2098],[360.3,0.8298,0.8298,1.5899,1.5899],[376.1,0.666,0.666,0.2162,0.2162],[393.7,0.1066,0.1066,0.3955,0.3955],[409.4,0.1048,0.1048,0.5574,0.5574],[426,0.0935,0.0935,0.0095,0.0095],[442.7,0,0,0.0822,0.0822]]},{"index":31,"mask":133,"lead":83,"oldStarts":3,"newStarts":1,"skipped":[{"frame":1535,"ms":131.3,"duration":77,"from":131.3,"to":251.3,"before":{"error":6.7022,"lag":13.3436,"overshoot":0,"step":18.1409,"change":15.5731,"jerk":30.0276},"after":{"error":2.1877,"lag":4.2568,"overshoot":0.1943,"step":13.6472,"change":11.9414,"jerk":29.0605}},{"frame":1537,"ms":199.6,"duration":69,"from":199.6,"to":319.6,"before":{"error":2.3641,"lag":9.4562,"overshoot":0.0292,"step":5.0616,"change":2.495,"jerk":18.0658},"after":{"error":0.5176,"lag":4.0506,"overshoot":0.1943,"step":7.4547,"change":4.9921,"jerk":14.845}}],"full":{"from":0,"to":300,"before":{"error":12.6354,"lag":48.0069,"overshoot":0.0292,"step":22.1236,"change":22.1236,"jerk":33.2336},"after":{"error":10.3064,"lag":48.0069,"overshoot":0.1943,"step":22.1236,"change":22.1236,"jerk":33.2336}},"stableMs":{"before":226.2,"after":131.3},"late":{"from":120,"to":300,"before":{"error":5.3242,"lag":13.3436,"overshoot":0.0292,"step":18.1409,"change":17.1192,"jerk":30.0276},"after":{"error":1.763,"lag":4.2568,"overshoot":0.1943,"step":13.6472,"change":17.1192,"jerk":29.778}},"frames":[{"ms":0,"frame":1531,"media":53639,"state":"tracking","source":329.0468,"a":377.0537,"b":377.0537,"oldStart":true,"newStart":true,"duration":120},{"ms":34.5,"frame":1532,"media":53673.033,"state":"partial","source":314.451,"a":348.1546,"b":348.1546,"oldStart":false,"newStart":false,"duration":120},{"ms":68,"frame":1533,"media":53706.033,"state":"partial","source":300.6269,"a":318.0775,"b":318.0775,"oldStart":false,"newStart":false,"duration":120},{"ms":100.1,"frame":1534,"media":53739,"state":"partial","source":285.3762,"a":292.171,"b":292.171,"oldStart":false,"newStart":false,"duration":120},{"ms":131.3,"frame":1535,"media":53773,"state":"tracking","source":270.804,"a":284.1476,"b":275.0608,"oldStart":true,"newStart":false,"duration":77},{"ms":169.8,"frame":1536,"media":53806.033,"state":"partial","source":256.4411,"a":260.5514,"b":258.2122,"oldStart":false,"newStart":false,"duration":77},{"ms":199.6,"frame":1537,"media":53839,"state":"tracking","source":244.2662,"a":253.7224,"b":248.3168,"oldStart":true,"newStart":false,"duration":69},{"ms":226.2,"frame":1538,"media":53873.033,"state":"tracking","source":242.4259,"a":247.1177,"b":242.2316,"oldStart":false,"newStart":false,"duration":69},{"ms":259.8,"frame":1539,"media":53906.033,"state":"tracking","source":242.253,"a":242.6995,"b":242.228,"oldStart":false,"newStart":false,"duration":69},{"ms":294.1,"frame":1540,"media":53939,"state":"tracking","source":242.253,"a":242.2238,"b":242.2238,"oldStart":false,"newStart":false,"duration":0},{"ms":327.4,"frame":1541,"media":53973.033,"state":"tracking","source":242.2808,"a":242.2214,"b":242.2214,"oldStart":false,"newStart":false,"duration":0},{"ms":360.5,"frame":1542,"media":54006.033,"state":"tracking","source":242.2947,"a":242.2185,"b":242.2185,"oldStart":false,"newStart":false,"duration":0},{"ms":392.8,"frame":1543,"media":54039.033,"state":"tracking","source":242.2897,"a":242.2145,"b":242.2145,"oldStart":false,"newStart":false,"duration":0},{"ms":428,"frame":1544,"media":54073.033,"state":"tracking","source":242.2569,"a":242.2122,"b":242.2122,"oldStart":false,"newStart":false,"duration":0}],"ticks":[[7.4,22.1236,22.1236,22.1528,22.1528],[24.7,11.0137,11.0137,33.2336,33.2336],[41.4,16.5876,16.5876,16.6839,16.6839],[58.6,8.0594,8.0594,14.1023,14.1023],[74.5,21.3213,21.3213,21.7903,21.7903],[91.8,6.1663,6.1663,28.417,28.417],[107.5,18.825,18.825,27.8138,27.8138],[124.1,1.7058,1.7058,29.778,29.778],[141.7,7.2184,13.6472,22.6317,29.0605],[157.5,3.6863,4.5491,9.0446,21.0395],[174.6,18.1409,12.3193,17.9865,16.8684],[191.8,2.5678,2.4639,30.0276,17.6257],[207.5,5.0616,7.4547,18.0658,14.845],[224.1,3.2423,4.7869,4.314,7.6597],[240.8,3.9986,1.32,2.5759,0.8021],[257.5,1.9566,0,2.7999,2.1519],[274.3,0.6711,0.0037,0.7582,1.3236],[291.8,0,0,0.6145,0.0073],[308.2,0.0042,0.0042,0.6752,0.0078],[325.1,0,0,0.0084,0.0084],[342,0.0025,0.0025,0.0066,0.0066],[358.2,0,0,0.0049,0.0049],[375.6,0.0029,0.0029,0.0053,0.0053],[390.7,0,0,0.0057,0.0057],[407.4,0.004,0.004,0.0069,0.0069],[424.5,0,0,0.0081,0.0081],[441.4,0.0025,0.0025,0.0065,0.0065]]},{"index":32,"mask":0,"lead":0,"oldStarts":2,"newStarts":0,"skipped":[{"frame":1568,"ms":138.6,"duration":72,"from":138.6,"to":258.6,"before":{"error":3.7524,"lag":13.3248,"overshoot":0,"step":18.6838,"change":16.4651,"jerk":31.7286},"after":{"error":3.4736,"lag":5.8536,"overshoot":0,"step":13.254,"change":11.2237,"jerk":25.5061}},{"frame":1573,"ms":305.8,"duration":66,"from":305.8,"to":425.8,"before":{"error":2.0766,"lag":8.8517,"overshoot":0.0396,"step":4.8381,"change":4.8381,"jerk":20.2447},"after":{"error":0.5684,"lag":4.4865,"overshoot":0.1889,"step":7.5023,"change":4.9349,"jerk":15.2053}}],"full":{"from":0,"to":450,"before":{"error":3.1079,"lag":13.3248,"overshoot":0.4833,"step":18.6838,"change":16.4651,"jerk":31.7286},"after":{"error":2.2942,"lag":5.8536,"overshoot":0.1889,"step":14.2824,"change":14.2824,"jerk":28.5648}},"frames":[{"ms":0,"frame":1564,"media":54739.033,"state":"tracking","source":371.6028,"a":373.5115,"b":373.5115,"oldStart":false,"newStart":false,"duration":0},{"ms":38.7,"frame":1565,"media":54772,"state":"tracking","source":356.643,"a":359.5513,"b":359.5513,"oldStart":false,"newStart":false,"duration":0},{"ms":72.6,"frame":1566,"media":54806,"state":"partial","source":343.4985,"a":345.7923,"b":345.7923,"oldStart":false,"newStart":false,"duration":0},{"ms":105.1,"frame":1567,"media":54839.033,"state":"partial","source":328.8965,"a":331.5313,"b":331.5313,"oldStart":false,"newStart":false,"duration":0},{"ms":138.6,"frame":1568,"media":54872.033,"state":"tracking","source":314.4708,"a":327.7957,"b":320.3245,"oldStart":true,"newStart":false,"duration":72},{"ms":165.6,"frame":1569,"media":54906,"state":"tracking","source":300.492,"a":306.2348,"b":303.346,"oldStart":false,"newStart":false,"duration":72},{"ms":205.1,"frame":1570,"media":54939.033,"state":"partial","source":285.3603,"a":286.7679,"b":288.8923,"oldStart":false,"newStart":false,"duration":72},{"ms":237.8,"frame":1571,"media":54972.033,"state":"partial","source":270.7414,"a":271.574,"b":274.0669,"oldStart":false,"newStart":false,"duration":0},{"ms":270.9,"frame":1572,"media":55005,"state":"partial","source":256.6736,"a":256.1902,"b":258.7542,"oldStart":false,"newStart":false,"duration":0},{"ms":305.8,"frame":1573,"media":55039,"state":"tracking","source":244.2205,"a":253.0722,"b":248.707,"oldStart":true,"newStart":false,"duration":66},{"ms":331.9,"frame":1574,"media":55072,"state":"tracking","source":242.4189,"a":246.6269,"b":242.23,"oldStart":false,"newStart":false,"duration":66},{"ms":365.1,"frame":1575,"media":55105.033,"state":"tracking","source":242.3056,"a":242.5293,"b":242.2267,"oldStart":false,"newStart":false,"duration":66},{"ms":398.8,"frame":1576,"media":55139.033,"state":"tracking","source":242.2619,"a":242.2223,"b":242.2223,"oldStart":false,"newStart":false,"duration":0},{"ms":432.1,"frame":1577,"media":55172.033,"state":"tracking","source":242.2082,"a":242.2193,"b":242.2193,"oldStart":false,"newStart":false,"duration":0}],"ticks":[[13.6,13.8041,13.8041,21.057,21.057],[30.1,0,0,27.6082,27.6082],[47.1,13.9803,13.9803,27.7844,27.7844],[63,0,0,27.9606,27.9606],[79.8,13.7735,13.7735,27.7536,27.7536],[96.9,0,0,27.5469,27.5469],[113.6,14.2824,14.2824,28.0556,28.0556],[130.3,0,0,28.5648,28.5648],[146.8,5.625,11.2237,19.9073,25.5061],[163.6,3.4205,3.7412,7.8294,18.7062],[179.7,18.6838,13.254,17.4678,16.9949],[197,2.2189,2.6508,31.7286,20.1163],[213.8,15.1129,11.8263,29.3579,19.7778],[229.8,0,2.3653,28.007,18.637],[246.3,14.9776,12.4814,30.0903,19.577],[263.9,0,2.4963,29.9552,20.1013],[280.4,15.4071,12.8392,30.3846,20.328],[297,0,2.5678,30.8141,20.6143],[314.2,4.8381,7.5023,20.2447,15.2053],[330,2.9221,5.0015,6.7541,7.4356],[346.4,3.9887,1.4982,2.9828,1.0064],[363.3,1.8111,0,3.2459,2.0127],[379.9,0.4445,0.0037,0.8134,1.5017],[396.3,0,0,0.922,0.0074],[413.8,0.0044,0.0044,0.449,0.008],[429.6,0,0,0.0089,0.0089],[446.6,0.0031,0.0031,0.0076,0.0076]]}];
+    const $ = (s) => document.querySelector(s),
+      fmt = (x, n = 1) => x.toFixed(n).replace('.', ',');
+    const pair = (a, b) =>
+      '<span class="old">' + fmt(a) + '</span> → <span class="new">' + fmt(b) + '</span>';
+    let t, limit, frames;
+    function select() {
+      t =
+        data.find((d) => d.index === Number(location.hash.slice(1))) ||
+        data.find((d) => d.index === 31) ||
+        data[0];
+      limit = t.full.to;
+      frames = t.frames.filter((p) => p.ms <= limit);
+      $('nav').innerHTML = data
+        .map((d) => '<a href="#' + d.index + '" aria-current="' + (t === d) + '">№ ' + d.index + '</a>')
+        .join('');
+      $('#head').textContent =
+        '№ ' +
+        t.index +
+        ' · ' +
+        (t.mask ? (t.lead ? 'Раннее перекрытие' : 'Перекрытие в центре') : 'Открытая метка');
+      $('#info').textContent = t.mask
+        ? 'Отсчёт от первой отрисовки по ID после перекрытия. Совмещение в пределах 5 px три кадра подряд началось через ' +
+          fmt(t.stableMs.before) +
+          ' мс в прежней версии и через ' +
+          fmt(t.stableMs.after) +
+          ' мс в новой.'
+        : 'Отсчёт от кадра примерно за 150 мс до пересечения центра. Метка двигалась влево.';
+      const w = t.late || t.full;
+      $('#summary').innerHTML = ['Средняя ошибка, px', 'Пиковый шаг, px', 'Пиковый рывок, px/такт³']
+        .map((l, i) => {
+          const k = ['error', 'step', 'jerk'][i];
+          return (
+            '<div>' +
+            l +
+            '<b>' +
+            pair(w.before[k], w.after[k]) +
+            '</b>' +
+            w.from +
+            '–' +
+            w.to +
+            ' мс</div>'
+          );
+        })
+        .join('');
+      $('#cursor').max = frames.length - 1;
+      $('#cursor').value = frames.findIndex((p) => p.frame === t.skipped[0].frame);
+      draw();
+    }
+    function draw() {
+      const box = $('#charts'),
+        width = Math.max(270, box.clientWidth),
+        x = (ms) => 34 + ((width - 52) * ms) / limit;
+      const current = frames[+$('#cursor').value];
+      $('#readout').innerHTML =
+        fmt(current.ms) +
+        ' мс · Кадр ' +
+        current.frame +
+        ' · ' +
+        ({ tracking: 'ID', partial: 'Частично', predicted: 'Прогноз', fading: 'Затухание' }[
+          current.state
+        ] || '—') +
+        ' · ' +
+        pair(current.a - current.source, current.b - current.source) +
+        ' px';
+      function chart(title, rows, low, high) {
+        const y = (v) => 14 + (116 * (high - v)) / (high - low);
+        let svg = '<svg role="img" aria-label="' + title + '" viewBox="0 0 ' + width + ' 158">';
+        if (low < 0)
+          svg +=
+            '<rect x="34" y="' +
+            y(5) +
+            '" width="' +
+            (width - 52) +
+            '" height="' +
+            (y(-5) - y(5)) +
+            '" fill="var(--area)"/>';
+        const line = (x1, y1, x2, y2, c = 'grid', dash = '') =>
+          '<line stroke="var(--' +
+          c +
+          ')" x1="' +
+          x1 +
+          '" x2="' +
+          x2 +
+          '" y1="' +
+          y1 +
+          '" y2="' +
+          y2 +
+          '" stroke-dasharray="' +
+          dash +
+          '"/>';
+        for (const v of [low, high, low < 0 ? 0 : high / 2]) {
+          svg +=
+            line(34, y(v), width - 18, y(v)) +
+            '<text x="27" y="' +
+            (y(v) + 4) +
+            '" text-anchor="end">' +
+            v +
+            '</text>';
+        }
+        for (let i = 0; i <= 6; i += width < 460 ? 2 : 1) {
+          const ms = (i * limit) / 6;
+          svg += '<text x="' + x(ms) + '" y="149" text-anchor="middle">' + ms + '</text>';
+        }
+        for (const p of t.skipped) svg += line(x(p.ms), 7, x(p.ms), 130, 'muted', '4 4');
+        for (const k of [1, 2]) {
+          const c = k === 1 ? 'old' : 'new',
+            pts = rows.filter((p) => p[0] <= limit);
+          svg +=
+            '<polyline fill="none" stroke="var(--' +
+            c +
+            ')" stroke-width="2.4" points="' +
+            pts.map((p) => x(p[0]) + ',' + y(p[k])).join(' ') +
+            '"/>';
+          for (const p of pts)
+            svg +=
+              '<circle fill="var(--' +
+              c +
+              ')" cx="' +
+              x(p[0]) +
+              '" cy="' +
+              y(p[k]) +
+              '" r="' +
+              (k === 1 ? 3.5 : 2.5) +
+              '"/>';
+        }
+        return (
+          '<strong>' +
+          title +
+          '</strong>' +
+          svg +
+          line(x(current.ms), 7, x(current.ms), 130, 'fg') +
+          '</svg>'
+        );
+      }
+      const err = t.frames.map((p) => [p.ms, p.a - p.source, p.b - p.source]);
+      box.innerHTML =
+        chart('Ошибка по горизонтали, px', err, t.mask ? -10 : -5, t.mask ? 60 : 20) +
+        chart('Шаг, px', t.ticks, 0, 30) +
+        chart(
+          'Рывок, px/такт³',
+          t.ticks.map(([ms, , , a, b]) => [ms, a, b]),
+          0,
+          50
+        );
+    }
+    $('#cursor').oninput = draw;
+    $('#charts').onpointerdown = (e) => {
+      const b = $('#charts').getBoundingClientRect(),
+        at = ((e.clientX - b.x - 34) * limit) / (b.width - 52);
+      $('#cursor').value = frames.reduce(
+        (i, p, j) => (Math.abs(p.ms - at) < Math.abs(frames[i].ms - at) ? j : i),
+        0
+      );
+      draw();
+    };
+    window.onhashchange = select;
+    window.onresize = draw;
+    select();
+  </script>
+</html>

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lumo · Задержка движения</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f4fa;
+      --card: white;
+      --txt: #192038;
+      --sub: #59657d;
+      --tag: #6941dd;
+      --ray: #007e72;
+      --video: #b7460a;
+      --line: #e4e6f4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101219;
+        --card: #1b1e2a;
+        --txt: #f2f4ff;
+        --sub: #adb2c9;
+        --tag: #b29aff;
+        --ray: #50dec7;
+        --video: #ffac76;
+        --line: #323748;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      margin: 0 auto;
+      width: min(94%, 990px);
+      padding: 4vh 0;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      letter-spacing: -0.04em;
+      margin: 4px 0 20px;
+    }
+    header,
+    small,
+    p {
+      color: var(--sub);
+    }
+    header {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 14px;
+    }
+    nav,
+    .metrics,
+    footer {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    select {
+      font: inherit;
+      font-weight: 550;
+      min-height: 44px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 4px 12px;
+      color: inherit;
+      flex: 1;
+    }
+    main {
+      background: var(--card);
+      border-radius: 24px;
+      padding: clamp(14px, 3vw, 32px);
+      margin-top: 16px;
+    }
+    strong {
+      font-variant-numeric: tabular-nums;
+      display: block;
+      font-size: clamp(21px, 3vw, 28px);
+    }
+    .metrics div {
+      min-width: 120px;
+    }
+    #compare {
+      width: 100%;
+      margin-top: 16px;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(12px, 1.5vw, 15px);
+    }
+    #compare td,
+    #compare th {
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 3px;
+    }
+    #compare td:first-child,
+    #compare th:first-child {
+      text-align: left;
+    }
+    #compare tr.current {
+      color: var(--ray);
+      font-weight: 650;
+    }
+    footer {
+      justify-content: flex-start;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 22px 0 6px;
+    }
+    footer span:first-child {
+      color: var(--tag);
+    }
+    footer span:nth-child(2) {
+      color: var(--ray);
+    }
+    footer span.video {
+      color: var(--video);
+    }
+    footer span:nth-child(3) {
+      color: var(--ray);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(210px, 34vh, 330px);
+    }
+    input {
+      accent-color: var(--tag);
+      width: 100%;
+      margin: 16px 0 4px;
+      cursor: pointer;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      color: var(--sub);
+    }
+    p {
+      max-width: 83ch;
+      font-size: 14px;
+    }
+  </style>
+  <header>
+    Lumo &nbsp; / &nbsp; ZET USB WEBCAM &nbsp; · &nbsp; 1280 × 720 &nbsp; · &nbsp; 30.12.2026
+  </header>
+  <h1>Как быстро скат повторяет движение метки</h1>
+  <nav>
+    <select id="app" aria-label="Браузер">
+      <option value="yandex">Яндекс Браузер</option>
+      <option value="safari">Safari</option>
+    </select>
+    <select id="light" aria-label="Освещение">
+      <option value="1">Светлая рамка</option>
+      <option value="0">Тёмный фон</option>
+    </select>
+    <select id="motion" aria-label="Тип движения">
+      <option value="0">Резкие переходы</option>
+      <option value="1">Плавное движение</option>
+    </select>
+  </nav>
+  <main>
+    <div class="metrics">
+      <div><small>Скачок · медиана</small><strong id="step"></strong></div>
+      <div><small>Скачок · p95</small><strong id="p95"></strong></div>
+      <div><small>Плавно · по фазе</small><strong id="phase"></strong></div>
+      <div><small>Готовых поз в секунду</small><strong id="hz"></strong></div>
+    </div>
+    <footer>
+      <span>━ Метка</span><span>━ Скат</span><small>● Кадр без полного распознавания ID</small>
+    </footer>
+    <canvas id="chart" role="img" aria-label="Смещение метки и ската по горизонтали во времени"></canvas>
+    <input type="range" min="0" value="0" id="start" aria-label="Начало участка, мс" />
+    <output id="interval" for="start"></output>
+    <table id="compare" hidden>
+      <thead>
+        <tr>
+          <th>Режим</th>
+          <th>В JS</th>
+          <th>Скачок</th>
+          <th>Плавно</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="note"></p>
+  </main>
+  <p>
+    Обе линии получены из одного видеопотока. Каждая приведена к своему диапазону движения. По
+    горизонтали идёт время, по вертикали показано положение слева направо. Расстояния по горизонтали
+    между линиями на переходах показывают задержку. Скат продолжал плыть при кратких пропусках ID.
+  </p>
+  <p id="method">
+    Оценка по 24 скачкам и серии из 12 периодов. Время скачка измеряется по пересечению середины пути.
+    При 30 кадрах/с интервал между наблюдениями около 33 мс, при 16,7 кадра/с в среднем 60 мс. Это тест
+    экранной метки на одном мониторе.
+  </p>
+  <script>
+    const runs = /* observations */ [];
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n, d = 1) => n.toFixed(d).replace('.', ',');
+    const preview = !!runs[0].preview;
+    const layers = !!runs[0].layers;
+    const flow = !!runs[0].flow;
+    const exposure = !!runs[0].exposure;
+    const capture = !!runs[0].capture;
+    const luma = !!runs[0].mode;
+    const ms = (v) => '≈ ' + (luma ? Math.round(v) : Math.round(v / 5) * 5) + ' мс';
+    const names = capture
+      ? {
+          reference1: 'Браузер · 1',
+          reference2: 'Браузер · 2',
+          av1: 'AVFoundation · 1',
+          av2: 'AVFoundation · 2',
+        }
+      : exposure
+        ? { A1: 'Авто · 1', B1: 'Короткая · 1', A2: 'Авто · 2', B2: 'Короткая · 2' }
+        : flow
+          ? {
+              sync1: 'Прогноз · 1',
+              flow1: 'Поток · 1',
+              sync2: 'Прогноз · 2',
+              flow2: 'Поток · 2',
+              reference: 'До сглаживания',
+              steady: 'Сглаживание',
+              display: 'Между кадрами',
+            }
+          : layers
+            ? { paired: 'Связанный кадр', raw: 'Видео', sync: 'Видео + прогноз' }
+            : preview
+              ? { '720-A': '720p · первый', 480: '480p', '720-B': '720p · повтор' }
+              : { canvas: 'Canvas', direct: 'Y + ImageBitmap', frame: 'Y + VideoFrame' };
+    if (luma) {
+      document.querySelector('h1').textContent = 'Как чтение яркости влияет на задержку';
+      $('method').textContent =
+        'Значения в таблице приведены в миллисекундах. В JS измерено время от доступного кадра до готовой позы и передачи фона. Скачок и плавное движение измерены по изображению на мониторе. В каждой серии 24 скачка и 12 периодов. При 30 кадрах/с одно наблюдение занимает около 33 мс. Разницу в несколько миллисекунд между скачками стоит считать шумом.';
+      $('compare').hidden = false;
+      $('light').setAttribute('aria-label', 'Способ обработки кадра');
+      $('motion').value = '1';
+    }
+    if (preview) {
+      document.title = 'ZET · Прямой видеопросмотр';
+      document.querySelector('header').textContent =
+        'ZET USB WEBCAM   /   30 кадров в секунду   ·   30.12.2026';
+      document.querySelector('h1').textContent = 'Задержка прямого видеопросмотра';
+      document.querySelector('footer').innerHTML =
+        '<span>━ Точка на экране</span><span>━ Её изображение в видео</span>';
+      $('hz').previousElementSibling.textContent = 'Измерений в секунду';
+      $('chart').setAttribute('aria-label', 'Положение стимула и его изображения в прямом видеопотоке');
+      $('light').setAttribute('aria-label', 'Разрешение и номер серии');
+      $('compare').querySelectorAll('th')[1].textContent = 'Кадр/с';
+      $('compare').querySelectorAll('th')[2].textContent = 'Скачок, мс';
+      $('compare').querySelectorAll('th')[3].textContent = 'Плавно, мс';
+      $('method').previousElementSibling.textContent =
+        'Положение точки по горизонтали измерено в двух областях одного кадра ZET. Обе кривые приведены к своему диапазону движения. По горизонтали идёт время, по вертикали показано положение от левого края к правому.';
+      $('method').textContent =
+        'Прямой вывод через HTML video. Время включает камеру, доставку потока и вывод на монитор. В каждой серии 24 скачка и 12 периодов плавного движения. Интервал между отсчётами около 33 мс.';
+    }
+    if (layers) {
+      document.title = 'ZET · Синхронизация видео и ската';
+      document.querySelector('h1').textContent = 'Насколько скат отстаёт от видео';
+      document.querySelector('footer').innerHTML =
+        '<span>━ Метка</span><span class="video">━ Видеофон</span><span>━ Скат</span><small>● Пропуск полного ID</small>';
+      $('chart').setAttribute('aria-label', 'Движение исходной метки, её изображения в видео и ската');
+      $('light').setAttribute('aria-label', 'Режим вывода');
+      $('step').previousElementSibling.textContent = 'Скат · скачок, p50';
+      $('p95').previousElementSibling.textContent = 'Скат · скачок, p95';
+      $('phase').previousElementSibling.textContent = 'Скат · плавно';
+      ['Режим', 'Фон, мс', 'Скат, мс', 'Разница, мс'].forEach(
+        (v, i) => ($('compare').querySelectorAll('th')[i].textContent = v)
+      );
+      $('method').previousElementSibling.textContent =
+        'ZET видит исходную метку и экран с видео и скатом в одном кадре. По вертикали показано положение слева направо. Для каждой линии использован её собственный диапазон движения. Положительная разница означает, что скат отстаёт от фона, отрицательная — опережает его.';
+      $('method').textContent =
+        'В каждой серии 24 скачка и 12 периодов плавного движения. Скачок измеряется при пересечении середины пути. Разницу считаем для каждого перехода до взятия медианы. Плавное движение сравниваем по фазе. При 30 кадрах/с между отсчётами около 33 мс.';
+    }
+    if (capture || exposure) {
+      document.title = 'ZET · Выдержка и задержка';
+      document.querySelector('h1').textContent = 'Что меняет короткая выдержка';
+      $('light').setAttribute('aria-label', 'Выдержка и повтор');
+      $('step').previousElementSibling.textContent = 'Видеофон';
+      $('p95').previousElementSibling.textContent = 'Скат';
+      $('phase').previousElementSibling.textContent = 'Скат относительно фона';
+      $('motion').value = '0';
+      if (capture) {
+        document.title = 'ZET · AVFoundation и WebGL';
+        document.querySelector('h1').textContent = 'От движения метки до ската';
+        $('light').setAttribute('aria-label', 'Способ захвата и повтор');
+        $('method').textContent +=
+          ' Сравниваем getUserMedia и видео в браузере с захватом через AVFoundation и выводом двух плоскостей NV12 в WebGL. Скат, алгоритм удержания и настройки прогноза одинаковые.';
+      } else
+        $('method').textContent +=
+          ' На одном потоке 720p чередовали автоматическую и ручную экспозицию ZET. В автоматическом режиме камера сообщает последнее ручное значение.';
+    } else if (flow) {
+      document.title = 'ZET · Оптический поток';
+      document.querySelector('h1').textContent = 'Как быстро скат реагирует на скачок';
+      $('motion').value = '0';
+      $('method').textContent +=
+        ' В первых четырёх сериях сравниваем прогноз и тот же прогноз с ранним выводом по оптическому потоку.' +
+        (runs.some((r) => r.mode === 'steady')
+          ? ' В следующих двух сериях проверяем сглаживание при включённом потоке. «Между кадрами» добавляет промежуточный рендер и стабилизацию угла и глубины.'
+          : '');
+    }
+    const width = 4000;
+    let plot, scaled, base;
+    function choose() {
+      const options = runs.filter((r) => r.browser === $('app').value);
+      const modes = exposure
+        ? options.map((o) => o.mode)
+        : preview
+          ? ['720-A', '480', '720-B']
+          : Object.keys(names);
+      if (luma && $('light').dataset.app !== $('app').value) {
+        $('light').dataset.app = $('app').value;
+        $('light').replaceChildren(
+          ...modes
+            .filter((mode) => options.some((o) => o.mode === mode))
+            .map((mode) => new Option(names[mode], mode))
+        );
+        $('light').value = capture
+          ? 'av1'
+          : exposure
+            ? modes[0]
+            : flow
+              ? options.some((o) => o.mode === 'display')
+                ? 'display'
+                : options.some((o) => o.mode === 'steady')
+                  ? 'steady'
+                  : 'flow1'
+              : layers
+                ? 'sync'
+                : preview
+                  ? '720-A'
+                  : $('app').value === 'safari'
+                    ? 'frame'
+                    : 'direct';
+      }
+      const r = options.find((r) =>
+        luma ? r.mode === $('light').value : Number(r.bright) === +$('light').value
+      );
+      $('step').textContent = ms(r.step[0]);
+      $('p95').textContent = ms(r.step[1]);
+      $('phase').textContent = ms(r.sine);
+      if (capture || exposure) {
+        const value = (part) => ms($('motion').value === '1' ? part.sineMs : part.stepMs[0]);
+        $('step').textContent = value(r.layers.video);
+        $('p95').textContent = value(r.layers.ray);
+        $('phase').textContent = value(r.layers.relative);
+      }
+      $('hz').textContent = fmt(r.hz, 2);
+      $('note').textContent =
+        'От получения кадра приложением до готовой позы прошло по медиане ' +
+        fmt(r.rt ?? 0) +
+        ' мс. ' +
+        (r.bright
+          ? 'Оценки плавного движения по яркости и по цвету ската расходятся менее чем на 2 мс.'
+          : 'На тёмном фоне оценки по яркости и по цвету расходятся. Для сравнения лучше использовать скачки.');
+      if (luma) {
+        const body = $('compare').tBodies[0];
+        body.replaceChildren();
+        for (const mode of modes) {
+          const item = options.find((o) => o.mode === mode);
+          if (!item) continue;
+          const tr = body.insertRow();
+          if (item === r) tr.className = 'current';
+          const value = (part) =>
+            $('motion').value === '1'
+              ? Math.round(part.sineMs)
+              : part.steps === 24
+                ? Math.round(part.stepMs[0])
+                : '—';
+          for (const cell of layers
+            ? [
+                names[mode],
+                value(item.layers.video),
+                value(item.layers.ray),
+                value(item.layers.relative),
+              ]
+            : [
+                names[mode],
+                preview ? fmt(item.hz, 2) : fmt(item.rt),
+                Math.round(item.step[0]),
+                Math.round(item.sine),
+              ])
+            tr.insertCell().textContent = cell;
+        }
+        $('note').textContent =
+          'Воркер обработал кадр за ' +
+          fmt(r.worker ?? 0) +
+          ' мс по медиане. Полное распознавание в ' +
+          r.hits +
+          ' из ' +
+          r.n +
+          ' кадров. Удержание не прерывалось.';
+      }
+      if (preview)
+        $('note').textContent =
+          'В серии ' +
+          r.n +
+          ' измерений. Для четырёх последовательных отрезков плавного движения задержка составила ' +
+          r.blocks.map(Math.round).join(' · ') +
+          ' мс.';
+      if (layers)
+        $('note').textContent =
+          ($('motion').value === '1'
+            ? 'В таблице показана задержка при плавном движении.'
+            : 'В таблице показаны медианы для резких скачков.') +
+          ' Полный ID распознан в ' +
+          r.hits +
+          ' из ' +
+          r.n +
+          ' кадров.';
+      if (exposure)
+        $('note').textContent +=
+          (r.exposure.mode === 'A'
+            ? ' Автоэкспозиция.'
+            : ' Заданная выдержка ' + fmt(r.exposure.start.ms) + ' мс.') +
+          ' Частота ' +
+          fmt(r.hz, 2) +
+          ' кадра/с.';
+      if (flow && $('motion').value === '1')
+        $('note').textContent +=
+          ' Изменение горизонтального перемещения ската между соседними кадрами на уровне p95 составляет ' +
+          fmt(r.layers.incrementP95, 2) +
+          ' пикселя. Меньшее значение соответствует более ровному движению.';
+      if (flow && $('motion').value === '0' && r.layers.earlySteps)
+        $('note').textContent +=
+          ' Ранняя поза получена на ' +
+          r.layers.earlySteps +
+          ' из 24 скачков. Медианное опережение полного ответа трекера составляет ' +
+          fmt(r.layers.beforeFinalMs) +
+          ' мс.';
+      plot = r.data.filter((d) => d[1] === +$('motion').value);
+      base = plot[0][0];
+      scaled = (layers ? [2, 3, 4] : [2, 3]).map((i) => {
+        const vals = plot
+          .map((p) => p[i])
+          .filter(Number.isFinite)
+          .sort((a, b) => a - b);
+        const lo = vals[Math.floor(vals.length * 0.05)],
+          hi = vals[Math.floor(vals.length * 0.95)];
+        return (v) => (v - lo) / (hi - lo);
+      });
+      $('start').max = Math.floor(plot.at(-1)[0] - base - width);
+      $('start').value = 0;
+      draw();
+    }
+    function draw() {
+      const canvas = $('chart'),
+        ctx = canvas.getContext('2d'),
+        dpr = devicePixelRatio;
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight,
+        style = getComputedStyle(document.documentElement);
+      const color = (k) => style.getPropertyValue('--' + k);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      const start = +$('start').value,
+        left = base + start;
+      const x = (t) => 16 + ((w - 40) * (t - left)) / width;
+      const y = (p) => (h - 40) * (0.81 - 0.62 * p) + 4;
+      ctx.strokeStyle = color('line');
+      ctx.fillStyle = color('sub');
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 4; i++) {
+        const t = left + i * 1000;
+        ctx.beginPath();
+        ctx.moveTo(x(t), 6);
+        ctx.lineTo(x(t), h - 26);
+        ctx.stroke();
+        ctx.fillText(fmt((t - base) / 1000), x(t), h - 6);
+      }
+      const rows = plot.filter((p) => p[0] >= left && p[0] <= left + width);
+      for (const i of scaled.keys()) {
+        ctx.beginPath();
+        ctx.strokeStyle = color(layers && i === 1 ? 'video' : i ? 'ray' : 'tag');
+        ctx.lineWidth = layers && i === 1 ? 3.5 : 2.5;
+        let move = true;
+        for (const p of rows) {
+          const value = p[2 + i];
+          if (!Number.isFinite(value)) {
+            move = true;
+            continue;
+          }
+          ctx[move ? 'moveTo' : 'lineTo'](x(p[0]), y(scaled[i](value)));
+          move = false;
+        }
+        ctx.stroke();
+      }
+      ctx.fillStyle = color('sub');
+      for (const p of rows.filter((p) => !p.at(-1))) {
+        ctx.beginPath();
+        ctx.arc(x(p[0]), h - 30, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      $('interval').textContent =
+        fmt(start / 1000, 2) + ' – ' + fmt((start + width) / 1000, 2) + ' с от начала серии';
+    }
+    document.querySelectorAll('select').forEach((el) => (el.onchange = choose));
+    $('start').oninput = draw;
+    window.onresize = draw;
+    matchMedia('(prefers-color-scheme:dark)').onchange = draw;
+    choose();
+  </script>
+</html>

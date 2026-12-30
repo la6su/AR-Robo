@@ -1,0 +1,62 @@
+{
+  "browser": "161.0.8219.4",
+  "synthetic": true,
+  "half": {
+    "processed": 60,
+    "detected": 42,
+    "startupFrames": 0,
+    "firstDetectionMs": 0,
+    "firstFrameId": 1,
+    "rawMs": 700,
+    "longestRawMs": 700,
+    "holdMs": 1966.5999999996275,
+    "longestHoldMs": 1966.5999999996275,
+    "interruptions": 1,
+    "losses": 0,
+    "recovered": 1,
+    "lastRecoveryMs": 599.2999999988824,
+    "predictedFrames": 0,
+    "fadingFrames": 0,
+    "partialFrames": 18
+  },
+  "firstMaskMatchMs": {
+    "p50": 1,
+    "p95": 7.199999999254942
+  },
+  "afterEdge": {
+    "processed": 137,
+    "detected": 84,
+    "startupFrames": 0,
+    "firstDetectionMs": 0,
+    "firstFrameId": 1,
+    "rawMs": 799.5999999996275,
+    "longestRawMs": 1266.300000000745,
+    "holdMs": 4532.9000000003725,
+    "longestHoldMs": 4532.9000000003725,
+    "interruptions": 2,
+    "losses": 0,
+    "recovered": 2,
+    "lastRecoveryMs": 1166.7000000011176,
+    "predictedFrames": 0,
+    "fadingFrames": 0,
+    "partialFrames": 53
+  },
+  "afterLong": {
+    "processed": 181,
+    "detected": 98,
+    "startupFrames": 0,
+    "firstDetectionMs": 0,
+    "firstFrameId": 1,
+    "rawMs": 366.90000000037253,
+    "longestRawMs": 1266.300000000745,
+    "holdMs": 366.90000000037253,
+    "longestHoldMs": 4733.300000000745,
+    "interruptions": 3,
+    "losses": 1,
+    "recovered": 3,
+    "lastRecoveryMs": 999.7999999988824,
+    "predictedFrames": 4,
+    "fadingFrames": 6,
+    "partialFrames": 53
+  }
+}

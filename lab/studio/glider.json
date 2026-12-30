@@ -1,0 +1,170 @@
+{
+  "name": "Летучая рыба",
+  "action": "fly",
+  "parts": [
+    {
+      "id": "body",
+      "shape": "sphere",
+      "color": "#4a90d9",
+      "size": [
+        1,
+        0.7,
+        1.4
+      ]
+    },
+    {
+      "id": "wing",
+      "shape": "leaf",
+      "color": "#ff6b6b",
+      "size": [
+        1.8,
+        0.08,
+        1
+      ],
+      "parent": "body",
+      "mount": "right",
+      "at": [
+        0,
+        0.1
+      ],
+      "pair": true,
+      "motion": "flap"
+    },
+    {
+      "id": "star1",
+      "shape": "star",
+      "color": "#ffd93d",
+      "size": [
+        0.28,
+        0.28,
+        0.06
+      ],
+      "parent": "wing",
+      "mount": "top",
+      "at": [
+        0.4,
+        0
+      ]
+    },
+    {
+      "id": "star2",
+      "shape": "star",
+      "color": "#ffd93d",
+      "size": [
+        0.22,
+        0.22,
+        0.06
+      ],
+      "parent": "wing",
+      "mount": "top",
+      "at": [
+        -0.3,
+        0
+      ]
+    },
+    {
+      "id": "star3",
+      "shape": "star",
+      "color": "#ffb347",
+      "size": [
+        0.18,
+        0.18,
+        0.05
+      ],
+      "parent": "wing",
+      "mount": "top",
+      "at": [
+        0,
+        0.55
+      ]
+    },
+    {
+      "id": "eye",
+      "shape": "eye",
+      "color": "#1a1a2e",
+      "size": [
+        0.18,
+        0.22,
+        0.1
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        0.35,
+        0.25
+      ],
+      "pair": true,
+      "motion": "blink"
+    },
+    {
+      "id": "smile",
+      "shape": "smile",
+      "color": "#2d2d44",
+      "size": [
+        0.4,
+        0.15,
+        0.06
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        0,
+        -0.15
+      ]
+    },
+    {
+      "id": "tail",
+      "shape": "cone",
+      "color": "#3a7bc8",
+      "size": [
+        0.3,
+        0.5,
+        0.3
+      ],
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "parent": "body",
+      "mount": "back",
+      "at": [
+        0,
+        0
+      ],
+      "motion": "wag"
+    },
+    {
+      "id": "fin_top",
+      "shape": "triangle",
+      "color": "#5ba0e0",
+      "size": [
+        0.3,
+        0.35,
+        0.06
+      ],
+      "parent": "body",
+      "mount": "top",
+      "at": [
+        0,
+        -0.2
+      ]
+    },
+    {
+      "id": "belly",
+      "shape": "sphere",
+      "color": "#7ec8e3",
+      "size": [
+        0.7,
+        0.25,
+        0.9
+      ],
+      "parent": "body",
+      "mount": "bottom",
+      "at": [
+        0,
+        0
+      ]
+    }
+  ]
+}

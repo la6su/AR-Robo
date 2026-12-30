@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Возврат ската · Lumo</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --fg: #191e35;
+      --muted: #545e78;
+      --grid: #dce1ef;
+      --paper: #fff;
+      --a: #b25511;
+      --b: #633add;
+      --ok: #00796b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --fg: #f6f7ff;
+        --muted: #b6bdd5;
+        --paper: #191e31;
+        --grid: #353d58;
+        --a: #ffab60;
+        --b: #b8a1ff;
+        --ok: #5fe7cb;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 970px;
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+      padding: clamp(12px, 4vw, 36px);
+    }
+    header,
+    .row,
+    footer,
+    .legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -0.04em;
+      margin: 4px 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+    small,
+    p,
+    footer,
+    td,
+    th {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    p {
+      margin: 8px 0 0;
+    }
+    .eyebrow {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 750;
+      color: var(--b);
+    }
+    a,
+    .new {
+      color: var(--b);
+    }
+    .old {
+      color: var(--a);
+    }
+    select,
+    button {
+      padding: 9px 10px;
+      font: inherit;
+      color: var(--fg);
+      border: 1px solid var(--grid);
+      border-radius: 11px;
+      background: var(--paper);
+      cursor: pointer;
+    }
+    select {
+      max-width: 100%;
+    }
+    button[aria-pressed='true'] {
+      color: var(--paper);
+      background: var(--b);
+      border-color: var(--b);
+    }
+    #trials {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin: 20px auto;
+    }
+    #criteria:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    #trials button {
+      padding-inline: 3px;
+    }
+    section {
+      background: var(--paper);
+      padding: clamp(14px, 2.4vw, 24px);
+      border: 1px solid var(--grid);
+      border-radius: 20px;
+      margin: 14px auto;
+    }
+    #cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px auto;
+    }
+    #cards > div,
+    #value {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    #cards b {
+      display: block;
+      font-size: clamp(16px, 2.4vw, 22px);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+    #cards span {
+      white-space: nowrap;
+      color: var(--b);
+    }
+    .legend {
+      justify-content: flex-start;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      overflow: visible;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--muted);
+    }
+    input {
+      width: 100%;
+      margin: 0 0 10px;
+      accent-color: var(--b);
+    }
+    #value {
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      text-align: right;
+      border-collapse: collapse;
+      line-height: 1.35;
+      margin: 12px 0 0;
+    }
+    th,
+    td {
+      font-weight: 500;
+      vertical-align: bottom;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--grid);
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    td {
+      color: var(--fg);
+    }
+    td:last-child {
+      color: var(--b);
+      font-weight: 650;
+    }
+    footer {
+      justify-content: flex-start;
+      gap: 16px;
+    }
+    @media (max-width: 680px) {
+      #trials {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      #cards {
+        gap: 4px;
+      }
+      #cards > div {
+        padding: 8px;
+      }
+      #cards span {
+        display: block;
+      }
+      small,
+      td,
+      th {
+        font-size: 12px;
+      }
+      #cards small {
+        display: block;
+        min-height: 36px;
+      }
+    }
+  </style>
+  <div class="eyebrow">Lumo · ZET USB Webcam · 720p</div>
+  <h1>Возврат ската на метку</h1>
+  <small id="meta"></small>
+  <div id="criteria" hidden>
+    <select id="group" aria-label="Условия замера">
+      <option value="same">Потеря как в № 92</option>
+      <option value="133">Исходная маска · 133 мс</option>
+      <option value="233">Позднее открытие · 233 мс</option>
+      <option value="all">Все срабатывания</option>
+    </select>
+    <small id="groupInfo"></small>
+  </div>
+  <nav id="trials" aria-label="Проходы с ускорением"></nav>
+  <section>
+    <header>
+      <h2 id="title"></h2>
+      <select id="mode" aria-label="Показатель">
+        <option value="camera">Ошибка относительно метки</option>
+        <option value="curve">Остаток коррекции</option>
+        <option value="gain">Выигрыш в положении</option>
+      </select>
+    </header>
+    <p id="info"></p>
+    <div id="cards"></div>
+    <div class="legend">
+      <span class="old">┄ Прежний возврат</span><span class="new">━ Адаптивный возврат</span>
+    </div>
+    <svg id="plot" role="img" aria-label="Отклонение привязки от цели в пикселях"></svg>
+    <input type="range" min="0" step="1" id="sample" aria-label="Момент измерения" />
+    <div id="value" aria-live="polite"></div>
+    <p id="caption"></p>
+  </section>
+  <section>
+    <div class="row">
+      <h2>Проверка плавности</h2>
+      <select id="hz" aria-label="Частота экрана">
+        <option>30 Гц</option>
+        <option selected>60 Гц</option>
+        <option>120 Гц</option>
+      </select>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Пик, px</th>
+          <th>Было</th>
+          <th>Стало</th>
+          <th>Макс. рост<br />в паре</th>
+        </tr>
+      </thead>
+      <tbody id="matrix"></tbody>
+    </table>
+    <p>
+      Моделирование 32 фаз экрана. В середине таблицы показан максимум по всем фазам. Справа указана
+      наибольшая прибавка при одной и той же фазе. Изменение шага учитывает направление движения.
+    </p>
+  </section>
+  <footer>
+    <a id="raw">Исходные данные</a><a id="json">Расчёт JSON</a
+    ><span>Повтор без камеры · 800 × 450 px</span>
+  </footer>
+  <script>
+    const data = /* REPORT */ null;
+    const $ = (id) => document.getElementById(id);
+    const fmt = (v, n = 2) => (Number.isFinite(v) ? v.toFixed(n).replace('.', ',') : '–');
+    const soft = data.softBrake;
+    const motion = data.targetMotion || data.motionPair;
+    const limit = data.jerkLimit || data.jerkPair || motion;
+    const jerkPair = data.brakePair || limit;
+    const paired = data.clockPair || jerkPair || soft;
+    const split = data.splitClock || paired;
+    const live = data.live || split;
+    if (live) {
+      const gap = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+      data.events = data.events
+        .filter((e) => e.active || data.motionPair)
+        .map((e) => {
+          const metrics = (k) => ({ ...e[k], peak: e[k].jump, error120: e[k].mean });
+          const toSeries = (fn) =>
+            e.points.slice(1).map((p, i) => ({ ms: p.ms, before: fn(p, 'a', i), after: fn(p, 'b', i) }));
+          return {
+            ...e,
+            before: metrics('a'),
+            after: metrics('b'),
+            dir: -1,
+            trace: e.camera.map((p) => ({ ...p, before: p.a, after: p.b })),
+            curve: toSeries((p, k) => gap(p[k], p.target)),
+            changes: e.changes?.map((p) => ({ ms: p.ms, before: p.a, after: p.b })),
+            jerk: jerkPair
+              ? e.changes
+                  .filter((p) => p.jerk)
+                  .map((p) => ({ ms: p.ms, before: p.jerk.a, after: p.jerk.b }))
+              : undefined,
+            braking: paired
+              ? e.changes.map((p) => ({ ms: p.ms, before: p.braking.a, after: p.braking.b }))
+              : undefined,
+            steps: toSeries((p, k, i) => gap(p[k], e.points[i][k])).filter(
+              (p, i, a) => i === 0 || a[i - 1].ms < 120
+            ),
+          };
+        });
+      $('mode').add(new Option('Шаг отрисовки', 'steps'));
+      $('criteria').hidden = false;
+      $('hz').hidden = true;
+      $('matrix').closest('table').querySelector('th:last-child').textContent = 'Разница';
+      $('matrix').closest('table').nextElementSibling.textContent =
+        'WebGL учитывает все отправленные отрисовки. Для оценки по тактам браузера взята последняя позиция к каждому вызову requestAnimationFrame. Монитор может показать меньше кадров.';
+      document.querySelector('footer span').textContent = 'Живой замер · Яндекс Браузер · 800 × 450 px';
+      document.querySelector('h1').textContent = 'Скат на ZET · повтор № 92';
+      if (split) {
+        document.title = 'Возврат ската · Повтор замера ZET';
+        document.querySelector('h1').textContent = 'Возврат ската после перекрытия';
+        document.querySelector('.eyebrow').textContent = 'Lumo · ZET · Повтор по журналу';
+        document.querySelector('.old').textContent = '┄ Скорость по отрисовке';
+        document.querySelector('.new').textContent = '━ Скорость по кадрам ZET';
+        document.querySelector('footer span').textContent =
+          'Повтор без камеры · Яндекс Браузер · 800 × 450 px';
+        $('mode').add(new Option('Изменение шага по тактам', 'changes'));
+        $('mode').value = 'curve';
+        $('group').options[0].textContent = 'Как в № 52 · 300 мс без чтения';
+        $('matrix').closest('table').nextElementSibling.textContent +=
+          ' Изменение шага учитывает направление движения. Пики с 60 мс учитывают отсчёты до первого такта после 140 мс включительно.';
+      }
+      if (!data.matched?.n) $('group').value = 'all';
+      if (paired) {
+        document.title = 'ZET · Торможение ската';
+        document.querySelector('h1').textContent = 'Торможение ската при возврате';
+        document.querySelector('.eyebrow').textContent = data.controlled
+          ? 'Lumo · ZET · Контроль с программным вмешательством'
+          : 'Lumo · ZET · Прямой замер 720p';
+        document.querySelector('footer span').textContent = 'Яндекс Браузер · Анализ в 800 × 450 px';
+        $('mode').add(new Option('Торможение по тактам', 'braking'));
+        $('mode').value = 'braking';
+        $('group').replaceChildren(
+          new Option('Повторы № 52 · 133 мс', '133'),
+          new Option('Повторы № 57 · 233 мс', '233'),
+          ...(data.sameLoss.n ? [new Option('Совпал пропуск ID', 'loss')] : []),
+          ...(data.sameTiming.n ? [new Option('Совпали пропуск и интервалы', 'timing')] : []),
+          new Option('Все срабатывания', 'all')
+        );
+        $('group').value = 'all';
+      }
+      if (jerkPair) {
+        document.title = 'ZET · Сравнение торможения';
+        document.querySelector('h1').textContent = 'Скат после перекрытия';
+        document.querySelector('.eyebrow').textContent = 'Lumo · ZET · Прямой замер двух кривых';
+        $('mode').add(new Option('Рывок по тактам', 'jerk'));
+        document.querySelector('.old').textContent = '┄ До изменения';
+        document.querySelector('.new').textContent = '━ Плавное торможение';
+        $('group').replaceChildren(
+          ...[11, 19, 23].map(
+            (n) =>
+              new Option(
+                'Условия № ' + n + ' · ' + (n === 11 ? 'естественные пропуски' : 'контроль'),
+                'source' + n
+              )
+          ),
+          new Option('Совпали пропуски и интервалы', 'timing'),
+          new Option('Сработало сглаживание', 'changed'),
+          new Option('Все активные возвраты', 'all')
+        );
+        $('group').value = location.hash || !data.sameTiming.n ? 'all' : 'timing';
+        $('matrix').closest('table').nextElementSibling.textContent +=
+          ' Рывок измерен по третьей разности координат за четыре такта в px/такт³.';
+      }
+      if (limit) {
+        document.title = 'ZET · Рывок при возврате ската';
+        document.querySelector('h1').textContent = 'Первые такты возврата ската';
+        document.querySelector('.eyebrow').textContent = 'Lumo · Повтор журнала ZET · Яндекс Браузер';
+        document.querySelector('.old').textContent = '┄ Плавное торможение';
+        document.querySelector('.new').textContent = '━ С ограничением рывка';
+        document.querySelector('footer span').textContent = 'Повтор без камеры · 800 × 450 px';
+        $('matrix').closest('table').querySelector('th').textContent = 'Показатель';
+        $('mode').value = 'jerk';
+        $('group').value = 'all';
+      }
+      if (data.jerkPair) {
+        document.querySelector('h1').textContent = 'Скат после перекрытия · условия № 80';
+        document.querySelector('.eyebrow').textContent = 'Lumo · ZET · Прямой замер двух кривых';
+        document.querySelector('footer span').textContent = 'Яндекс Браузер · Анализ в 800 × 450 px';
+        $('group').replaceChildren(
+          ...(data.samePhase.n ? [new Option('Совпали интервалы и фаза экрана', 'phase')] : []),
+          ...(data.sameTiming.n ? [new Option('Совпали пропуски и интервалы', 'timing')] : []),
+          ...(data.sameLoss.n ? [new Option('Совпали пропуски ID', 'loss')] : []),
+          new Option('На экране без ограничения', 'shownA'),
+          new Option('На экране с ограничением', 'shownB'),
+          new Option('Все активные возвраты', 'all')
+        );
+        $('group').value = location.hash
+          ? 'all'
+          : data.samePhase.n
+            ? 'phase'
+            : data.sameTiming.n
+              ? 'timing'
+              : 'all';
+      }
+      if (motion) {
+        document.title = 'ZET · Компенсация движения цели';
+        document.querySelector('h1').textContent = 'Скат и движущаяся метка';
+        document.querySelector('.old').textContent = '┄ Без компенсации';
+        document.querySelector('.new').textContent = '━ С компенсацией';
+        $('group').replaceChildren(
+          new Option(data.motionPair ? 'Все проходы' : 'Все активные возвраты', 'all'),
+          new Option('Сработала компенсация', 'changed'),
+          ...(data.motionPair
+            ? [
+                new Option('Метка продолжила движение', 'continued'),
+                new Option('В движении с компенсацией', 'movingChanged'),
+                new Option('Поздний рывок вырос', 'tailHigher'),
+                new Option('Повторное появление', 'reappeared'),
+                new Option('Все адаптивные возвраты', 'active'),
+                ...(data.samePhase.n ? [new Option('Совпали условия № 26', 'phase')] : []),
+                ...[0, 50, 67, 83].map(
+                  (ms) =>
+                    new Option(
+                      ms ? 'Маска раньше на ' + ms + ' мс' : 'Исходная траектория № 26',
+                      'lead' + ms
+                    )
+                ),
+                new Option('На экране без компенсации', 'shownA'),
+                new Option('На экране с компенсацией', 'shownB'),
+              ]
+            : [new Option('Совпали условия № 80', 'phase')]),
+          new Option('Кривая не изменилась', 'unchanged')
+        );
+        if (data.motionPair) {
+          document.querySelector('h1').textContent = 'Скат в движении · повтор № 26';
+          $('trials').setAttribute('aria-label', 'Проходы ZET');
+          $('group').value = location.hash
+            ? 'all'
+            : data.movingChanged.n
+              ? 'movingChanged'
+              : data.affected.n
+                ? 'changed'
+                : 'all';
+        }
+      }
+      if (soft) {
+        document.title = 'Скат · Плавная остановка';
+        document.querySelector('h1').textContent = 'Последние кадры возврата';
+        document.querySelector('.eyebrow').textContent =
+          'Lumo · Повтор журнала ZET · ' + (data.controlled ? 'Контрольная серия' : 'Основная серия');
+        document.querySelector('.old').textContent = '┄ До изменения';
+        document.querySelector('.new').textContent = '━ Плавное торможение';
+        document.querySelector('footer span').textContent = 'Повтор без камеры · 800 × 450 px';
+        $('group').add(new Option('Выбранные проходы', 'focus'), 0);
+        $('group').add(new Option('Сработало сглаживание', 'changed'), 1);
+        $('group').value =
+          location.hash && !data.focus.includes(Number(location.hash.slice(1))) ? 'all' : 'focus';
+        $('matrix').closest('table').nextElementSibling.textContent +=
+          ' Время тактов и отрисовок приведено к одной точности. Пик торможения с прежним сравнением времени приведён отдельно.';
+      }
+    }
+    let trial, choices;
+    $('raw').href = data.file;
+    $('json').href =
+      data.file.slice(0, -5) +
+      (data.targetMotion
+        ? '-target-motion.json'
+        : data.jerkLimit
+          ? '-jerk-limit.json'
+          : soft
+            ? '-soft-brake.json'
+            : data.splitClock
+              ? '-clocks.json'
+              : live
+                ? '-analysis.json'
+                : '-catchup.json');
+    $('meta').textContent = live
+      ? data.frames +
+        ' кадров камеры · ' +
+        data.draws +
+        ' отрисовок · Прошли проверку ' +
+        (data.trials - data.issues.length) +
+        ' из ' +
+        data.trials +
+        ' проходов'
+      : data.trials +
+        ' проходов · ' +
+        data.returns +
+        ' возвратов ID · Ускорение в ' +
+        data.events.length +
+        ' случаях';
+    function chooseGroup() {
+      const group = $('group').value;
+      choices = data.events.filter(
+        (e) =>
+          !live ||
+          group === 'all' ||
+          (group === 'phase' && e.samePhase) ||
+          (group === 'shownA' && e.baseline) ||
+          (group === 'shownB' && !e.baseline) ||
+          (group === 'continued' && e.continued) ||
+          (group === 'active' && e.active) ||
+          (group === 'tailHigher' && e.delta.tailJerk > 0.001) ||
+          (group === 'reappeared' && e.reappeared) ||
+          (group === 'movingChanged' && e.continued && e.changed) ||
+          group === 'lead' + e.maskLead ||
+          group === 'source' + e.source ||
+          (group === 'focus' && data.focus.includes(e.index)) ||
+          (group === 'changed' && e.changed) ||
+          (group === 'unchanged' && !e.changed) ||
+          (group === 'loss'
+            ? e.sameLoss
+            : group === 'timing'
+              ? e.sameTiming
+              : group === 'same'
+                ? e.sameGap
+                : +group === e.mask)
+      );
+      trial = choices.find((e) => e.index === (live ? 52 : 92)) ?? choices[0];
+      if (paired)
+        trial =
+          choices.find(
+            (e) =>
+              e.index ===
+              Number(location.hash.slice(1) || (data.targetMotion ? 26 : data.jerkLimit ? 80 : 0))
+          ) ??
+          (data.jerkPair
+            ? (choices.find((e) => e.samePhase) ?? choices.find((e) => e.sameTiming))
+            : undefined) ??
+          (soft || jerkPair ? choices[0] : undefined) ??
+          choices
+            .filter((e) => e.sameTiming && e.bothAdaptive)
+            .toSorted((a, b) => b.delta.braking - a.delta.braking)[0] ??
+          choices.toSorted((a, b) => b.delta.braking - a.delta.braking)[0];
+      $('trials').replaceChildren();
+      $('groupInfo').textContent =
+        soft || limit
+          ? 'Выбрано ' + choices.length + ' из ' + data.events.length + ' возвратов'
+          : 'Срабатываний в группе · ' + choices.length;
+      if (!trial) {
+        document.querySelectorAll('section').forEach((el) => (el.hidden = true));
+        return;
+      }
+      document.querySelectorAll('section').forEach((el) => (el.hidden = false));
+      for (const e of choices) {
+        const btn = document.createElement('button');
+        btn.textContent = '№' + e.index;
+        btn.onclick = () => {
+          trial = e;
+          if (paired) history.replaceState(null, '', '#' + e.index);
+          update();
+        };
+        $('trials').append(btn);
+      }
+      update();
+    }
+    function display() {
+      if (live) {
+        $('matrix').innerHTML = [
+          ['Шаг WebGL', 'jump'],
+          ['Изменение шага', 'change'],
+          ['Шаг по тактам', 'rafJump'],
+          ['Изменение по тактам', 'rafChange'],
+          ...(split ? [['С 60 мс по тактам', 'tailChange']] : []),
+          ...(paired ? [['Торможение с 60 мс', 'braking']] : []),
+          ...(jerkPair
+            ? [
+                ['Рывок за весь возврат', 'jerk'],
+                ['Рывок с 60 мс', 'tailJerk'],
+              ]
+            : []),
+          ...(limit
+            ? [
+                ['Рывок 30–60 мс', 'earlyJerk'],
+                ['Рывок 30–60 мс при 60 Гц', 'earlyJerk60'],
+                ['Ошибка 0–30 мс, px', 'meanFirst'],
+                ['Ошибка 30–60 мс, px', 'meanEarly'],
+                ['Ошибка 60–120 мс, px', 'meanTail'],
+                ['Ошибка 0–120 мс, px', 'mean'],
+                ['Конец кривой, мс', 'duration'],
+                ['Совмещение, мс', 'settled'],
+              ]
+            : []),
+        ]
+          .map(
+            ([label, key]) =>
+              '<tr><td>' +
+              label +
+              '</td><td>' +
+              fmt(trial.a[key]) +
+              '</td><td>' +
+              fmt(trial.b[key]) +
+              '</td><td>' +
+              fmt(trial.delta[key], 3) +
+              '</td></tr>'
+          )
+          .join('');
+        if (soft) {
+          const legacy = trial.legacyTiming;
+          $('matrix').insertAdjacentHTML(
+            'beforeend',
+            '<tr><td>Прежний расчёт времени</td><td>' +
+              fmt(legacy.a.braking) +
+              '</td><td>' +
+              fmt(legacy.b.braking) +
+              '</td><td>' +
+              fmt(legacy.delta.braking, 3) +
+              '</td></tr>'
+          );
+        }
+        return;
+      }
+      const hz = parseInt($('hz').value),
+        a = trial.display[hz];
+      $('matrix').innerHTML = [
+        ['Шаг', 'peak'],
+        ['Изменение шага', 'change'],
+      ]
+        .map(([label, key]) => {
+          const row = a[key];
+          return (
+            '<tr><td>' +
+            label +
+            '</td><td>' +
+            fmt(row.before.max) +
+            '</td><td>' +
+            fmt(row.after.max) +
+            '</td><td>' +
+            fmt(Math.max(0, row.delta.max), 3) +
+            '</td></tr>'
+          );
+        })
+        .join('');
+    }
+    function seriesFor(t, mode) {
+      if (mode === 'jerk') return t.jerk;
+      if (mode === 'braking') return t.braking;
+      return mode === 'changes'
+        ? t.changes
+        : mode === 'steps'
+          ? t.steps
+          : mode === 'camera'
+            ? t.trace
+            : t.curve;
+    }
+    function update() {
+      const t = trial;
+      [...$('trials').children].forEach((el, i) => el.setAttribute('aria-pressed', choices[i] === t));
+      $('title').textContent = 'Проход №' + t.index + ' · ' + (t.dir > 0 ? 'вправо' : 'влево');
+      if (paired) $('title').textContent = 'Проход №' + t.index + ' · условия №' + t.source;
+      $('info').textContent = split
+        ? 'Кадр ' +
+          t.frame +
+          ' · Интервал съёмки ' +
+          fmt(t.mediaMs, 1) +
+          ' мс · Между расчётами позы ' +
+          fmt(t.displayMs, 1) +
+          ' мс · Скорость ' +
+          fmt((1000 * t.travel) / t.displayMs, 1) +
+          ' → ' +
+          fmt((1000 * t.travel) / t.mediaMs, 1) +
+          ' px/с'
+        : live
+          ? 'На экране ' +
+            (t.baseline ? 'прежний' : 'адаптивный') +
+            ' возврат · Кадр ' +
+            t.frame +
+            ' · Маска ' +
+            fmt(t.scheduled, 1) +
+            ' мс · Без ID ' +
+            t.miss +
+            ' кадров · Между чтениями ' +
+            fmt(t.gap, 0) +
+            ' мс'
+          : 'Кадр ' +
+            t.frame +
+            ' · ' +
+            fmt(t.speed, 1) +
+            ' ширины метки/с · Перекрытие ' +
+            t.mask +
+            ' мс · Кадров без ID ' +
+            t.missed;
+      if (paired)
+        $('info').textContent +=
+          ' · Между чтениями ID ' +
+          fmt(t.gap, 0) +
+          ' мс · На экране ' +
+          (t.baseline ? 'прежняя' : 'новая') +
+          ' версия';
+      if (soft)
+        $('info').textContent =
+          'Кадр ' +
+          t.frame +
+          ' · Между чтениями ID ' +
+          fmt(t.gap, 0) +
+          ' мс · Конец кривой ' +
+          fmt(t.b.duration, 1) +
+          ' мс · ' +
+          (t.changed
+            ? 'Пиковое торможение ' + fmt((t.delta.braking * 100) / t.a.braking, 1) + '%'
+            : 'Кривая осталась прежней');
+      if (data.brakePair) {
+        $('info').textContent =
+          'На экране ' +
+          (t.baseline ? 'прежняя кривая' : 'плавное торможение') +
+          ' · Перекрытие ' +
+          fmt(t.scheduled, 1) +
+          ' мс · Между чтениями ID ' +
+          fmt(t.gap, 0) +
+          ' мс · Между обновлениями ' +
+          fmt(t.displayMs, 1) +
+          ' мс' +
+          (t.source === 11 ? ' · Естественные пропуски' : ' · Пропуск до 300 мс и задержка 23 мс') +
+          (t.sameTiming ? ' · Совпали пропуски и интервалы' : '') +
+          (t.changed ? '' : ' · Кривая осталась прежней');
+      }
+      if (limit)
+        $('info').textContent =
+          'Кадр ' +
+          t.frame +
+          ' · Между чтениями ID ' +
+          fmt(t.gap, 0) +
+          ' мс · Конец кривой ' +
+          fmt(t.b.duration) +
+          ' мс · Ранний пик ' +
+          fmt((100 * t.delta.earlyJerk) / t.a.earlyJerk, 1) +
+          '%';
+      if (motion && t.active)
+        $('info').textContent =
+          'Кадр ' +
+          t.frame +
+          ' · Сдвиг цели ' +
+          fmt(t.travel) +
+          ' px за ' +
+          fmt(t.mediaMs, 1) +
+          ' мс съёмки · Между обновлениями ' +
+          fmt(t.displayMs, 1) +
+          ' мс · ' +
+          (t.changed
+            ? 'Ранний пик ' + fmt((100 * t.delta.earlyJerk) / t.a.earlyJerk, 1) + '%'
+            : 'Кривая не изменилась');
+      if (data.motionPair && !t.active)
+        $('info').textContent =
+          'Кадр ' +
+          t.frame +
+          (t.reappeared ? ' · Повторное появление без коррекции положения' : ' · Обычная коррекция') +
+          (t.interrupted ? ' · ID снова потерян' : '') +
+          ' · Первый шаг ' +
+          fmt(t.a.step) +
+          ' px · Непрозрачность ' +
+          fmt(100 * t.alpha, 1) +
+          '%';
+      if (data.motionPair)
+        $('info').textContent +=
+          ' · На экране ' +
+          (t.baseline ? 'без компенсации' : 'с компенсацией') +
+          ' · Маска ' +
+          fmt(t.scheduled, 1) +
+          ' мс' +
+          (t.maskLead ? ' на ' + t.maskLead + ' мс раньше' : '') +
+          ' · Движение метки между кадрами 2 и 3 — ' +
+          fmt(t.nextTravel) +
+          ' px' +
+          (t.active ? ' · Первый такт через ' + fmt(t.phaseMs, 1) + ' мс' : '') +
+          ' · Между чтениями ID ' +
+          fmt(t.gap, 0) +
+          ' мс' +
+          ' · Поздний пик на ' +
+          fmt(t.tailPeakMs, 1) +
+          ' мс при непрозрачности ' +
+          fmt(t.tailAlpha * 100, 1) +
+          '%' +
+          (t.resetPx != null
+            ? ' · До старта стенд вернул ската вправо на ' + fmt(t.resetPx, 1) + ' px'
+            : '');
+      else if (data.jerkPair)
+        $('info').textContent +=
+          ' · На экране ' +
+          (t.baseline ? 'без ограничения' : 'с ограничением') +
+          ' · Перекрытие ' +
+          fmt(t.scheduled, 1) +
+          ' мс · Между обновлениями ' +
+          fmt(t.displayMs, 1) +
+          ' мс · Первый такт ' +
+          fmt(t.phaseMs, 1) +
+          ' мс';
+      if (data.controlled)
+        $('info').textContent +=
+          t.source === 52
+            ? ' · Пропуск чтений до 300 мс и задержка подтверждения на 23 мс'
+            : ' · Удержание скорости отключено';
+      if (paired && !soft && t.active && !t.bothAdaptive)
+        $('info').textContent += ' · Ускорение сработало только у одной версии';
+      $('cards').innerHTML = [
+        ['До 1 px, мс', 'within', live ? 1 : 0],
+        limit
+          ? ['Ошибка 30–60 мс, px', 'meanEarly', 2]
+          : paired
+            ? ['Ошибка 60–120 мс, px', 'meanTail', 2]
+            : ['Ошибка за 120 мс, px', 'error120', 2],
+        limit
+          ? ['Рывок 30–60 мс, px/такт³', 'earlyJerk', 2]
+          : paired
+            ? ['Торможение, px', 'braking', 2]
+            : split
+              ? ['Коррекция, мс', 'duration', 1]
+              : ['Пик шага, px', 'peak', 2],
+      ]
+        .map(
+          ([label, key, n]) =>
+            '<div><small>' +
+            label +
+            '</small><b>' +
+            fmt(t.before[key], n) +
+            ' <span>→ ' +
+            fmt(t.after[key], n) +
+            '</span></b></div>'
+        )
+        .join('');
+      const mode = $('mode').value;
+      const dense = mode !== 'camera';
+      const series = seriesFor(t, mode);
+      $('sample').max = series.length - 1;
+      $('sample').value =
+        paired && mode === 'changes'
+          ? series.findIndex((p) => p.ms === t.b.tailAt)
+          : data.splitClock && (mode === 'curve' || mode === 'gain') && t.best.a - t.best.b > 0.001
+            ? series.findIndex((p) => p.ms === t.best.ms)
+            : live && dense
+              ? series.findIndex((p) => p.ms >= t.after.within)
+              : dense
+                ? Math.round(t.after.within)
+                : series.length - 2;
+      if (mode === 'braking')
+        $('sample').value = series.findIndex((p) => p.ms >= 60 && p.after === t.b.braking);
+      if (mode === 'jerk') $('sample').value = series.findIndex((p) => p.ms === t.b.jerkAt);
+      if (mode === 'jerk' && limit)
+        $('sample').value = series.findIndex(
+          (p) => p.ms >= 30 && p.ms < 60 && p.before === t.a.earlyJerk
+        );
+      if (mode === 'jerk' && data.motionPair && t.delta.tailJerk > 0.001)
+        $('sample').value = series.findIndex((p) => p.ms === t.tailPeakMs);
+      if (motion && mode === 'gain')
+        $('sample').value = series.indexOf(
+          series.reduce((a, b) => (a.before - a.after > b.before - b.after ? a : b))
+        );
+      $('caption').textContent =
+        mode === 'braking'
+          ? 'На сколько пикселей сократился шаг ската по сравнению с предыдущим тактом браузера. Чем выше пик, тем резче торможение.'
+          : mode === 'changes'
+            ? 'Разность соседних векторов перемещения на тактах браузера. Чем выше точка, тем резче изменилась скорость или направление. Неровный интервал тактов тоже влияет на показатель.'
+            : mode === 'steps'
+              ? 'Длина перемещения между последовательными отрисовками WebGL. Первый отсчёт включает смещение от последней позы до возврата ID.'
+              : live && mode === 'curve'
+                ? 'Расстояние до цели фильтра в каждой отрисовке Three.js. Время до 1 px измеряется по первому попаданию в этот радиус.'
+                : mode === 'camera'
+                  ? 'Ноль времени совпадает с возвратом ID. Точки показывают ошибку по горизонтали относительно красного ориентира на кадрах камеры. Карточка в центре показывает среднюю ошибку за первые 120 мс.'
+                  : mode === 'curve'
+                    ? 'Расстояние от привязки до текущей цели фильтра. Кривая рассчитана с шагом 1 мс. Время до 1 px относится к этой кривой.'
+                    : 'Разница между остатками двух коррекций в каждый момент времени. Чем выше линия, тем ближе новая привязка к цели фильтра.';
+      if (paired && mode === 'camera')
+        $('caption').textContent =
+          'Ошибка по горизонтали относительно красного ориентира на кадрах ZET. Средняя ошибка в карточке рассчитана с 60 до 120 мс после возврата ID.';
+      if (mode === 'jerk')
+        $('caption').textContent =
+          'Изменение ускорения за такт по четырём позициям ската. Левый пик приходится на начало возврата. Справа от 60 мс видна остановка. На график влияет и длительность тактов.';
+      if (limit && mode === 'camera')
+        $('caption').textContent =
+          'Абсолютная ошибка по горизонтали относительно красного ориентира на кадрах ZET. Среднее по выделенному интервалу учитывает время между кадрами.';
+      if (limit && mode === 'jerk')
+        $('caption').textContent =
+          'Цветом выделен интервал 30–60 мс. Рывок учитывает четыре последовательные позиции ската, включая такты перед выделенным участком. В таблице есть пересчёт на равные интервалы при 60 Гц.';
+      display();
+      draw();
+    }
+    function draw() {
+      const t = trial,
+        mode = $('mode').value,
+        gain = mode === 'gain';
+      const series = seriesFor(t, mode);
+      const selected = series[+$('sample').value];
+      const val = (p, k) =>
+        mode === 'camera' ? Math.abs(p[k] - p.source) : gain ? p.before - p.after : p[k];
+      const mx = Math.max(0.1, ...series.flatMap((p) => [val(p, 'before'), val(p, 'after')]));
+      const top = mx > 8 ? Math.ceil(mx / 4) * 4 : Math.ceil(mx * 10) / 10;
+      const bottom = gain ? Math.floor(10 * Math.min(0, ...series.map((p) => val(p, 'after')))) / 10 : 0;
+      const svg = $('plot'),
+        w = svg.clientWidth,
+        h = w < 480 ? 202 : 248;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      const t0 = Math.min(0, series[0].ms),
+        t1 = series.at(-1).ms;
+      const X = (ms) => 40 + ((w - 78) * (ms - t0)) / (t1 - t0),
+        Y = (v) => h - 28 - ((h - 48) * (v - bottom)) / (top - bottom);
+      const unit = mode === 'jerk' ? 'px/такт³' : 'px';
+      svg.setAttribute('aria-label', $('mode').selectedOptions[0].textContent + ', ' + unit);
+      let html = '<text x="6" y="10">' + unit + '</text>';
+      if (limit)
+        html +=
+          '<rect x="' +
+          X(30) +
+          '" y="' +
+          Y(top) +
+          '" width="' +
+          (X(60) - X(30)) +
+          '" height="' +
+          (Y(bottom) - Y(top)) +
+          '" fill="var(--b)" opacity="0.09"/>';
+      const line = (x, y, u, v, color = 'var(--grid)') =>
+        '<line x1="' + x + '" x2="' + u + '" y1="' + y + '" y2="' + v + '" stroke="' + color + '"/>';
+      for (let i = 0; i < 5; i++) {
+        const v = bottom + ((top - bottom) * i) / 4;
+        html +=
+          line(40, Y(v), w - 38, Y(v)) +
+          '<text x="33" y="' +
+          (Y(v) + 4) +
+          '" text-anchor="end">' +
+          fmt(v, top < 1 ? 2 : top < 8 ? 1 : 0) +
+          '</text>';
+      }
+      for (let ms = t0 <= -25 ? -25 : 0; ms <= 120; ms += ms < 0 ? 25 : 30) {
+        html +=
+          line(X(ms), Y(bottom), X(ms), Y(top)) +
+          '<text x="' +
+          X(ms) +
+          '" y="' +
+          (h - 8) +
+          '" text-anchor="middle">' +
+          ms +
+          '</text>';
+      }
+      html += '<text x="' + (w - 18) + '" y="' + (h - 8) + '">мс</text>';
+      if (bottom < 0) html += line(40, Y(0), w - 38, Y(0), 'var(--muted)');
+      html += line(X(selected.ms), Y(bottom), X(selected.ms), Y(top), 'var(--muted)');
+      for (const k of gain ? ['after'] : ['after', 'before']) {
+        const color = k === 'before' ? 'var(--a)' : 'var(--b)';
+        const coords = series.map((p) => X(p.ms) + ',' + Y(val(p, k))).join(' ');
+        html +=
+          '<polyline fill="none" stroke="' +
+          color +
+          '" stroke-width="' +
+          (k === 'before' ? 2 : 3) +
+          '" points="' +
+          coords +
+          '" ' +
+          (k === 'before' ? 'stroke-dasharray="6 5"' : '') +
+          '/>';
+        for (const p of live || mode === 'camera' ? series : [selected])
+          html +=
+            '<circle cx="' +
+            X(p.ms) +
+            '" cy="' +
+            Y(val(p, k)) +
+            '" r="' +
+            (p === selected ? 5 : 3) +
+            '" fill="' +
+            color +
+            '" stroke="var(--paper)"/>';
+      }
+      svg.innerHTML = html;
+      document.querySelector('.legend').style.display = gain ? 'none' : 'flex';
+      $('value').textContent =
+        (selected.frame ? 'Кадр ' + selected.frame + ' · ' : '') +
+        fmt(selected.ms, 1) +
+        ' мс · ' +
+        (gain
+          ? 'Выигрыш ' + fmt(val(selected, 'after'))
+          : fmt(val(selected, 'before')) + ' → ' + fmt(val(selected, 'after'))) +
+        ' ' +
+        unit;
+      svg.onpointerdown = svg.onpointermove = (e) => {
+        const x = e.clientX - svg.getBoundingClientRect().left;
+        const point = series.reduce((a, b) => (Math.abs(X(a.ms) - x) <= Math.abs(X(b.ms) - x) ? a : b));
+        if (point !== selected) {
+          $('sample').value = series.indexOf(point);
+          draw();
+        }
+      };
+    }
+    $('mode').onchange = update;
+    $('hz').onchange = display;
+    $('sample').oninput = draw;
+    window.onresize = () => {
+      if (trial) draw();
+    };
+    $('group').onchange = chooseGroup;
+    chooseGroup();
+  </script>
+</html>

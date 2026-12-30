@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="800" viewBox="0 0 720 800">
+<rect width="720" height="800" fill="#fffcf4"/>
+<defs>
+<filter id="pen" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency=".047" numOctaves="3" result="wobble"/>
+<feDisplacementMap in="SourceGraphic" in2="wobble" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+</defs>
+<g stroke="#29314d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" filter="url(#pen)">
+<path d="M259 410 Q130 453 141 684 Q205 641 286 596ZM461 410Q590 453 579 684Q520 644 428 593Z" fill="#8a60dd"/>
+<path d="M305 612Q287 685 360 755Q426 689 417 611Z" fill="#ff8834"/>
+<path d="M338 625 Q323 675 361 711 Q395 674 382 625Z" fill="#ffde55" stroke="none"/>
+<path d="M273 555 L257 629 Q364 655 462 629 L445 555 Z" fill="#4a5678"/>
+<path d="M357 57 C245 186 202 322 237 554 Q241 590 362 588 Q481 588 485 550 C510 334 491 211 357 57Z" fill="#48cfbe"/>
+<path d="M357 57 Q293 120 261 219 Q360 253 464 218 Q435 134 357 57Z" fill="#ff715f"/>
+<path d="M244 530 Q366 550 482 530 L483 552 Q480 589 359 588 Q244 586 238 555 L235 530Z" fill="#ff715f"/>
+<circle cx="360" cy="331" r="79" fill="#ffd34c"/><circle cx="360" cy="331" r="55" fill="#26477f"/>
+<ellipse cx="339" cy="309" rx="14" ry="17" fill="#f3fbff" stroke="none"/>
+<path d="M361 427l14 27 32 4-23 23 5 31-28-15-30 15 6-32-24-22 33-4Z" stroke-width="6" fill="#ffdb4f"/>
+<path d="M294 192Q306 150 342 118M256 382L259 442M166 601Q170 561 188 536" stroke="#fff" opacity=".7" stroke-width="13" fill="none"/>
+</g></svg>

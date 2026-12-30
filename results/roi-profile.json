@@ -1,0 +1,206 @@
+{
+  "browser": "Headless Chromium 161.0.8219.4",
+  "platform": "darwin",
+  "arch": "x64",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF",
+  "config": {
+    "width": 800,
+    "height": 450,
+    "side": 210,
+    "cx": 375,
+    "cy": 150,
+    "frames": 120,
+    "warmup": 30,
+    "modes": [
+      "full",
+      "fast",
+      "adaptive"
+    ]
+  },
+  "input": "Synthetic canvas VideoFrame of tag36h11 ID 0 on white paper. Motion ±25 px x, ±8 px y, ±0.06 rad roll. No physical camera.",
+  "method": "One warmed Worker per mode. Identical frames processed sequentially in rotating order without pacing. Reset before frame 0, initial full scan included.",
+  "metrics": "Milliseconds, nearest-rank percentiles. workerMs = prepareMs + detectMs + poseMs + outputMs + otherMs per frame. prepareMs includes draw, readback, gray and copy. ms covers tracker.track only. Percentiles do not add. Sub-tick durations may appear as zero.",
+  "excludes": "Sensor, capture, frame generation, message transport, Three.js rendering and display.",
+  "rows": [
+    {
+      "mode": "full",
+      "found": 120,
+      "retries": 0,
+      "roiFrames": 0,
+      "analyzedAreaPct": {
+        "p50": 100,
+        "p95": 100
+      },
+      "detectedSidePx": {
+        "p50": 210.006,
+        "p95": 210.055
+      },
+      "timings": {
+        "copyMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "grayMs": {
+          "p50": 0.5,
+          "p95": 0.8
+        },
+        "readbackMs": {
+          "p50": 0.9,
+          "p95": 1.6
+        },
+        "poseMs": {
+          "p50": 0.2,
+          "p95": 0.4
+        },
+        "detectMs": {
+          "p50": 2.5,
+          "p95": 3.6
+        },
+        "drawMs": {
+          "p50": 1.2,
+          "p95": 1.7
+        },
+        "outputMs": {
+          "p50": 0,
+          "p95": 0.1
+        },
+        "prepareMs": {
+          "p50": 2.6,
+          "p95": 3.7
+        },
+        "otherMs": {
+          "p50": 0,
+          "p95": 0.1
+        },
+        "ms": {
+          "p50": 4.2,
+          "p95": 5.7
+        },
+        "workerMs": {
+          "p50": 5.5,
+          "p95": 7.2
+        }
+      }
+    },
+    {
+      "mode": "fast",
+      "found": 120,
+      "retries": 0,
+      "roiFrames": 0,
+      "analyzedAreaPct": {
+        "p50": 100,
+        "p95": 100
+      },
+      "detectedSidePx": {
+        "p50": 210.006,
+        "p95": 210.055
+      },
+      "timings": {
+        "copyMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "grayMs": {
+          "p50": 0.5,
+          "p95": 0.9
+        },
+        "readbackMs": {
+          "p50": 0.9,
+          "p95": 1.5
+        },
+        "poseMs": {
+          "p50": 0.2,
+          "p95": 0.4
+        },
+        "detectMs": {
+          "p50": 0.9,
+          "p95": 1.5
+        },
+        "drawMs": {
+          "p50": 1.2,
+          "p95": 1.7
+        },
+        "outputMs": {
+          "p50": 0,
+          "p95": 0.1
+        },
+        "prepareMs": {
+          "p50": 2.7,
+          "p95": 3.7
+        },
+        "otherMs": {
+          "p50": 0,
+          "p95": 0.1
+        },
+        "ms": {
+          "p50": 2.6,
+          "p95": 3.9
+        },
+        "workerMs": {
+          "p50": 4,
+          "p95": 5.2
+        }
+      }
+    },
+    {
+      "mode": "adaptive",
+      "found": 120,
+      "retries": 0,
+      "roiFrames": 119,
+      "analyzedAreaPct": {
+        "p50": 44.937,
+        "p95": 46.533
+      },
+      "detectedSidePx": {
+        "p50": 210.006,
+        "p95": 210.055
+      },
+      "timings": {
+        "copyMs": {
+          "p50": 0,
+          "p95": 0
+        },
+        "grayMs": {
+          "p50": 0.2,
+          "p95": 0.4
+        },
+        "readbackMs": {
+          "p50": 0.3,
+          "p95": 0.7
+        },
+        "poseMs": {
+          "p50": 0.3,
+          "p95": 0.5
+        },
+        "detectMs": {
+          "p50": 0.7,
+          "p95": 1.2
+        },
+        "drawMs": {
+          "p50": 1.2,
+          "p95": 1.7
+        },
+        "outputMs": {
+          "p50": 0,
+          "p95": 0.1
+        },
+        "prepareMs": {
+          "p50": 1.8,
+          "p95": 2.5
+        },
+        "otherMs": {
+          "p50": 0,
+          "p95": 0.1
+        },
+        "ms": {
+          "p50": 1.6,
+          "p95": 2.4
+        },
+        "workerMs": {
+          "p50": 2.9,
+          "p95": 3.8
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "name": "Фантастическая ракета",
+  "action": "fly",
+  "parts": [
+    {
+      "id": "body",
+      "shape": "capsule",
+      "color": "#48c9b0",
+      "size": [
+        1.2,
+        2,
+        1.2
+      ]
+    },
+    {
+      "id": "nose",
+      "shape": "cone",
+      "color": "#f47c6c",
+      "size": [
+        1.2,
+        0.8,
+        1.2
+      ],
+      "parent": "body",
+      "mount": "top",
+      "at": [
+        0,
+        0
+      ],
+      "inset": 0.2
+    },
+    {
+      "id": "window_rim",
+      "shape": "torus",
+      "color": "#f4d03f",
+      "size": [
+        0.7,
+        0.7,
+        0.15
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        0,
+        0.35
+      ],
+      "inset": 0.05
+    },
+    {
+      "id": "window_glass",
+      "shape": "sphere",
+      "color": "#2c5b8a",
+      "size": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "parent": "window_rim",
+      "mount": "front",
+      "at": [
+        0,
+        0
+      ],
+      "inset": 0.3
+    },
+    {
+      "id": "star",
+      "shape": "star",
+      "color": "#f4d03f",
+      "size": [
+        0.5,
+        0.5,
+        0.1
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        0,
+        -0.25
+      ],
+      "inset": 0.05
+    },
+    {
+      "id": "band",
+      "shape": "cylinder",
+      "color": "#f47c6c",
+      "size": [
+        1.25,
+        0.25,
+        1.25
+      ],
+      "parent": "body",
+      "mount": "bottom",
+      "at": [
+        0,
+        0
+      ],
+      "inset": 0.1
+    },
+    {
+      "id": "nozzle",
+      "shape": "cylinder",
+      "color": "#34495e",
+      "size": [
+        0.8,
+        0.4,
+        0.8
+      ],
+      "parent": "band",
+      "mount": "bottom",
+      "at": [
+        0,
+        0
+      ],
+      "inset": 0.1
+    },
+    {
+      "id": "flame",
+      "shape": "cone",
+      "color": "#f39c12",
+      "size": [
+        0.6,
+        0.8,
+        0.6
+      ],
+      "rotation": [
+        180,
+        0,
+        0
+      ],
+      "parent": "nozzle",
+      "mount": "bottom",
+      "at": [
+        0,
+        0
+      ],
+      "motion": "pulse"
+    },
+    {
+      "id": "fin_right",
+      "shape": "leaf",
+      "color": "#9b59b6",
+      "size": [
+        0.8,
+        1.2,
+        0.2
+      ],
+      "rotation": [
+        0,
+        0,
+        -30
+      ],
+      "parent": "body",
+      "mount": "right",
+      "at": [
+        0,
+        -0.4
+      ],
+      "pair": true,
+      "motion": "flap"
+    }
+  ]
+}

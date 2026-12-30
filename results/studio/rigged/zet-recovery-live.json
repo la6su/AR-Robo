@@ -1,0 +1,1074 @@
+{
+  "source": "recovery-yandex-1798614529941.json",
+  "frames": 1346,
+  "hits": 1104,
+  "draws": 2252,
+  "durationMs": 51186.1,
+  "longestHoldMs": 10659.1,
+  "losses": 17,
+  "uncorrected": {
+    "n": 2190,
+    "min": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+  },
+  "smooth": {
+    "frames": 485,
+    "hits": 485,
+    "markerErrorPx": {
+      "n": 485,
+      "min": 0.02729,
+      "median": 0.54519,
+      "p95": 1.32565,
+      "max": 2.1562
+    }
+  },
+  "phases": [
+    {
+      "name": "move",
+      "frames": 303,
+      "hits": 303,
+      "draws": 574,
+      "hz": 30.01481,
+      "rtMs": [
+        2.5,
+        3.4
+      ],
+      "losses": 0,
+      "errorPx": {
+        "n": 303,
+        "min": 0.02729,
+        "median": 0.45818,
+        "p95": 1.27162,
+        "max": 1.80255
+      },
+      "maxOffset": 0,
+      "movingJoints": 6
+    },
+    {
+      "name": "swipe",
+      "frames": 647,
+      "hits": 474,
+      "draws": 1082,
+      "hz": 24.87917,
+      "rtMs": [
+        2.7,
+        8.3
+      ],
+      "losses": 15,
+      "errorPx": {
+        "n": 474,
+        "min": 0.05125,
+        "median": 0.70764,
+        "p95": 2.26575,
+        "max": 44.86324
+      },
+      "maxOffset": 44.57874,
+      "movingJoints": 6
+    },
+    {
+      "name": "cover",
+      "frames": 214,
+      "hits": 145,
+      "draws": 280,
+      "hz": 23.64985,
+      "rtMs": [
+        2.8,
+        7.3
+      ],
+      "losses": 2,
+      "errorPx": {
+        "n": 145,
+        "min": 0.04403,
+        "median": 0.62339,
+        "p95": 1.21166,
+        "max": 3.1013
+      },
+      "maxOffset": 0,
+      "movingJoints": 6
+    },
+    {
+      "name": "finish",
+      "frames": 182,
+      "hits": 182,
+      "draws": 316,
+      "hz": 29.96143,
+      "rtMs": [
+        2.1,
+        2.8
+      ],
+      "losses": 0,
+      "errorPx": {
+        "n": 182,
+        "min": 0.04189,
+        "median": 0.72826,
+        "p95": 1.45659,
+        "max": 2.1562
+      },
+      "maxOffset": 0,
+      "movingJoints": 6
+    }
+  ],
+  "returns": [
+    {
+      "frame": 651,
+      "kind": "direct",
+      "missed": 5,
+      "gapMs": 200,
+      "previousOpacity": 0.83695,
+      "lastDrawGapMs": 27.6,
+      "reacquisitionDrawMs": 3.6,
+      "stepPx": 0.92648,
+      "directPx": 0.92648,
+      "markerErrorPx": 0.06707,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 657,
+      "kind": "direct",
+      "missed": 2,
+      "gapMs": 100,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 33,
+      "reacquisitionDrawMs": 4.3,
+      "stepPx": 0.11832,
+      "directPx": 0.11832,
+      "markerErrorPx": 0.23257,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 722,
+      "kind": "correction",
+      "missed": 6,
+      "gapMs": 234,
+      "previousOpacity": 0.83752,
+      "lastDrawGapMs": 34.6,
+      "reacquisitionDrawMs": 3.9,
+      "stepPx": 14.85957,
+      "directPx": 59.43832,
+      "markerErrorPx": 44.86324,
+      "nextHit": false,
+      "duration": 92
+    },
+    {
+      "frame": 733,
+      "kind": "nearFade",
+      "missed": 10,
+      "gapMs": 366,
+      "previousOpacity": 0.03725,
+      "lastDrawGapMs": 35.7,
+      "reacquisitionDrawMs": 5,
+      "stepPx": 181.06434,
+      "directPx": 181.06434,
+      "markerErrorPx": 0.46463,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 788,
+      "kind": "correction",
+      "missed": 4,
+      "gapMs": 167,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 31.7,
+      "reacquisitionDrawMs": 4.5,
+      "stepPx": 1.96405,
+      "directPx": 7.85619,
+      "markerErrorPx": 5.97973,
+      "nextHit": true,
+      "duration": 50
+    },
+    {
+      "frame": 824,
+      "kind": "lost",
+      "missed": 11,
+      "gapMs": 507,
+      "previousOpacity": 0.02882,
+      "lastDrawGapMs": 127.4,
+      "reacquisitionDrawMs": 9.5,
+      "stepPx": 19.15944,
+      "directPx": 19.15944,
+      "markerErrorPx": 0.63204,
+      "nextHit": false,
+      "duration": 0
+    },
+    {
+      "frame": 829,
+      "kind": "correction",
+      "missed": 4,
+      "gapMs": 300,
+      "previousOpacity": 0.22043,
+      "lastDrawGapMs": 3.4,
+      "reacquisitionDrawMs": 10.5,
+      "stepPx": 3.5009,
+      "directPx": 14.00357,
+      "markerErrorPx": 10.59198,
+      "nextHit": true,
+      "duration": 53
+    },
+    {
+      "frame": 848,
+      "kind": "correction",
+      "missed": 6,
+      "gapMs": 280,
+      "previousOpacity": 0.6516,
+      "lastDrawGapMs": 36.7,
+      "reacquisitionDrawMs": 8.5,
+      "stepPx": 0.50894,
+      "directPx": 2.03572,
+      "markerErrorPx": 1.64879,
+      "nextHit": true,
+      "duration": 50
+    },
+    {
+      "frame": 883,
+      "kind": "lost",
+      "missed": 20,
+      "gapMs": 989,
+      "previousOpacity": 0.01687,
+      "lastDrawGapMs": 653.8,
+      "reacquisitionDrawMs": 8,
+      "stepPx": 14.64442,
+      "directPx": 14.64442,
+      "markerErrorPx": 0.54154,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 917,
+      "kind": "lost",
+      "missed": 15,
+      "gapMs": 690,
+      "previousOpacity": 0.0184,
+      "lastDrawGapMs": 195.3,
+      "reacquisitionDrawMs": 7.9,
+      "stepPx": 8.01549,
+      "directPx": 8.01549,
+      "markerErrorPx": 0.77033,
+      "nextHit": false,
+      "duration": 0
+    },
+    {
+      "frame": 919,
+      "kind": "direct",
+      "missed": 1,
+      "gapMs": 120,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 29.3,
+      "reacquisitionDrawMs": 9.1,
+      "stepPx": 0.62032,
+      "directPx": 0.62032,
+      "markerErrorPx": 0.54663,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 972,
+      "kind": "lost",
+      "missed": 14,
+      "gapMs": 684,
+      "previousOpacity": 0.0193,
+      "lastDrawGapMs": 298.2,
+      "reacquisitionDrawMs": 5.9,
+      "stepPx": 15.53301,
+      "directPx": 15.53301,
+      "markerErrorPx": 0.30052,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1003,
+      "kind": "lost",
+      "missed": 16,
+      "gapMs": 670,
+      "previousOpacity": 0.03817,
+      "lastDrawGapMs": 264.2,
+      "reacquisitionDrawMs": 4.9,
+      "stepPx": 5.22083,
+      "directPx": 5.22083,
+      "markerErrorPx": 0.27404,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1095,
+      "kind": "lost",
+      "missed": 13,
+      "gapMs": 600,
+      "previousOpacity": 0.01249,
+      "lastDrawGapMs": 254.5,
+      "reacquisitionDrawMs": 4.7,
+      "stepPx": 6.7252,
+      "directPx": 6.7252,
+      "markerErrorPx": 0.31213,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1126,
+      "kind": "lost",
+      "missed": 18,
+      "gapMs": 950,
+      "previousOpacity": 0.03725,
+      "lastDrawGapMs": 528.2,
+      "reacquisitionDrawMs": 5,
+      "stepPx": 128.5781,
+      "directPx": 128.5781,
+      "markerErrorPx": 0.29805,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1132,
+      "kind": "correction",
+      "missed": 1,
+      "gapMs": 120,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 18.7,
+      "reacquisitionDrawMs": 5.4,
+      "stepPx": 3.69026,
+      "directPx": 14.76104,
+      "markerErrorPx": 9.99422,
+      "nextHit": true,
+      "duration": 55
+    },
+    {
+      "frame": 1222,
+      "kind": "lost",
+      "missed": 14,
+      "gapMs": 659.966,
+      "previousOpacity": 0.04006,
+      "lastDrawGapMs": 336.1,
+      "reacquisitionDrawMs": 7.7,
+      "stepPx": 35.70167,
+      "directPx": 35.70167,
+      "markerErrorPx": 0.30376,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1245,
+      "kind": "lost",
+      "missed": 10,
+      "gapMs": 490,
+      "previousOpacity": 0.00843,
+      "lastDrawGapMs": 109.7,
+      "reacquisitionDrawMs": 5.1,
+      "stepPx": 1.36185,
+      "directPx": 1.36185,
+      "markerErrorPx": 0.11961,
+      "nextHit": false,
+      "duration": 0
+    },
+    {
+      "frame": 1249,
+      "kind": "correction",
+      "missed": 3,
+      "gapMs": 240,
+      "previousOpacity": 0.66519,
+      "lastDrawGapMs": 29.4,
+      "reacquisitionDrawMs": 8.6,
+      "stepPx": 1.11183,
+      "directPx": 4.44731,
+      "markerErrorPx": 3.5265,
+      "nextHit": true,
+      "duration": 50
+    },
+    {
+      "frame": 1381,
+      "kind": "lost",
+      "missed": 31,
+      "gapMs": 1706,
+      "previousOpacity": 0.02068,
+      "lastDrawGapMs": 1398.1,
+      "reacquisitionDrawMs": 12.4,
+      "stepPx": 15.34516,
+      "directPx": 15.34516,
+      "markerErrorPx": 1.25977,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1480,
+      "kind": "lost",
+      "missed": 38,
+      "gapMs": 1960,
+      "previousOpacity": 0.01952,
+      "lastDrawGapMs": 1553.6,
+      "reacquisitionDrawMs": 7.5,
+      "stepPx": 13.84583,
+      "directPx": 13.84583,
+      "markerErrorPx": 0.18212,
+      "nextHit": true,
+      "duration": 0
+    }
+  ],
+  "corrections": [
+    {
+      "frame": 722,
+      "state": "tracking",
+      "duration": 92,
+      "samples": 17,
+      "directPx": 59.43832,
+      "firstPx": 14.85957,
+      "peakPx": 14.85957,
+      "peakDirectPx": 59.43832,
+      "offsetPx": 44.57874,
+      "markerErrorPx": 44.86324,
+      "targetErrorPx": 0.32098,
+      "halfMs": 24.1,
+      "within1Ms": 87.2,
+      "settledMs": 93.4,
+      "trace": [
+        [
+          0,
+          59.43832,
+          14.85957,
+          44.57874,
+          44.86324
+        ],
+        [
+          3.3,
+          0,
+          2.44824,
+          42.1305,
+          null
+        ],
+        [
+          10.2,
+          0,
+          4.75594,
+          37.37456,
+          null
+        ],
+        [
+          16.9,
+          0,
+          4.56216,
+          32.8124,
+          null
+        ],
+        [
+          24.1,
+          0,
+          4.48483,
+          28.32757,
+          null
+        ],
+        [
+          30.9,
+          0,
+          4.14106,
+          24.18651,
+          null
+        ],
+        [
+          36.1,
+          0,
+          3.01616,
+          21.17036,
+          null
+        ],
+        [
+          38.5,
+          0,
+          1.40172,
+          19.76864,
+          null
+        ],
+        [
+          44.8,
+          0,
+          3.38693,
+          16.38171,
+          null
+        ],
+        [
+          52,
+          0,
+          3.50559,
+          12.87612,
+          null
+        ],
+        [
+          58.8,
+          0,
+          3.16851,
+          9.70761,
+          null
+        ],
+        [
+          63.2,
+          0,
+          1.859,
+          7.84862,
+          null
+        ],
+        [
+          65.7,
+          0,
+          1.07379,
+          6.77482,
+          null
+        ],
+        [
+          72.9,
+          0,
+          2.55789,
+          4.21693,
+          null
+        ],
+        [
+          79.6,
+          0,
+          2.0377,
+          2.17923,
+          null
+        ],
+        [
+          87.2,
+          0,
+          1.64797,
+          0.53126,
+          null
+        ],
+        [
+          93.4,
+          0,
+          0.53126,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 788,
+      "state": "tracking",
+      "duration": 50,
+      "samples": 10,
+      "directPx": 7.85619,
+      "firstPx": 1.96405,
+      "peakPx": 2.69431,
+      "peakDirectPx": 7.85619,
+      "offsetPx": 5.89214,
+      "markerErrorPx": 5.97973,
+      "targetErrorPx": 0.1041,
+      "halfMs": 16.9,
+      "within1Ms": 37.1,
+      "settledMs": 50.8,
+      "trace": [
+        [
+          0,
+          7.85619,
+          1.96405,
+          5.89214,
+          5.97973
+        ],
+        [
+          2.1,
+          0,
+          0.40185,
+          5.4903,
+          null
+        ],
+        [
+          9.2,
+          0,
+          1.16307,
+          4.32723,
+          null
+        ],
+        [
+          16.9,
+          0,
+          1.16793,
+          3.1593,
+          null
+        ],
+        [
+          23.3,
+          0,
+          0.86004,
+          2.29925,
+          null
+        ],
+        [
+          30.1,
+          0,
+          0.81981,
+          1.47944,
+          null
+        ],
+        [
+          32.1,
+          2.47539,
+          2.69431,
+          1.25155,
+          2.11511
+        ],
+        [
+          37.1,
+          0,
+          0.48836,
+          0.76319,
+          null
+        ],
+        [
+          44.3,
+          0,
+          0.53639,
+          0.2268,
+          null
+        ],
+        [
+          50.8,
+          0,
+          0.2268,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 829,
+      "state": "tracking",
+      "duration": 53,
+      "samples": 10,
+      "directPx": 14.00357,
+      "firstPx": 3.5009,
+      "peakPx": 3.5009,
+      "peakDirectPx": 14.00357,
+      "offsetPx": 10.50268,
+      "markerErrorPx": 10.59198,
+      "targetErrorPx": 0.21142,
+      "halfMs": 17.5,
+      "within1Ms": 45.3,
+      "settledMs": 59.3,
+      "trace": [
+        [
+          0,
+          14.00357,
+          3.5009,
+          10.50268,
+          10.59198
+        ],
+        [
+          3.9,
+          0,
+          1.13766,
+          9.36502,
+          null
+        ],
+        [
+          11.2,
+          0,
+          1.98244,
+          7.38257,
+          null
+        ],
+        [
+          17.5,
+          0,
+          1.62513,
+          5.75744,
+          null
+        ],
+        [
+          24.8,
+          0,
+          1.6595,
+          4.09794,
+          null
+        ],
+        [
+          31.3,
+          0,
+          1.32736,
+          2.77058,
+          null
+        ],
+        [
+          39,
+          0,
+          1.32941,
+          1.44117,
+          null
+        ],
+        [
+          45.3,
+          0,
+          0.85957,
+          0.5816,
+          null
+        ],
+        [
+          52.1,
+          0,
+          0.55438,
+          0.02722,
+          null
+        ],
+        [
+          59.3,
+          0,
+          0.02722,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 848,
+      "state": "tracking",
+      "duration": 50,
+      "samples": 10,
+      "directPx": 2.03572,
+      "firstPx": 0.50894,
+      "peakPx": 0.50894,
+      "peakDirectPx": 2.03572,
+      "offsetPx": 1.52679,
+      "markerErrorPx": 1.64879,
+      "targetErrorPx": 0.12657,
+      "halfMs": 12.5,
+      "within1Ms": 12.5,
+      "settledMs": 53.7,
+      "trace": [
+        [
+          0,
+          2.03572,
+          0.50894,
+          1.52679,
+          1.64879
+        ],
+        [
+          5.3,
+          0,
+          0.24053,
+          1.28626,
+          null
+        ],
+        [
+          12.5,
+          0,
+          0.29854,
+          0.98771,
+          null
+        ],
+        [
+          19,
+          0,
+          0.24596,
+          0.74176,
+          null
+        ],
+        [
+          26,
+          0,
+          0.23402,
+          0.50774,
+          null
+        ],
+        [
+          29.4,
+          0.04551,
+          0.15,
+          0.40083,
+          0.78011
+        ],
+        [
+          32.9,
+          0,
+          0.09813,
+          0.30269,
+          null
+        ],
+        [
+          39.8,
+          0,
+          0.16408,
+          0.13862,
+          null
+        ],
+        [
+          46.8,
+          0,
+          0.11505,
+          0.02357,
+          null
+        ],
+        [
+          53.7,
+          0,
+          0.02357,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1132,
+      "state": "tracking",
+      "duration": 55,
+      "samples": 11,
+      "directPx": 14.76104,
+      "firstPx": 3.69026,
+      "peakPx": 13.03327,
+      "peakDirectPx": 14.76104,
+      "offsetPx": 11.07078,
+      "markerErrorPx": 9.99422,
+      "targetErrorPx": 1.08321,
+      "halfMs": 15.9,
+      "within1Ms": 50.3,
+      "settledMs": 57.1,
+      "trace": [
+        [
+          0,
+          14.76104,
+          3.69026,
+          11.07078,
+          9.99422
+        ],
+        [
+          1.8,
+          0,
+          0.50929,
+          10.56149,
+          null
+        ],
+        [
+          9.1,
+          0,
+          2.12128,
+          8.44021,
+          null
+        ],
+        [
+          15.9,
+          0,
+          1.77884,
+          6.66137,
+          null
+        ],
+        [
+          22.4,
+          0,
+          1.6094,
+          5.05197,
+          null
+        ],
+        [
+          29.7,
+          0,
+          1.57753,
+          3.47444,
+          null
+        ],
+        [
+          31.9,
+          12.63394,
+          13.03327,
+          3.01338,
+          2.09438
+        ],
+        [
+          37.1,
+          0,
+          0.94064,
+          2.07273,
+          null
+        ],
+        [
+          43.4,
+          0,
+          1.00042,
+          1.07232,
+          null
+        ],
+        [
+          50.3,
+          0,
+          0.79576,
+          0.27656,
+          null
+        ],
+        [
+          57.1,
+          0,
+          0.27656,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1249,
+      "state": "tracking",
+      "duration": 50,
+      "samples": 10,
+      "directPx": 4.44731,
+      "firstPx": 1.11183,
+      "peakPx": 1.11183,
+      "peakDirectPx": 4.44731,
+      "offsetPx": 3.33548,
+      "markerErrorPx": 3.5265,
+      "targetErrorPx": 0.19626,
+      "halfMs": 12.5,
+      "within1Ms": 29.9,
+      "settledMs": 54.9,
+      "trace": [
+        [
+          0,
+          4.44731,
+          1.11183,
+          3.33548,
+          3.5265
+        ],
+        [
+          5.9,
+          0,
+          0.58199,
+          2.75349,
+          null
+        ],
+        [
+          12.5,
+          0,
+          0.59569,
+          2.15779,
+          null
+        ],
+        [
+          20.2,
+          0,
+          0.63079,
+          1.527,
+          null
+        ],
+        [
+          26.5,
+          0,
+          0.45911,
+          1.06789,
+          null
+        ],
+        [
+          29.9,
+          0.12449,
+          0.28351,
+          0.84381,
+          1.36215
+        ],
+        [
+          33.2,
+          0,
+          0.20575,
+          0.63806,
+          null
+        ],
+        [
+          40.6,
+          0,
+          0.3705,
+          0.26756,
+          null
+        ],
+        [
+          47.3,
+          0,
+          0.22802,
+          0.03955,
+          null
+        ],
+        [
+          54.9,
+          0,
+          0.03955,
+          0,
+          null
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "directPx": {
+      "n": 6,
+      "min": 2.03572,
+      "median": 10.92988,
+      "p95": 59.43832,
+      "max": 59.43832
+    },
+    "firstPx": {
+      "n": 6,
+      "min": 0.50894,
+      "median": 2.73247,
+      "p95": 14.85957,
+      "max": 14.85957
+    },
+    "peakPx": {
+      "n": 6,
+      "min": 0.50894,
+      "median": 3.0976,
+      "p95": 14.85957,
+      "max": 14.85957
+    },
+    "peakDirectPx": {
+      "n": 6,
+      "min": 2.03572,
+      "median": 10.92988,
+      "p95": 59.43832,
+      "max": 59.43832
+    },
+    "offsetPx": {
+      "n": 6,
+      "min": 1.52679,
+      "median": 8.19741,
+      "p95": 44.57874,
+      "max": 44.57874
+    },
+    "halfMs": {
+      "n": 6,
+      "min": 12.5,
+      "median": 16.4,
+      "p95": 24.1,
+      "max": 24.1
+    },
+    "within1Ms": {
+      "n": 6,
+      "min": 12.5,
+      "median": 41.2,
+      "p95": 87.2,
+      "max": 87.2
+    },
+    "settledMs": {
+      "n": 6,
+      "min": 50.8,
+      "median": 56,
+      "p95": 93.4,
+      "max": 93.4
+    },
+    "markerErrorPx": {
+      "n": 6,
+      "min": 1.64879,
+      "median": 7.98698,
+      "p95": 44.86324,
+      "max": 44.86324
+    },
+    "targetErrorPx": {
+      "n": 6,
+      "min": 0.1041,
+      "median": 0.20384,
+      "p95": 1.08321,
+      "max": 1.08321
+    }
+  },
+  "traceFields": [
+    "msFromFirstDraw",
+    "targetStepPx",
+    "actualStepPx",
+    "offsetPx",
+    "markerErrorPx"
+  ]
+}

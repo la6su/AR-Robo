@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZET · Прямой видеопросмотр</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #e6e9ef;
+      color: #212337;
+      font: 17px/1.5 system-ui;
+      text-align: center;
+    }
+    main {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    header {
+      margin-top: 5vh;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+    }
+    h1 {
+      font-size: clamp(20px, 3vw, 34px);
+      letter-spacing: -0.03em;
+      margin: 1vh 0;
+    }
+    #status {
+      color: #4d5273;
+    }
+    button,
+    a {
+      color: white;
+      background: #5140cb;
+      font: inherit;
+      border: 0;
+      border-radius: 20px;
+      padding: 8px 17px;
+      text-decoration: none;
+    }
+    button {
+      position: absolute;
+      right: 2%;
+      top: 3%;
+      z-index: 5;
+      cursor: pointer;
+    }
+    #dot,
+    #crop,
+    video {
+      position: absolute;
+    }
+    #dot {
+      background: #030408;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    #crop {
+      overflow: hidden;
+      border-radius: 8px;
+      opacity: 0.001;
+    }
+    video {
+      object-fit: fill;
+      max-width: none;
+      max-height: none;
+    }
+    #end {
+      margin: 25vh auto;
+      width: min(92%, 700px);
+    }
+  </style>
+  <main>
+    <header>Lumo · ZET USB WEBCAM</header>
+    <h1 id="title">Прямой видеопросмотр</h1>
+    <div id="status">Подготовка камеры</div>
+    <button id="stop">Остановить</button>
+    <div id="dot" hidden></div>
+    <div id="crop"><video muted autoplay playsinline></video></div>
+  </main>
+  <section id="end" hidden>
+    <h1>Камера выключена</h1>
+    <p id="result"></p>
+    <br /><a href="http://127.0.0.1:8079/studio/?sample=ray">Открыть студию</a>
+  </section>
+  <script type="module" src="/preview.js"></script>
+</html>

@@ -1,0 +1,4317 @@
+{
+  "source": "turns-yandex-1798615888205.json",
+  "frames": 1688,
+  "hits": 1471,
+  "draws": 2910,
+  "durationMs": 62339.1,
+  "longestHoldMs": 12805.3,
+  "losses": 16,
+  "turns": {
+    "reveals": [
+      {
+        "frame": 1309,
+        "previous": 0,
+        "initial": 0.1,
+        "halfMs": 42.8,
+        "fullMs": 84.8,
+        "peak": 0.11947,
+        "monotone": true,
+        "markerErrorPx": 0.10101,
+        "samples": [
+          [
+            0.1,
+            0.1
+          ],
+          [
+            0.9,
+            0.10051
+          ],
+          [
+            7.8,
+            0.1252
+          ],
+          [
+            14.7,
+            0.18101
+          ],
+          [
+            22,
+            0.2681
+          ],
+          [
+            28.8,
+            0.3675
+          ],
+          [
+            35.7,
+            0.48106
+          ],
+          [
+            42.8,
+            0.60053
+          ],
+          [
+            49.5,
+            0.71048
+          ],
+          [
+            56.8,
+            0.81822
+          ],
+          [
+            59.2,
+            0.84912
+          ],
+          [
+            63.4,
+            0.90204
+          ],
+          [
+            70.4,
+            0.96494
+          ],
+          [
+            77.3,
+            0.99742
+          ],
+          [
+            84.8,
+            1
+          ]
+        ]
+      },
+      {
+        "frame": 1429,
+        "previous": 0,
+        "initial": 0.1,
+        "halfMs": 42.6,
+        "fullMs": 84.5,
+        "peak": 0.11779,
+        "monotone": true,
+        "markerErrorPx": 0.02569,
+        "samples": [
+          [
+            0.1,
+            0.1
+          ],
+          [
+            1.1,
+            0.10071
+          ],
+          [
+            8.1,
+            0.12705
+          ],
+          [
+            14.9,
+            0.18306
+          ],
+          [
+            22.3,
+            0.27217
+          ],
+          [
+            28.8,
+            0.36905
+          ],
+          [
+            35.7,
+            0.47939
+          ],
+          [
+            42.6,
+            0.59717
+          ],
+          [
+            49.5,
+            0.71048
+          ],
+          [
+            56.5,
+            0.81544
+          ],
+          [
+            58.6,
+            0.83993
+          ],
+          [
+            63.5,
+            0.90094
+          ],
+          [
+            70.7,
+            0.96771
+          ],
+          [
+            77.1,
+            0.99699
+          ],
+          [
+            84.5,
+            1
+          ]
+        ]
+      },
+      {
+        "frame": 1469,
+        "previous": 0.03161,
+        "initial": 0.11443,
+        "halfMs": 42.2,
+        "fullMs": 84,
+        "peak": 0.11445,
+        "monotone": true,
+        "markerErrorPx": 0.07902,
+        "samples": [
+          [
+            0.1,
+            0.11443
+          ],
+          [
+            0.5,
+            0.11463
+          ],
+          [
+            7.6,
+            0.13804
+          ],
+          [
+            14.3,
+            0.19018
+          ],
+          [
+            21.4,
+            0.27063
+          ],
+          [
+            28.3,
+            0.37
+          ],
+          [
+            35.4,
+            0.48445
+          ],
+          [
+            42.2,
+            0.59702
+          ],
+          [
+            49.1,
+            0.70885
+          ],
+          [
+            56.1,
+            0.8115
+          ],
+          [
+            58.8,
+            0.84639
+          ],
+          [
+            62.9,
+            0.89814
+          ],
+          [
+            69.8,
+            0.96195
+          ],
+          [
+            77.6,
+            0.99785
+          ],
+          [
+            84,
+            1
+          ]
+        ]
+      },
+      {
+        "frame": 1523,
+        "previous": 0,
+        "initial": 0.1,
+        "halfMs": 37,
+        "fullMs": 85.8,
+        "peak": 0.12112,
+        "monotone": true,
+        "markerErrorPx": 0.11603,
+        "samples": [
+          [
+            0.2,
+            0.1
+          ],
+          [
+            3.1,
+            0.10421
+          ],
+          [
+            9.7,
+            0.13794
+          ],
+          [
+            16.9,
+            0.20578
+          ],
+          [
+            23.3,
+            0.28736
+          ],
+          [
+            30.5,
+            0.3943
+          ],
+          [
+            37,
+            0.50283
+          ],
+          [
+            44.2,
+            0.62395
+          ],
+          [
+            51.2,
+            0.73717
+          ],
+          [
+            58.4,
+            0.83993
+          ],
+          [
+            63.2,
+            0.89422
+          ],
+          [
+            64.9,
+            0.91797
+          ],
+          [
+            71.9,
+            0.9754
+          ],
+          [
+            78.6,
+            0.9994
+          ],
+          [
+            85.8,
+            1
+          ]
+        ]
+      },
+      {
+        "frame": 1756,
+        "previous": 0,
+        "initial": 0.1,
+        "halfMs": 46.6,
+        "fullMs": 84.3,
+        "peak": 0.16421,
+        "monotone": true,
+        "markerErrorPx": 0.10455,
+        "samples": [
+          [
+            0.1,
+            0.1
+          ],
+          [
+            1.8,
+            0.1015
+          ],
+          [
+            8.6,
+            0.13027
+          ],
+          [
+            15.1,
+            0.18616
+          ],
+          [
+            21.8,
+            0.26541
+          ],
+          [
+            29.1,
+            0.37374
+          ],
+          [
+            36.7,
+            0.49779
+          ],
+          [
+            46.6,
+            0.662
+          ],
+          [
+            49.7,
+            0.71207
+          ],
+          [
+            56.7,
+            0.81822
+          ],
+          [
+            64.1,
+            0.90962
+          ],
+          [
+            66.7,
+            0.93365
+          ],
+          [
+            70.3,
+            0.96494
+          ],
+          [
+            77.4,
+            0.99762
+          ],
+          [
+            84.3,
+            1
+          ]
+        ]
+      },
+      {
+        "frame": 1831,
+        "previous": 0,
+        "initial": 0.1,
+        "halfMs": 37.3,
+        "fullMs": 85.8,
+        "peak": 0.12119,
+        "monotone": true,
+        "markerErrorPx": 0.09944,
+        "samples": [
+          [
+            0,
+            0.1
+          ],
+          [
+            2.8,
+            0.1037
+          ],
+          [
+            9.3,
+            0.13506
+          ],
+          [
+            16.3,
+            0.19796
+          ],
+          [
+            23.3,
+            0.28736
+          ],
+          [
+            30,
+            0.38793
+          ],
+          [
+            37.3,
+            0.50619
+          ],
+          [
+            44,
+            0.62062
+          ],
+          [
+            51.5,
+            0.74181
+          ],
+          [
+            58.2,
+            0.83727
+          ],
+          [
+            62.4,
+            0.88849
+          ],
+          [
+            65.2,
+            0.92101
+          ],
+          [
+            71.8,
+            0.9748
+          ],
+          [
+            78.9,
+            0.99966
+          ],
+          [
+            85.8,
+            1
+          ]
+        ]
+      },
+      {
+        "frame": 1903,
+        "previous": 0,
+        "initial": 0.1,
+        "halfMs": 43.1,
+        "fullMs": 85.4,
+        "peak": 0.11614,
+        "monotone": true,
+        "markerErrorPx": 0.20056,
+        "samples": [
+          [
+            0.1,
+            0.1
+          ],
+          [
+            1.3,
+            0.10082
+          ],
+          [
+            8.1,
+            0.12643
+          ],
+          [
+            15.3,
+            0.18721
+          ],
+          [
+            23,
+            0.28178
+          ],
+          [
+            29.4,
+            0.37688
+          ],
+          [
+            36.1,
+            0.48607
+          ],
+          [
+            43.1,
+            0.60221
+          ],
+          [
+            49.9,
+            0.71365
+          ],
+          [
+            57,
+            0.82098
+          ],
+          [
+            59.8,
+            0.85428
+          ],
+          [
+            63.9,
+            0.9064
+          ],
+          [
+            71.1,
+            0.96906
+          ],
+          [
+            77.6,
+            0.99781
+          ],
+          [
+            85.4,
+            1
+          ]
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "frame": 1130,
+        "previousState": "partial",
+        "origin": [
+          372.31917,
+          162.82801
+        ],
+        "gain": 0.92353,
+        "points": [
+          {
+            "frame": 1130,
+            "state": "predicted",
+            "fromStartMs": 0,
+            "original": 3.81358,
+            "actual": 3.52197
+          },
+          {
+            "frame": 1131,
+            "state": "predicted",
+            "fromStartMs": 25.4,
+            "original": 6.71131,
+            "actual": 6.19811
+          },
+          {
+            "frame": 1132,
+            "state": "predicted",
+            "fromStartMs": 61.1,
+            "original": 9.74846,
+            "actual": 9.00301
+          },
+          {
+            "frame": 1133,
+            "state": "predicted",
+            "fromStartMs": 95.6,
+            "original": 11.95299,
+            "actual": 11.03897
+          },
+          {
+            "frame": 1134,
+            "state": "fading",
+            "fromStartMs": 134.1,
+            "original": 12.66526,
+            "actual": 11.69677
+          }
+        ],
+        "returnGapPx": {
+          "frame": 1135,
+          "before": 34.78733,
+          "after": 35.20989
+        }
+      },
+      {
+        "frame": 1514,
+        "previousState": "partial",
+        "origin": [
+          404.80715,
+          192.08522
+        ],
+        "gain": 0,
+        "points": [
+          {
+            "frame": 1514,
+            "state": "predicted",
+            "fromStartMs": 0,
+            "original": 0.64724,
+            "actual": 0
+          },
+          {
+            "frame": 1515,
+            "state": "predicted",
+            "fromStartMs": 34.5,
+            "original": 1.41594,
+            "actual": 0
+          },
+          {
+            "frame": 1516,
+            "state": "predicted",
+            "fromStartMs": 71.8,
+            "original": 2.06755,
+            "actual": 0
+          },
+          {
+            "frame": 1517,
+            "state": "predicted",
+            "fromStartMs": 103.7,
+            "original": 2.52282,
+            "actual": 0
+          },
+          {
+            "frame": 1518,
+            "state": "fading",
+            "fromStartMs": 131.4,
+            "original": 2.67018,
+            "actual": 0
+          },
+          {
+            "frame": 1519,
+            "state": "fading",
+            "fromStartMs": 200.8,
+            "original": 2.67018,
+            "actual": 0
+          },
+          {
+            "frame": 1520,
+            "state": "fading",
+            "fromStartMs": 238,
+            "original": 2.67018,
+            "actual": 0
+          },
+          {
+            "frame": 1521,
+            "state": "fading",
+            "fromStartMs": 299.4,
+            "original": 2.67018,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "frame": 1793,
+        "previousState": "partial",
+        "origin": [
+          390.3428,
+          178.37824
+        ],
+        "gain": 0.48699,
+        "points": [
+          {
+            "frame": 1793,
+            "state": "predicted",
+            "fromStartMs": 0,
+            "original": 0.99527,
+            "actual": 0.48469
+          },
+          {
+            "frame": 1794,
+            "state": "predicted",
+            "fromStartMs": 27.1,
+            "original": 1.70603,
+            "actual": 0.83081
+          },
+          {
+            "frame": 1795,
+            "state": "predicted",
+            "fromStartMs": 63.4,
+            "original": 2.48659,
+            "actual": 1.21093
+          },
+          {
+            "frame": 1796,
+            "state": "predicted",
+            "fromStartMs": 94.9,
+            "original": 3.04199,
+            "actual": 1.48141
+          },
+          {
+            "frame": 1797,
+            "state": "fading",
+            "fromStartMs": 129.7,
+            "original": 3.21567,
+            "actual": 1.56598
+          },
+          {
+            "frame": 1798,
+            "state": "fading",
+            "fromStartMs": 157.6,
+            "original": 3.21567,
+            "actual": 1.56598
+          },
+          {
+            "frame": 1799,
+            "state": "fading",
+            "fromStartMs": 193.4,
+            "original": 3.21567,
+            "actual": 1.56598
+          },
+          {
+            "frame": 1800,
+            "state": "fading",
+            "fromStartMs": 227.5,
+            "original": 3.21567,
+            "actual": 1.56598
+          },
+          {
+            "frame": 1801,
+            "state": "fading",
+            "fromStartMs": 290.2,
+            "original": 3.21567,
+            "actual": 1.56598
+          }
+        ]
+      }
+    ],
+    "byPhase": [
+      {
+        "phase": "move",
+        "braked": 0,
+        "reveals": 0,
+        "predictions": {
+          "before": null,
+          "after": null,
+          "rendered": null
+        }
+      },
+      {
+        "phase": "reverse",
+        "braked": 0,
+        "reveals": 0,
+        "predictions": {
+          "before": {
+            "n": 19,
+            "min": 0,
+            "median": 18.02452,
+            "p95": 28.68044,
+            "max": 28.68044
+          },
+          "after": {
+            "n": 19,
+            "min": 0,
+            "median": 18.02452,
+            "p95": 28.68044,
+            "max": 28.68044
+          },
+          "rendered": {
+            "n": 19,
+            "min": 0,
+            "median": 18.20375,
+            "p95": 28.68044,
+            "max": 28.68044
+          }
+        }
+      },
+      {
+        "phase": "swipe",
+        "braked": 13,
+        "reveals": 4,
+        "predictions": {
+          "before": {
+            "n": 42,
+            "min": 0.0785,
+            "median": 1.79486,
+            "p95": 3.01689,
+            "max": 3.81358
+          },
+          "after": {
+            "n": 42,
+            "min": 0,
+            "median": 1.79486,
+            "p95": 2.97426,
+            "max": 3.52197
+          },
+          "rendered": {
+            "n": 42,
+            "min": 0,
+            "median": 1.79486,
+            "p95": 2.97426,
+            "max": 3.52197
+          }
+        }
+      },
+      {
+        "phase": "cover",
+        "braked": 9,
+        "reveals": 3,
+        "predictions": {
+          "before": {
+            "n": 16,
+            "min": 0.023,
+            "median": 0.40234,
+            "p95": 1.58064,
+            "max": 1.58064
+          },
+          "after": {
+            "n": 16,
+            "min": 0.023,
+            "median": 0.25987,
+            "p95": 1.58064,
+            "max": 1.58064
+          },
+          "rendered": {
+            "n": 16,
+            "min": 0.023,
+            "median": 0.25987,
+            "p95": 1.58064,
+            "max": 1.58064
+          }
+        }
+      },
+      {
+        "phase": "finish",
+        "braked": 0,
+        "reveals": 0,
+        "predictions": {
+          "before": null,
+          "after": null,
+          "rendered": null
+        }
+      }
+    ],
+    "maskedReverse": {
+      "all": {
+        "before": {
+          "n": 256,
+          "min": 0.03657,
+          "median": 1.77878,
+          "p95": 8.83086,
+          "max": 33.33608
+        },
+        "after": {
+          "n": 256,
+          "min": 0.02307,
+          "median": 1.76579,
+          "p95": 8.83086,
+          "max": 33.33608
+        },
+        "better": 26,
+        "worse": 8
+      },
+      "turns": {
+        "before": {
+          "n": 21,
+          "min": 0.9647,
+          "median": 2.03096,
+          "p95": 4.52484,
+          "max": 4.68282
+        },
+        "after": {
+          "n": 21,
+          "min": 0.47786,
+          "median": 1.78569,
+          "p95": 3.90211,
+          "max": 4.40905
+        },
+        "better": 14,
+        "worse": 1
+      },
+      "events": [
+        {
+          "frame": 679,
+          "reversed": true,
+          "before": 2.81189,
+          "after": 2.7193
+        },
+        {
+          "frame": 789,
+          "reversed": true,
+          "before": 1.34623,
+          "after": 1.34623
+        },
+        {
+          "frame": 793,
+          "reversed": true,
+          "before": 1.1569,
+          "after": 1.13216
+        },
+        {
+          "frame": 822,
+          "reversed": true,
+          "before": 1.57985,
+          "after": 1.57985
+        },
+        {
+          "frame": 830,
+          "reversed": true,
+          "before": 2.68978,
+          "after": 2.68978
+        },
+        {
+          "frame": 876,
+          "reversed": true,
+          "before": 1.73809,
+          "after": 1.43817
+        },
+        {
+          "frame": 903,
+          "reversed": true,
+          "before": 1.77583,
+          "after": 1.78569
+        },
+        {
+          "frame": 937,
+          "reversed": true,
+          "before": 2.75342,
+          "after": 2.01372
+        },
+        {
+          "frame": 938,
+          "reversed": true,
+          "before": 2.94183,
+          "after": 2.94183
+        },
+        {
+          "frame": 941,
+          "reversed": true,
+          "before": 1.60076,
+          "after": 1.41935
+        },
+        {
+          "frame": 942,
+          "reversed": true,
+          "before": 2.03096,
+          "after": 2.02828
+        },
+        {
+          "frame": 946,
+          "reversed": true,
+          "before": 1.02426,
+          "after": 1.02426
+        },
+        {
+          "frame": 969,
+          "reversed": true,
+          "before": 4.68282,
+          "after": 3.90211
+        },
+        {
+          "frame": 970,
+          "reversed": true,
+          "before": 4.52484,
+          "after": 4.40905
+        },
+        {
+          "frame": 974,
+          "reversed": true,
+          "before": 3.06413,
+          "after": 2.7439
+        },
+        {
+          "frame": 975,
+          "reversed": true,
+          "before": 3.18724,
+          "after": 3.18724
+        },
+        {
+          "frame": 979,
+          "reversed": true,
+          "before": 0.9647,
+          "after": 0.47786
+        },
+        {
+          "frame": 980,
+          "reversed": true,
+          "before": 1.81097,
+          "after": 1.67922
+        },
+        {
+          "frame": 986,
+          "reversed": true,
+          "before": 2.19618,
+          "after": 1.65399
+        },
+        {
+          "frame": 994,
+          "reversed": true,
+          "before": 3.69965,
+          "after": 3.12682
+        },
+        {
+          "frame": 1017,
+          "reversed": true,
+          "before": 1.19773,
+          "after": 0.71937
+        }
+      ]
+    },
+    "activeSteps": {
+      "before": {
+        "n": 12,
+        "min": 0.45527,
+        "median": 0.77463,
+        "p95": 3.81358,
+        "max": 3.81358
+      },
+      "after": {
+        "n": 12,
+        "min": 0,
+        "median": 0.36312,
+        "p95": 3.52197,
+        "max": 3.52197
+      },
+      "rendered": {
+        "n": 12,
+        "min": 0,
+        "median": 0.36312,
+        "p95": 3.52197,
+        "max": 3.52197
+      }
+    },
+    "allSteps": {
+      "before": {
+        "n": 77,
+        "min": 0,
+        "median": 1.72451,
+        "p95": 24.28916,
+        "max": 28.68044
+      },
+      "after": {
+        "n": 77,
+        "min": 0,
+        "median": 1.72451,
+        "p95": 24.28916,
+        "max": 28.68044
+      },
+      "rendered": {
+        "n": 77,
+        "min": 0,
+        "median": 1.72451,
+        "p95": 24.28916,
+        "max": 28.68044
+      }
+    },
+    "halfMs": {
+      "n": 7,
+      "min": 37,
+      "median": 42.6,
+      "p95": 46.6,
+      "max": 46.6
+    },
+    "fullMs": {
+      "n": 7,
+      "min": 84,
+      "median": 84.8,
+      "p95": 85.8,
+      "max": 85.8
+    },
+    "opacityStep": {
+      "n": 7,
+      "min": 0.11445,
+      "median": 0.11947,
+      "p95": 0.16421,
+      "max": 0.16421
+    },
+    "markerErrorPx": {
+      "n": 7,
+      "min": 0.02569,
+      "median": 0.10101,
+      "p95": 0.20056,
+      "max": 0.20056
+    }
+  },
+  "uncorrected": {
+    "n": 2723,
+    "min": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 0
+  },
+  "smooth": {
+    "frames": 423,
+    "hits": 423,
+    "markerErrorPx": {
+      "n": 423,
+      "min": 0.00797,
+      "median": 0.65568,
+      "p95": 1.78849,
+      "max": 2.86259
+    }
+  },
+  "phases": [
+    {
+      "name": "move",
+      "frames": 242,
+      "hits": 242,
+      "draws": 385,
+      "hz": 30.04538,
+      "rtMs": [
+        2.2,
+        2.7
+      ],
+      "losses": 0,
+      "errorPx": {
+        "n": 242,
+        "min": 0.02013,
+        "median": 0.61458,
+        "p95": 1.61887,
+        "max": 2.33808
+      },
+      "maxOffset": 0,
+      "movingJoints": 6
+    },
+    {
+      "name": "reverse",
+      "frames": 363,
+      "hits": 343,
+      "draws": 779,
+      "hz": 29.97284,
+      "rtMs": [
+        2.6,
+        5.7
+      ],
+      "losses": 1,
+      "errorPx": {
+        "n": 343,
+        "min": 0.00554,
+        "median": 0.81734,
+        "p95": 6.76239,
+        "max": 72.43354
+      },
+      "maxOffset": 72.18378,
+      "movingJoints": 6
+    },
+    {
+      "name": "swipe",
+      "frames": 637,
+      "hits": 554,
+      "draws": 1147,
+      "hz": 26.44029,
+      "rtMs": [
+        2.4,
+        5.3
+      ],
+      "losses": 11,
+      "errorPx": {
+        "n": 554,
+        "min": 0.02569,
+        "median": 0.54259,
+        "p95": 1.11266,
+        "max": 25.9159
+      },
+      "maxOffset": 26.0905,
+      "movingJoints": 6
+    },
+    {
+      "name": "cover",
+      "frames": 265,
+      "hits": 151,
+      "draws": 278,
+      "hz": 21.92509,
+      "rtMs": [
+        3.5,
+        7.9
+      ],
+      "losses": 4,
+      "errorPx": {
+        "n": 151,
+        "min": 0.04681,
+        "median": 0.62128,
+        "p95": 0.99183,
+        "max": 1.29975
+      },
+      "maxOffset": 0,
+      "movingJoints": 6
+    },
+    {
+      "name": "finish",
+      "frames": 181,
+      "hits": 181,
+      "draws": 321,
+      "hz": 29.96554,
+      "rtMs": [
+        2.2,
+        2.9
+      ],
+      "losses": 0,
+      "errorPx": {
+        "n": 181,
+        "min": 0.00797,
+        "median": 0.69903,
+        "p95": 2.15001,
+        "max": 2.86259
+      },
+      "maxOffset": 0,
+      "movingJoints": 6
+    }
+  ],
+  "returns": [
+    {
+      "frame": 715,
+      "kind": "correction",
+      "missed": 2,
+      "gapMs": 100,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 34.4,
+      "reacquisitionDrawMs": 5.9,
+      "stepPx": 7.44866,
+      "directPx": 29.79468,
+      "markerErrorPx": 22.14324,
+      "nextHit": true,
+      "duration": 68
+    },
+    {
+      "frame": 749,
+      "kind": "correction",
+      "missed": 4,
+      "gapMs": 167,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 30.9,
+      "reacquisitionDrawMs": 6.3,
+      "stepPx": 22.07516,
+      "directPx": 88.30065,
+      "markerErrorPx": 65.56868,
+      "nextHit": true,
+      "duration": 119
+    },
+    {
+      "frame": 754,
+      "kind": "correction",
+      "missed": 3,
+      "gapMs": 134,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 35,
+      "reacquisitionDrawMs": 6.3,
+      "stepPx": 8.44068,
+      "directPx": 33.76272,
+      "markerErrorPx": 26.39228,
+      "nextHit": true,
+      "duration": 68
+    },
+    {
+      "frame": 775,
+      "kind": "correction",
+      "missed": 3,
+      "gapMs": 133,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 35.3,
+      "reacquisitionDrawMs": 7.2,
+      "stepPx": 12.46114,
+      "directPx": 49.84454,
+      "markerErrorPx": 38.08036,
+      "nextHit": false,
+      "duration": 88
+    },
+    {
+      "frame": 777,
+      "kind": "correction",
+      "missed": 1,
+      "gapMs": 67,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 1.1,
+      "reacquisitionDrawMs": 8.4,
+      "stepPx": 14.74339,
+      "directPx": 53.04161,
+      "markerErrorPx": 44.75707,
+      "nextHit": true,
+      "duration": 98
+    },
+    {
+      "frame": 852,
+      "kind": "correction",
+      "missed": 1,
+      "gapMs": 67,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 23.2,
+      "reacquisitionDrawMs": 4.1,
+      "stepPx": 7.52288,
+      "directPx": 30.09152,
+      "markerErrorPx": 22.70464,
+      "nextHit": true,
+      "duration": 68
+    },
+    {
+      "frame": 920,
+      "kind": "correction",
+      "missed": 3,
+      "gapMs": 134,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 30.8,
+      "reacquisitionDrawMs": 6,
+      "stepPx": 14.34059,
+      "directPx": 57.36236,
+      "markerErrorPx": 43.35795,
+      "nextHit": true,
+      "duration": 92
+    },
+    {
+      "frame": 1004,
+      "kind": "correction",
+      "missed": 3,
+      "gapMs": 133.233,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 29.2,
+      "reacquisitionDrawMs": 6,
+      "stepPx": 24.06125,
+      "directPx": 96.24503,
+      "markerErrorPx": 72.43354,
+      "nextHit": true,
+      "duration": 120
+    },
+    {
+      "frame": 1135,
+      "kind": "correction",
+      "missed": 6,
+      "gapMs": 233.133,
+      "previousOpacity": 0.8014,
+      "lastDrawGapMs": 11.6,
+      "reacquisitionDrawMs": 5,
+      "stepPx": 9.11938,
+      "directPx": 35.20989,
+      "markerErrorPx": 25.9159,
+      "nextHit": true,
+      "duration": 76
+    },
+    {
+      "frame": 1163,
+      "kind": "correction",
+      "missed": 5,
+      "gapMs": 199.166,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 35.5,
+      "reacquisitionDrawMs": 5.9,
+      "stepPx": 1.18986,
+      "directPx": 4.75942,
+      "markerErrorPx": 3.60038,
+      "nextHit": true,
+      "duration": 50
+    },
+    {
+      "frame": 1219,
+      "kind": "correction",
+      "missed": 6,
+      "gapMs": 233.133,
+      "previousOpacity": 0.97307,
+      "lastDrawGapMs": 26.3,
+      "reacquisitionDrawMs": 4.9,
+      "stepPx": 0.54053,
+      "directPx": 2.16212,
+      "markerErrorPx": 1.66563,
+      "nextHit": true,
+      "duration": 50
+    },
+    {
+      "frame": 1256,
+      "kind": "correction",
+      "missed": 5,
+      "gapMs": 206.867,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 35.4,
+      "reacquisitionDrawMs": 4.7,
+      "stepPx": 0.69377,
+      "directPx": 2.77505,
+      "markerErrorPx": 2.03812,
+      "nextHit": true,
+      "duration": 50
+    },
+    {
+      "frame": 1309,
+      "kind": "lost",
+      "missed": 10,
+      "gapMs": 446.133,
+      "previousOpacity": 0.01461,
+      "lastDrawGapMs": 88.4,
+      "reacquisitionDrawMs": 6.1,
+      "stepPx": 13.56464,
+      "directPx": 13.56464,
+      "markerErrorPx": 0.10101,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1359,
+      "kind": "correction",
+      "missed": 7,
+      "gapMs": 280,
+      "previousOpacity": 0.85812,
+      "lastDrawGapMs": 29.2,
+      "reacquisitionDrawMs": 8.3,
+      "stepPx": 0.57493,
+      "directPx": 2.29969,
+      "markerErrorPx": 1.75935,
+      "nextHit": true,
+      "duration": 61
+    },
+    {
+      "frame": 1429,
+      "kind": "lost",
+      "missed": 16,
+      "gapMs": 806.867,
+      "previousOpacity": 0.03849,
+      "lastDrawGapMs": 466.9,
+      "reacquisitionDrawMs": 6.1,
+      "stepPx": 9.82579,
+      "directPx": 9.82579,
+      "markerErrorPx": 0.02569,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1469,
+      "kind": "nearFade",
+      "missed": 9,
+      "gapMs": 380,
+      "previousOpacity": 0.15177,
+      "lastDrawGapMs": 27.2,
+      "reacquisitionDrawMs": 6.7,
+      "stepPx": 4.09797,
+      "directPx": 4.09797,
+      "markerErrorPx": 0.07902,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1523,
+      "kind": "lost",
+      "missed": 10,
+      "gapMs": 443,
+      "previousOpacity": 0.03849,
+      "lastDrawGapMs": 104.4,
+      "reacquisitionDrawMs": 4.7,
+      "stepPx": 8.81739,
+      "directPx": 8.81739,
+      "markerErrorPx": 0.11603,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1592,
+      "kind": "correction",
+      "missed": 6,
+      "gapMs": 260,
+      "previousOpacity": 0.61751,
+      "lastDrawGapMs": 25.2,
+      "reacquisitionDrawMs": 4.8,
+      "stepPx": 0.87241,
+      "directPx": 3.48967,
+      "markerErrorPx": 2.54142,
+      "nextHit": true,
+      "duration": 50
+    },
+    {
+      "frame": 1597,
+      "kind": "direct",
+      "missed": 3,
+      "gapMs": 240,
+      "previousOpacity": 0.64006,
+      "lastDrawGapMs": 3.3,
+      "reacquisitionDrawMs": 11.3,
+      "stepPx": 3.03185,
+      "directPx": 3.03185,
+      "markerErrorPx": 0.07023,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1706,
+      "kind": "direct",
+      "missed": 7,
+      "gapMs": 266,
+      "previousOpacity": 1,
+      "lastDrawGapMs": 37.2,
+      "reacquisitionDrawMs": 6.2,
+      "stepPx": 1.3757,
+      "directPx": 1.3757,
+      "markerErrorPx": 0.04681,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1756,
+      "kind": "lost",
+      "missed": 38,
+      "gapMs": 2099.133,
+      "previousOpacity": 0.02068,
+      "lastDrawGapMs": 1677.6,
+      "reacquisitionDrawMs": 5.5,
+      "stepPx": 15.28889,
+      "directPx": 15.28889,
+      "markerErrorPx": 0.10455,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1831,
+      "kind": "lost",
+      "missed": 39,
+      "gapMs": 2153,
+      "previousOpacity": 0.03817,
+      "lastDrawGapMs": 1827.4,
+      "reacquisitionDrawMs": 11.3,
+      "stepPx": 14.91876,
+      "directPx": 14.91876,
+      "markerErrorPx": 0.09944,
+      "nextHit": true,
+      "duration": 0
+    },
+    {
+      "frame": 1903,
+      "kind": "lost",
+      "missed": 30,
+      "gapMs": 1673,
+      "previousOpacity": 0.01975,
+      "lastDrawGapMs": 1387.8,
+      "reacquisitionDrawMs": 5.3,
+      "stepPx": 10.49674,
+      "directPx": 10.49674,
+      "markerErrorPx": 0.20056,
+      "nextHit": true,
+      "duration": 0
+    }
+  ],
+  "corrections": [
+    {
+      "frame": 715,
+      "state": "tracking",
+      "duration": 68,
+      "samples": 14,
+      "directPx": 29.79468,
+      "firstPx": 7.44866,
+      "peakPx": 18.35162,
+      "peakDirectPx": 29.79468,
+      "offsetPx": 22.34601,
+      "markerErrorPx": 22.14324,
+      "targetErrorPx": 0.35876,
+      "halfMs": 22,
+      "within1Ms": 60.3,
+      "settledMs": 70.6,
+      "trajectory": [
+        {
+          "frame": 707,
+          "markerX": 460.93626,
+          "anchorX": 461.41384
+        },
+        {
+          "frame": 708,
+          "markerX": 452.02265,
+          "anchorX": 452.26985
+        },
+        {
+          "frame": 709,
+          "markerX": 441.32621,
+          "anchorX": 442.18342
+        },
+        {
+          "frame": 710,
+          "markerX": 426.03388,
+          "anchorX": 427.32201
+        },
+        {
+          "frame": 711,
+          "markerX": 402.74026,
+          "anchorX": 403.26272
+        },
+        {
+          "frame": 712,
+          "markerX": 375.47574,
+          "anchorX": 376.00583
+        },
+        {
+          "frame": 713,
+          "markerX": null,
+          "anchorX": 348.15403
+        },
+        {
+          "frame": 714,
+          "markerX": null,
+          "anchorX": 323.09739
+        },
+        {
+          "frame": 715,
+          "markerX": 294.76471,
+          "anchorX": 315.98732
+        },
+        {
+          "frame": 716,
+          "markerX": 278.43283,
+          "anchorX": 286.30295
+        },
+        {
+          "frame": 717,
+          "markerX": 266.59534,
+          "anchorX": 267.34142
+        },
+        {
+          "frame": 718,
+          "markerX": 259.26555,
+          "anchorX": 260.62892
+        },
+        {
+          "frame": 719,
+          "markerX": 255.35134,
+          "anchorX": 254.31755
+        },
+        {
+          "frame": 720,
+          "markerX": 253.06714,
+          "anchorX": 251.38166
+        },
+        {
+          "frame": 721,
+          "markerX": 251.3417,
+          "anchorX": 249.73936
+        }
+      ],
+      "trace": [
+        [
+          0,
+          29.79468,
+          7.44866,
+          22.34601,
+          22.14324
+        ],
+        [
+          1.3,
+          0,
+          0.63773,
+          21.70828,
+          null
+        ],
+        [
+          8.2,
+          0,
+          3.2336,
+          18.47468,
+          null
+        ],
+        [
+          15.2,
+          0,
+          3.22879,
+          15.24589,
+          null
+        ],
+        [
+          22,
+          0,
+          2.81296,
+          12.43293,
+          null
+        ],
+        [
+          29.9,
+          0,
+          3.02418,
+          9.40875,
+          null
+        ],
+        [
+          32.7,
+          17.26589,
+          18.35162,
+          8.32244,
+          8.21311
+        ],
+        [
+          35.8,
+          0,
+          1.07484,
+          7.2476,
+          null
+        ],
+        [
+          43.4,
+          0,
+          2.41495,
+          4.83265,
+          null
+        ],
+        [
+          49.6,
+          0,
+          1.73849,
+          3.09416,
+          null
+        ],
+        [
+          56.8,
+          0,
+          1.60046,
+          1.4937,
+          null
+        ],
+        [
+          60.3,
+          12.04715,
+          12.70242,
+          0.83495,
+          0.77501
+        ],
+        [
+          63.6,
+          0,
+          0.46714,
+          0.3678,
+          null
+        ],
+        [
+          70.6,
+          0,
+          0.3678,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 749,
+      "state": "tracking",
+      "duration": 119,
+      "samples": 23,
+      "directPx": 88.30065,
+      "firstPx": 22.07516,
+      "peakPx": 26.99928,
+      "peakDirectPx": 88.30065,
+      "offsetPx": 66.22549,
+      "markerErrorPx": 65.56868,
+      "targetErrorPx": 0.79087,
+      "halfMs": 30.1,
+      "within1Ms": 118.4,
+      "settledMs": 125.5,
+      "trajectory": [
+        {
+          "frame": 741,
+          "markerX": 447.27416,
+          "anchorX": 448.85704
+        },
+        {
+          "frame": 742,
+          "markerX": 468.7037,
+          "anchorX": 470.37556
+        },
+        {
+          "frame": 743,
+          "markerX": 491.51441,
+          "anchorX": 491.72994
+        },
+        {
+          "frame": 744,
+          "markerX": 516.90633,
+          "anchorX": 517.0598
+        },
+        {
+          "frame": 745,
+          "markerX": null,
+          "anchorX": 535.99406
+        },
+        {
+          "frame": 746,
+          "markerX": null,
+          "anchorX": 558.36835
+        },
+        {
+          "frame": 747,
+          "markerX": null,
+          "anchorX": 576.939
+        },
+        {
+          "frame": 748,
+          "markerX": null,
+          "anchorX": 588.02656
+        },
+        {
+          "frame": 749,
+          "markerX": 668.11459,
+          "anchorX": 608.1536
+        },
+        {
+          "frame": 750,
+          "markerX": 691.48558,
+          "anchorX": 652.93087
+        },
+        {
+          "frame": 751,
+          "markerX": null,
+          "anchorX": 694.14166
+        },
+        {
+          "frame": 752,
+          "markerX": null,
+          "anchorX": 716.23507
+        },
+        {
+          "frame": 753,
+          "markerX": null,
+          "anchorX": 735.73312
+        },
+        {
+          "frame": 754,
+          "markerX": 700.93109,
+          "anchorX": 727.30096
+        },
+        {
+          "frame": 755,
+          "markerX": 691.993,
+          "anchorX": 702.73318
+        }
+      ],
+      "trace": [
+        [
+          0,
+          88.30065,
+          22.07516,
+          66.22549,
+          65.56868
+        ],
+        [
+          1.3,
+          0,
+          1.24822,
+          64.97728,
+          null
+        ],
+        [
+          7.3,
+          0,
+          4.75121,
+          60.22607,
+          null
+        ],
+        [
+          14.2,
+          0,
+          5.49339,
+          54.73268,
+          null
+        ],
+        [
+          21,
+          0,
+          5.3911,
+          49.34158,
+          null
+        ],
+        [
+          28,
+          0,
+          4.98251,
+          44.35906,
+          null
+        ],
+        [
+          30.1,
+          25.40252,
+          26.99928,
+          42.76194,
+          42.19346
+        ],
+        [
+          35.3,
+          0,
+          3.69647,
+          39.06546,
+          null
+        ],
+        [
+          42.1,
+          0,
+          4.66262,
+          34.40284,
+          null
+        ],
+        [
+          49,
+          0,
+          4.52482,
+          29.87802,
+          null
+        ],
+        [
+          55.6,
+          0,
+          4.12438,
+          25.75364,
+          null
+        ],
+        [
+          62.8,
+          0,
+          4.20265,
+          21.55099,
+          null
+        ],
+        [
+          69.7,
+          0,
+          3.89163,
+          17.65937,
+          null
+        ],
+        [
+          73.2,
+          18.02452,
+          19.92264,
+          15.76083,
+          null
+        ],
+        [
+          76.5,
+          0,
+          1.62608,
+          14.13475,
+          null
+        ],
+        [
+          83.4,
+          0,
+          3.29848,
+          10.83627,
+          null
+        ],
+        [
+          91.2,
+          0,
+          3.3585,
+          7.47777,
+          null
+        ],
+        [
+          95.8,
+          13.96347,
+          15.81359,
+          5.62725,
+          null
+        ],
+        [
+          97.5,
+          0,
+          0.54142,
+          5.08583,
+          null
+        ],
+        [
+          104.2,
+          0,
+          2.21055,
+          2.87528,
+          null
+        ],
+        [
+          111.7,
+          0,
+          1.84832,
+          1.02696,
+          null
+        ],
+        [
+          118.4,
+          0,
+          1.00325,
+          0.02371,
+          null
+        ],
+        [
+          125.5,
+          0,
+          0.02371,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 754,
+      "state": "tracking",
+      "duration": 68,
+      "samples": 14,
+      "directPx": 33.76272,
+      "firstPx": 8.44068,
+      "peakPx": 10.43549,
+      "peakDirectPx": 33.76272,
+      "offsetPx": 25.32204,
+      "markerErrorPx": 26.39228,
+      "targetErrorPx": 2.47047,
+      "halfMs": 21.6,
+      "within1Ms": 63.6,
+      "settledMs": 70.3,
+      "trajectory": [
+        {
+          "frame": 746,
+          "markerX": null,
+          "anchorX": 558.36835
+        },
+        {
+          "frame": 747,
+          "markerX": null,
+          "anchorX": 576.939
+        },
+        {
+          "frame": 748,
+          "markerX": null,
+          "anchorX": 588.02656
+        },
+        {
+          "frame": 749,
+          "markerX": 668.11459,
+          "anchorX": 608.1536
+        },
+        {
+          "frame": 750,
+          "markerX": 691.48558,
+          "anchorX": 652.93087
+        },
+        {
+          "frame": 751,
+          "markerX": null,
+          "anchorX": 694.14166
+        },
+        {
+          "frame": 752,
+          "markerX": null,
+          "anchorX": 716.23507
+        },
+        {
+          "frame": 753,
+          "markerX": null,
+          "anchorX": 735.73312
+        },
+        {
+          "frame": 754,
+          "markerX": 700.93109,
+          "anchorX": 727.30096
+        },
+        {
+          "frame": 755,
+          "markerX": 691.993,
+          "anchorX": 702.73318
+        },
+        {
+          "frame": 756,
+          "markerX": 680.6837,
+          "anchorX": 685.60587
+        },
+        {
+          "frame": 757,
+          "markerX": 672.01709,
+          "anchorX": 673.02538
+        },
+        {
+          "frame": 758,
+          "markerX": 662.42697,
+          "anchorX": 662.1983
+        },
+        {
+          "frame": 759,
+          "markerX": 654.1975,
+          "anchorX": 653.15848
+        },
+        {
+          "frame": 760,
+          "markerX": 647.10213,
+          "anchorX": 645.64205
+        }
+      ],
+      "trace": [
+        [
+          0,
+          33.76272,
+          8.44068,
+          25.32204,
+          26.39228
+        ],
+        [
+          0.8,
+          0,
+          0.38999,
+          24.93204,
+          null
+        ],
+        [
+          7.7,
+          0,
+          3.78686,
+          21.14518,
+          null
+        ],
+        [
+          14.8,
+          0,
+          3.57298,
+          17.5722,
+          null
+        ],
+        [
+          21.6,
+          0,
+          3.2993,
+          14.2729,
+          null
+        ],
+        [
+          28.7,
+          0,
+          3.10479,
+          11.16811,
+          null
+        ],
+        [
+          31.6,
+          9.18458,
+          10.43549,
+          9.91716,
+          10.74083
+        ],
+        [
+          35.9,
+          0,
+          1.70433,
+          8.21283,
+          null
+        ],
+        [
+          42.9,
+          0,
+          2.50019,
+          5.71264,
+          null
+        ],
+        [
+          49.4,
+          0,
+          2.06091,
+          3.65173,
+          null
+        ],
+        [
+          57,
+          0,
+          1.95909,
+          1.69264,
+          null
+        ],
+        [
+          59.8,
+          8.51894,
+          9.12783,
+          1.06037,
+          5.05582
+        ],
+        [
+          63.6,
+          0,
+          0.64358,
+          0.41679,
+          null
+        ],
+        [
+          70.3,
+          1.73248,
+          2.14405,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 775,
+      "state": "tracking",
+      "duration": 88,
+      "samples": 12,
+      "directPx": 49.84454,
+      "firstPx": 12.46114,
+      "peakPx": 12.46114,
+      "peakDirectPx": 49.84454,
+      "offsetPx": 37.38341,
+      "markerErrorPx": 38.08036,
+      "targetErrorPx": 0.69696,
+      "halfMs": 28.3,
+      "within1Ms": null,
+      "settledMs": null,
+      "trajectory": [
+        {
+          "frame": 767,
+          "markerX": 592.08136,
+          "anchorX": 592.66762
+        },
+        {
+          "frame": 768,
+          "markerX": 580.41429,
+          "anchorX": 581.45776
+        },
+        {
+          "frame": 769,
+          "markerX": 567.95029,
+          "anchorX": 569.60114
+        },
+        {
+          "frame": 770,
+          "markerX": 553.49443,
+          "anchorX": 554.49779
+        },
+        {
+          "frame": 771,
+          "markerX": 537.12354,
+          "anchorX": 538.30094
+        },
+        {
+          "frame": 772,
+          "markerX": null,
+          "anchorX": 523.07777
+        },
+        {
+          "frame": 773,
+          "markerX": null,
+          "anchorX": 512.21756
+        },
+        {
+          "frame": 774,
+          "markerX": null,
+          "anchorX": 500.64109
+        },
+        {
+          "frame": 775,
+          "markerX": 450.21197,
+          "anchorX": 488.20766
+        },
+        {
+          "frame": 776,
+          "markerX": null,
+          "anchorX": 467.50951
+        },
+        {
+          "frame": 777,
+          "markerX": 397.59627,
+          "anchorX": 442.15113
+        },
+        {
+          "frame": 778,
+          "markerX": 374.98918,
+          "anchorX": 400.88192
+        },
+        {
+          "frame": 779,
+          "markerX": 357.76986,
+          "anchorX": 366.81756
+        },
+        {
+          "frame": 780,
+          "markerX": 345.00362,
+          "anchorX": 345.04878
+        },
+        {
+          "frame": 781,
+          "markerX": 337.24422,
+          "anchorX": 339.44331
+        }
+      ],
+      "trace": [
+        [
+          0,
+          49.84454,
+          12.46114,
+          37.38341,
+          38.08036
+        ],
+        [
+          0.3,
+          0,
+          0.191,
+          37.1924,
+          null
+        ],
+        [
+          6.5,
+          0,
+          3.81212,
+          33.38029,
+          null
+        ],
+        [
+          13.5,
+          0,
+          4.20178,
+          29.17851,
+          null
+        ],
+        [
+          20.5,
+          0,
+          4.06482,
+          25.11369,
+          null
+        ],
+        [
+          28.3,
+          0,
+          4.17225,
+          20.94144,
+          null
+        ],
+        [
+          34.4,
+          0,
+          3.17085,
+          17.77059,
+          null
+        ],
+        [
+          36.7,
+          0,
+          1.13146,
+          16.63914,
+          null
+        ],
+        [
+          41.3,
+          0,
+          2.23346,
+          14.40568,
+          null
+        ],
+        [
+          48.5,
+          0,
+          3.12079,
+          11.28489,
+          null
+        ],
+        [
+          55.3,
+          0,
+          2.77811,
+          8.50678,
+          null
+        ],
+        [
+          62.3,
+          0,
+          2.57228,
+          5.9345,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 777,
+      "state": "tracking",
+      "duration": 98,
+      "samples": 18,
+      "directPx": 53.04161,
+      "firstPx": 14.74339,
+      "peakPx": 24.59071,
+      "peakDirectPx": 53.04161,
+      "offsetPx": 44.23016,
+      "markerErrorPx": 44.75707,
+      "targetErrorPx": 0.52747,
+      "halfMs": 29.4,
+      "within1Ms": 96.5,
+      "settledMs": 99.3,
+      "trajectory": [
+        {
+          "frame": 769,
+          "markerX": 567.95029,
+          "anchorX": 569.60114
+        },
+        {
+          "frame": 770,
+          "markerX": 553.49443,
+          "anchorX": 554.49779
+        },
+        {
+          "frame": 771,
+          "markerX": 537.12354,
+          "anchorX": 538.30094
+        },
+        {
+          "frame": 772,
+          "markerX": null,
+          "anchorX": 523.07777
+        },
+        {
+          "frame": 773,
+          "markerX": null,
+          "anchorX": 512.21756
+        },
+        {
+          "frame": 774,
+          "markerX": null,
+          "anchorX": 500.64109
+        },
+        {
+          "frame": 775,
+          "markerX": 450.21197,
+          "anchorX": 488.20766
+        },
+        {
+          "frame": 776,
+          "markerX": null,
+          "anchorX": 467.50951
+        },
+        {
+          "frame": 777,
+          "markerX": 397.59627,
+          "anchorX": 442.15113
+        },
+        {
+          "frame": 778,
+          "markerX": 374.98918,
+          "anchorX": 400.88192
+        },
+        {
+          "frame": 779,
+          "markerX": 357.76986,
+          "anchorX": 366.81756
+        },
+        {
+          "frame": 780,
+          "markerX": 345.00362,
+          "anchorX": 345.04878
+        },
+        {
+          "frame": 781,
+          "markerX": 337.24422,
+          "anchorX": 339.44331
+        },
+        {
+          "frame": 782,
+          "markerX": 333.79584,
+          "anchorX": 332.43321
+        },
+        {
+          "frame": 783,
+          "markerX": 333.26438,
+          "anchorX": 332.5423
+        }
+      ],
+      "trace": [
+        [
+          0,
+          53.04161,
+          14.74339,
+          44.23016,
+          44.75707
+        ],
+        [
+          5.9,
+          0,
+          3.86787,
+          40.36229,
+          null
+        ],
+        [
+          12.6,
+          0,
+          4.31866,
+          36.04363,
+          null
+        ],
+        [
+          19.6,
+          0,
+          4.33454,
+          31.7091,
+          null
+        ],
+        [
+          26.8,
+          0,
+          4.26091,
+          27.44819,
+          null
+        ],
+        [
+          29.4,
+          22.99167,
+          24.59071,
+          25.84731,
+          26.02526
+        ],
+        [
+          34.2,
+          0,
+          2.61403,
+          23.23328,
+          null
+        ],
+        [
+          40.5,
+          0,
+          3.35488,
+          19.87839,
+          null
+        ],
+        [
+          47.4,
+          0,
+          3.41985,
+          16.45854,
+          null
+        ],
+        [
+          54.4,
+          0,
+          3.28806,
+          13.17048,
+          null
+        ],
+        [
+          61.3,
+          0,
+          3.0342,
+          10.13628,
+          null
+        ],
+        [
+          64.2,
+          17.25527,
+          18.42526,
+          8.9589,
+          9.09081
+        ],
+        [
+          68.2,
+          0,
+          1.54232,
+          7.41658,
+          null
+        ],
+        [
+          75.1,
+          0,
+          2.42046,
+          4.99612,
+          null
+        ],
+        [
+          82.3,
+          0,
+          2.13283,
+          2.86329,
+          null
+        ],
+        [
+          89.6,
+          0,
+          1.73347,
+          1.12981,
+          null
+        ],
+        [
+          96.5,
+          0,
+          1.03754,
+          0.09227,
+          null
+        ],
+        [
+          99.3,
+          12.84995,
+          12.94183,
+          0,
+          0.05636
+        ]
+      ]
+    },
+    {
+      "frame": 852,
+      "state": "tracking",
+      "duration": 68,
+      "samples": 14,
+      "directPx": 30.09152,
+      "firstPx": 7.52288,
+      "peakPx": 25.92636,
+      "peakDirectPx": 30.09152,
+      "offsetPx": 22.56864,
+      "markerErrorPx": 22.70464,
+      "targetErrorPx": 0.29424,
+      "halfMs": 16.8,
+      "within1Ms": 65.2,
+      "settledMs": 72.1,
+      "trajectory": [
+        {
+          "frame": 844,
+          "markerX": 552.63585,
+          "anchorX": 552.77639
+        },
+        {
+          "frame": 845,
+          "markerX": 539.91543,
+          "anchorX": 541.36972
+        },
+        {
+          "frame": 846,
+          "markerX": 524.10493,
+          "anchorX": 526.36575
+        },
+        {
+          "frame": 847,
+          "markerX": 504.24399,
+          "anchorX": 506.50975
+        },
+        {
+          "frame": 848,
+          "markerX": 479.63886,
+          "anchorX": 482.67945
+        },
+        {
+          "frame": 849,
+          "markerX": 452.90419,
+          "anchorX": 453.31859
+        },
+        {
+          "frame": 850,
+          "markerX": 425.86901,
+          "anchorX": 426.28346
+        },
+        {
+          "frame": 851,
+          "markerX": null,
+          "anchorX": 399.65899
+        },
+        {
+          "frame": 852,
+          "markerX": 369.86386,
+          "anchorX": 392.25488
+        },
+        {
+          "frame": 853,
+          "markerX": 345.19905,
+          "anchorX": 353.52401
+        },
+        {
+          "frame": 854,
+          "markerX": 326.78124,
+          "anchorX": 326.77786
+        },
+        {
+          "frame": 855,
+          "markerX": 314.12489,
+          "anchorX": 314.08084
+        },
+        {
+          "frame": 856,
+          "markerX": 307.12907,
+          "anchorX": 309.13399
+        },
+        {
+          "frame": 857,
+          "markerX": 304.66432,
+          "anchorX": 304.06668
+        },
+        {
+          "frame": 858,
+          "markerX": 305.31955,
+          "anchorX": 304.53868
+        }
+      ],
+      "trace": [
+        [
+          0,
+          30.09152,
+          7.52288,
+          22.56864,
+          22.70464
+        ],
+        [
+          3.3,
+          0,
+          1.62276,
+          20.94588,
+          null
+        ],
+        [
+          9.5,
+          0,
+          2.93744,
+          18.00843,
+          null
+        ],
+        [
+          16.8,
+          0,
+          3.22014,
+          14.7883,
+          null
+        ],
+        [
+          23.5,
+          0,
+          2.84066,
+          11.94764,
+          null
+        ],
+        [
+          30.4,
+          0,
+          2.70515,
+          9.24249,
+          null
+        ],
+        [
+          32.7,
+          25.08944,
+          25.92636,
+          8.40535,
+          8.4195
+        ],
+        [
+          37.3,
+          0,
+          1.59257,
+          6.81278,
+          null
+        ],
+        [
+          44.5,
+          0,
+          2.19844,
+          4.61434,
+          null
+        ],
+        [
+          51.7,
+          0,
+          1.96569,
+          2.64865,
+          null
+        ],
+        [
+          58.6,
+          0,
+          1.48871,
+          1.15993,
+          null
+        ],
+        [
+          65.2,
+          0,
+          0.96116,
+          0.19877,
+          null
+        ],
+        [
+          67.3,
+          18.60493,
+          18.78458,
+          0.01871,
+          0.14348
+        ],
+        [
+          72.1,
+          0,
+          0.01871,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 920,
+      "state": "tracking",
+      "duration": 92,
+      "samples": 18,
+      "directPx": 57.36236,
+      "firstPx": 14.34059,
+      "peakPx": 27.64771,
+      "peakDirectPx": 57.36236,
+      "offsetPx": 43.02176,
+      "markerErrorPx": 43.35795,
+      "targetErrorPx": 0.41847,
+      "halfMs": 28.9,
+      "within1Ms": 91.3,
+      "settledMs": 98,
+      "trajectory": [
+        {
+          "frame": 912,
+          "markerX": 620.51408,
+          "anchorX": 621.73826
+        },
+        {
+          "frame": 913,
+          "markerX": 611.46964,
+          "anchorX": 613.67165
+        },
+        {
+          "frame": 914,
+          "markerX": 597.48033,
+          "anchorX": 600.19961
+        },
+        {
+          "frame": 915,
+          "markerX": 576.86062,
+          "anchorX": 580.67269
+        },
+        {
+          "frame": 916,
+          "markerX": 550.77173,
+          "anchorX": 556.58007
+        },
+        {
+          "frame": 917,
+          "markerX": null,
+          "anchorX": 527.92367
+        },
+        {
+          "frame": 918,
+          "markerX": null,
+          "anchorX": 506.01085
+        },
+        {
+          "frame": 919,
+          "markerX": null,
+          "anchorX": 487.95662
+        },
+        {
+          "frame": 920,
+          "markerX": 430.52076,
+          "anchorX": 473.68733
+        },
+        {
+          "frame": 921,
+          "markerX": 405.82906,
+          "anchorX": 427.6399
+        },
+        {
+          "frame": 922,
+          "markerX": 384.02523,
+          "anchorX": 390.18308
+        },
+        {
+          "frame": 923,
+          "markerX": 366.18185,
+          "anchorX": 366.1611
+        },
+        {
+          "frame": 924,
+          "markerX": 352.73693,
+          "anchorX": 352.70921
+        },
+        {
+          "frame": 925,
+          "markerX": 343.59884,
+          "anchorX": 345.30444
+        },
+        {
+          "frame": 926,
+          "markerX": 337.67439,
+          "anchorX": 336.73564
+        }
+      ],
+      "trace": [
+        [
+          0,
+          57.36236,
+          14.34059,
+          43.02176,
+          43.35795
+        ],
+        [
+          0.8,
+          0,
+          0.55992,
+          42.46184,
+          null
+        ],
+        [
+          7.7,
+          0,
+          4.72653,
+          37.73531,
+          null
+        ],
+        [
+          14.7,
+          0,
+          4.66544,
+          33.06987,
+          null
+        ],
+        [
+          21.5,
+          0,
+          4.21028,
+          28.85959,
+          null
+        ],
+        [
+          28.9,
+          0,
+          4.42244,
+          24.43715,
+          null
+        ],
+        [
+          33.5,
+          24.96937,
+          27.64771,
+          21.75833,
+          21.90651
+        ],
+        [
+          35.3,
+          0,
+          0.94311,
+          20.81522,
+          null
+        ],
+        [
+          42.9,
+          0,
+          4.04153,
+          16.77369,
+          null
+        ],
+        [
+          49.3,
+          0,
+          3.17026,
+          13.60343,
+          null
+        ],
+        [
+          56.4,
+          0,
+          3.24768,
+          10.35575,
+          null
+        ],
+        [
+          63.3,
+          0,
+          2.85976,
+          7.49599,
+          null
+        ],
+        [
+          66.8,
+          22.26202,
+          23.58751,
+          6.16746,
+          6.17607
+        ],
+        [
+          70,
+          0,
+          1.13663,
+          5.03083,
+          null
+        ],
+        [
+          77.1,
+          0,
+          2.22679,
+          2.80404,
+          null
+        ],
+        [
+          83.9,
+          0,
+          1.68013,
+          1.12391,
+          null
+        ],
+        [
+          91.3,
+          0,
+          1.10126,
+          0.02265,
+          null
+        ],
+        [
+          98,
+          0,
+          0.02265,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1004,
+      "state": "tracking",
+      "duration": 120,
+      "samples": 23,
+      "directPx": 96.24503,
+      "firstPx": 24.06125,
+      "peakPx": 28.43327,
+      "peakDirectPx": 96.24503,
+      "offsetPx": 72.18378,
+      "markerErrorPx": 72.43354,
+      "targetErrorPx": 0.31848,
+      "halfMs": 28.9,
+      "within1Ms": 119.1,
+      "settledMs": 126.6,
+      "trajectory": [
+        {
+          "frame": 996,
+          "markerX": 581.95616,
+          "anchorX": 583.09777
+        },
+        {
+          "frame": 997,
+          "markerX": 573.92909,
+          "anchorX": 574.93544
+        },
+        {
+          "frame": 998,
+          "markerX": 561.38645,
+          "anchorX": 563.67335
+        },
+        {
+          "frame": 999,
+          "markerX": 543.20679,
+          "anchorX": 546.54727
+        },
+        {
+          "frame": 1000,
+          "markerX": 519.64722,
+          "anchorX": 525.17628
+        },
+        {
+          "frame": 1001,
+          "markerX": null,
+          "anchorX": 492.6862
+        },
+        {
+          "frame": 1002,
+          "markerX": null,
+          "anchorX": 492.6862
+        },
+        {
+          "frame": 1003,
+          "markerX": null,
+          "anchorX": 492.6862
+        },
+        {
+          "frame": 1004,
+          "markerX": 396.95443,
+          "anchorX": 468.82144
+        },
+        {
+          "frame": 1005,
+          "markerX": 372.1468,
+          "anchorX": 416.88816
+        },
+        {
+          "frame": 1006,
+          "markerX": 348.3853,
+          "anchorX": 369.16871
+        },
+        {
+          "frame": 1007,
+          "markerX": 333.7406,
+          "anchorX": 337.68852
+        },
+        {
+          "frame": 1008,
+          "markerX": 323.69868,
+          "anchorX": 323.67645
+        },
+        {
+          "frame": 1009,
+          "markerX": 317.8901,
+          "anchorX": 318.9099
+        },
+        {
+          "frame": 1010,
+          "markerX": 316.24662,
+          "anchorX": 314.78171
+        }
+      ],
+      "trace": [
+        [
+          0,
+          96.24503,
+          24.06125,
+          72.18378,
+          72.43354
+        ],
+        [
+          1.1,
+          0,
+          0.99026,
+          71.19352,
+          null
+        ],
+        [
+          8,
+          0,
+          6.01925,
+          65.17427,
+          null
+        ],
+        [
+          15.1,
+          0,
+          6.09274,
+          59.08152,
+          null
+        ],
+        [
+          22,
+          0,
+          5.727,
+          53.35452,
+          null
+        ],
+        [
+          28.9,
+          0,
+          5.52897,
+          47.82555,
+          null
+        ],
+        [
+          32.5,
+          25.56491,
+          28.43327,
+          44.94483,
+          45.08721
+        ],
+        [
+          36.4,
+          0,
+          2.97114,
+          41.97369,
+          null
+        ],
+        [
+          42.8,
+          0,
+          4.6541,
+          37.31959,
+          null
+        ],
+        [
+          49.8,
+          0,
+          4.95273,
+          32.36686,
+          null
+        ],
+        [
+          56.9,
+          0,
+          4.84286,
+          27.52401,
+          null
+        ],
+        [
+          63.9,
+          0,
+          4.3271,
+          23.19691,
+          null
+        ],
+        [
+          67.5,
+          24.69093,
+          26.92412,
+          20.94818,
+          20.94193
+        ],
+        [
+          70.5,
+          0,
+          1.82432,
+          19.12386,
+          null
+        ],
+        [
+          77.9,
+          0,
+          4.01686,
+          15.107,
+          null
+        ],
+        [
+          85.1,
+          0,
+          3.73676,
+          11.37024,
+          null
+        ],
+        [
+          91.4,
+          0,
+          2.92737,
+          8.44288,
+          null
+        ],
+        [
+          98.9,
+          0,
+          3.04482,
+          5.39805,
+          null
+        ],
+        [
+          102.6,
+          15.40296,
+          16.79338,
+          3.98559,
+          3.97412
+        ],
+        [
+          105.2,
+          0,
+          0.85907,
+          3.12651,
+          null
+        ],
+        [
+          112.9,
+          0,
+          2.06563,
+          1.06088,
+          null
+        ],
+        [
+          119.1,
+          0,
+          1.014,
+          0.04688,
+          null
+        ],
+        [
+          126.6,
+          0,
+          0.04688,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1135,
+      "state": "tracking",
+      "duration": 76,
+      "samples": 14,
+      "directPx": 35.20989,
+      "firstPx": 9.11938,
+      "peakPx": 9.65325,
+      "peakDirectPx": 35.20989,
+      "offsetPx": 26.0905,
+      "markerErrorPx": 25.9159,
+      "targetErrorPx": 0.23381,
+      "halfMs": 23.3,
+      "within1Ms": 71.5,
+      "settledMs": 78.5,
+      "trajectory": [
+        {
+          "frame": 1127,
+          "markerX": 374.11662,
+          "anchorX": 374.25315
+        },
+        {
+          "frame": 1128,
+          "markerX": 372.42924,
+          "anchorX": 371.71345
+        },
+        {
+          "frame": 1129,
+          "markerX": null,
+          "anchorX": 372.31917
+        },
+        {
+          "frame": 1130,
+          "markerX": null,
+          "anchorX": 371.22612
+        },
+        {
+          "frame": 1131,
+          "markerX": null,
+          "anchorX": 370.39558
+        },
+        {
+          "frame": 1132,
+          "markerX": null,
+          "anchorX": 369.52507
+        },
+        {
+          "frame": 1133,
+          "markerX": null,
+          "anchorX": 368.8932
+        },
+        {
+          "frame": 1134,
+          "markerX": null,
+          "anchorX": 368.68905
+        },
+        {
+          "frame": 1135,
+          "markerX": 393.50026,
+          "anchorX": 375.17564
+        },
+        {
+          "frame": 1136,
+          "markerX": 399.14921,
+          "anchorX": 391.11048
+        },
+        {
+          "frame": 1137,
+          "markerX": 402.906,
+          "anchorX": 401.9451
+        },
+        {
+          "frame": 1138,
+          "markerX": 406.50915,
+          "anchorX": 406.31717
+        },
+        {
+          "frame": 1139,
+          "markerX": 409.91512,
+          "anchorX": 410.23788
+        },
+        {
+          "frame": 1140,
+          "markerX": 412.11791,
+          "anchorX": 413.67548
+        },
+        {
+          "frame": 1141,
+          "markerX": 412.68169,
+          "anchorX": 413.55432
+        }
+      ],
+      "trace": [
+        [
+          0,
+          35.20989,
+          9.11938,
+          26.0905,
+          25.9159
+        ],
+        [
+          2.1,
+          0,
+          1.02308,
+          25.06742,
+          null
+        ],
+        [
+          9,
+          0,
+          3.423,
+          21.64442,
+          null
+        ],
+        [
+          16.6,
+          0,
+          3.61666,
+          18.02776,
+          null
+        ],
+        [
+          23.3,
+          0,
+          2.91955,
+          15.1082,
+          null
+        ],
+        [
+          30,
+          0,
+          2.82254,
+          12.28567,
+          null
+        ],
+        [
+          33.1,
+          8.47865,
+          9.65325,
+          11.10362,
+          11.21765
+        ],
+        [
+          36.8,
+          0,
+          1.40186,
+          9.70176,
+          null
+        ],
+        [
+          44,
+          0,
+          2.54001,
+          7.16175,
+          null
+        ],
+        [
+          50.8,
+          0,
+          2.15054,
+          5.01121,
+          null
+        ],
+        [
+          58.1,
+          0,
+          2.00396,
+          3.00725,
+          null
+        ],
+        [
+          64.9,
+          0,
+          1.55097,
+          1.45628,
+          null
+        ],
+        [
+          71.5,
+          0,
+          1.08038,
+          0.3759,
+          null
+        ],
+        [
+          78.5,
+          0,
+          0.3759,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1163,
+      "state": "tracking",
+      "duration": 50,
+      "samples": 11,
+      "directPx": 4.75942,
+      "firstPx": 1.18986,
+      "peakPx": 1.18986,
+      "peakDirectPx": 4.75942,
+      "offsetPx": 3.56956,
+      "markerErrorPx": 3.60038,
+      "targetErrorPx": 0.03722,
+      "halfMs": 15.1,
+      "within1Ms": 29.3,
+      "settledMs": 56.7,
+      "trajectory": [
+        {
+          "frame": 1155,
+          "markerX": 410.82637,
+          "anchorX": 411.70185
+        },
+        {
+          "frame": 1156,
+          "markerX": 408.61368,
+          "anchorX": 409.20524
+        },
+        {
+          "frame": 1157,
+          "markerX": 406.23629,
+          "anchorX": 406.56612
+        },
+        {
+          "frame": 1158,
+          "markerX": null,
+          "anchorX": 404.29622
+        },
+        {
+          "frame": 1159,
+          "markerX": null,
+          "anchorX": 401.75989
+        },
+        {
+          "frame": 1160,
+          "markerX": null,
+          "anchorX": 399.85437
+        },
+        {
+          "frame": 1161,
+          "markerX": null,
+          "anchorX": 397.81323
+        },
+        {
+          "frame": 1162,
+          "markerX": null,
+          "anchorX": 396.36127
+        },
+        {
+          "frame": 1163,
+          "markerX": 401.01603,
+          "anchorX": 397.51624
+        },
+        {
+          "frame": 1164,
+          "markerX": 401.18215,
+          "anchorX": 400.20609
+        },
+        {
+          "frame": 1165,
+          "markerX": 400.42962,
+          "anchorX": 400.71847
+        },
+        {
+          "frame": 1166,
+          "markerX": 399.44294,
+          "anchorX": 399.92804
+        },
+        {
+          "frame": 1167,
+          "markerX": 397.91708,
+          "anchorX": 398.39166
+        },
+        {
+          "frame": 1168,
+          "markerX": 396.34026,
+          "anchorX": 396.54884
+        },
+        {
+          "frame": 1169,
+          "markerX": 395.41421,
+          "anchorX": 395.17502
+        }
+      ],
+      "trace": [
+        [
+          0,
+          4.75942,
+          1.18986,
+          3.56956,
+          3.60038
+        ],
+        [
+          1,
+          0,
+          0.10654,
+          3.46301,
+          null
+        ],
+        [
+          8,
+          0,
+          0.7149,
+          2.74811,
+          null
+        ],
+        [
+          15.1,
+          0,
+          0.66651,
+          2.0816,
+          null
+        ],
+        [
+          22,
+          0,
+          0.58572,
+          1.49587,
+          null
+        ],
+        [
+          29.3,
+          0,
+          0.54502,
+          0.95085,
+          null
+        ],
+        [
+          31.1,
+          0.06745,
+          0.15143,
+          0.823,
+          0.9912
+        ],
+        [
+          35.7,
+          0,
+          0.28845,
+          0.53455,
+          null
+        ],
+        [
+          42.8,
+          0,
+          0.34355,
+          0.19101,
+          null
+        ],
+        [
+          49.6,
+          0,
+          0.18935,
+          0.00166,
+          null
+        ],
+        [
+          56.7,
+          0,
+          0.00166,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1219,
+      "state": "tracking",
+      "duration": 50,
+      "samples": 9,
+      "directPx": 2.16212,
+      "firstPx": 0.54053,
+      "peakPx": 0.54053,
+      "peakDirectPx": 2.16212,
+      "offsetPx": 1.62159,
+      "markerErrorPx": 1.66563,
+      "targetErrorPx": 0.04452,
+      "halfMs": 15.7,
+      "within1Ms": 15.7,
+      "settledMs": 50.2,
+      "trajectory": [
+        {
+          "frame": 1211,
+          "markerX": 400.12965,
+          "anchorX": 400.27433
+        },
+        {
+          "frame": 1212,
+          "markerX": 400.45324,
+          "anchorX": 400.79378
+        },
+        {
+          "frame": 1213,
+          "markerX": null,
+          "anchorX": 400.37364
+        },
+        {
+          "frame": 1214,
+          "markerX": null,
+          "anchorX": 400.20532
+        },
+        {
+          "frame": 1215,
+          "markerX": null,
+          "anchorX": 400.21183
+        },
+        {
+          "frame": 1216,
+          "markerX": null,
+          "anchorX": 400.21673
+        },
+        {
+          "frame": 1217,
+          "markerX": null,
+          "anchorX": 400.22197
+        },
+        {
+          "frame": 1218,
+          "markerX": null,
+          "anchorX": 400.22571
+        },
+        {
+          "frame": 1219,
+          "markerX": 401.09543,
+          "anchorX": 400.44028
+        },
+        {
+          "frame": 1220,
+          "markerX": 403.29781,
+          "anchorX": 401.89252
+        },
+        {
+          "frame": 1221,
+          "markerX": 404.92172,
+          "anchorX": 403.77288
+        },
+        {
+          "frame": 1222,
+          "markerX": 405.86385,
+          "anchorX": 405.69036
+        },
+        {
+          "frame": 1223,
+          "markerX": 406.63554,
+          "anchorX": 406.75012
+        },
+        {
+          "frame": 1224,
+          "markerX": 407.75083,
+          "anchorX": 408.29364
+        },
+        {
+          "frame": 1225,
+          "markerX": 408.77741,
+          "anchorX": 408.94626
+        }
+      ],
+      "trace": [
+        [
+          0,
+          2.16212,
+          0.54053,
+          1.62159,
+          1.66563
+        ],
+        [
+          1.6,
+          0,
+          0.08199,
+          1.53959,
+          null
+        ],
+        [
+          8.4,
+          0,
+          0.3134,
+          1.22619,
+          null
+        ],
+        [
+          15.7,
+          0,
+          0.30886,
+          0.91733,
+          null
+        ],
+        [
+          22.8,
+          0,
+          0.2631,
+          0.65423,
+          null
+        ],
+        [
+          29.9,
+          0,
+          0.24092,
+          0.41331,
+          null
+        ],
+        [
+          36.2,
+          0,
+          0.18073,
+          0.23258,
+          null
+        ],
+        [
+          43.2,
+          0,
+          0.15125,
+          0.08133,
+          null
+        ],
+        [
+          50.2,
+          0,
+          0.08133,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1256,
+      "state": "tracking",
+      "duration": 50,
+      "samples": 9,
+      "directPx": 2.77505,
+      "firstPx": 0.69377,
+      "peakPx": 0.69377,
+      "peakDirectPx": 2.77505,
+      "offsetPx": 2.08128,
+      "markerErrorPx": 2.03812,
+      "targetErrorPx": 0.06902,
+      "halfMs": 16.1,
+      "within1Ms": 23.5,
+      "settledMs": 51.1,
+      "trajectory": [
+        {
+          "frame": 1248,
+          "markerX": 406.29722,
+          "anchorX": 407.26666
+        },
+        {
+          "frame": 1249,
+          "markerX": 405.00376,
+          "anchorX": 405.6447
+        },
+        {
+          "frame": 1250,
+          "markerX": 403.48132,
+          "anchorX": 403.7347
+        },
+        {
+          "frame": 1251,
+          "markerX": null,
+          "anchorX": 401.99585
+        },
+        {
+          "frame": 1252,
+          "markerX": null,
+          "anchorX": 399.6186
+        },
+        {
+          "frame": 1253,
+          "markerX": null,
+          "anchorX": 397.37505
+        },
+        {
+          "frame": 1254,
+          "markerX": null,
+          "anchorX": 395.53514
+        },
+        {
+          "frame": 1255,
+          "markerX": null,
+          "anchorX": 394.46425
+        },
+        {
+          "frame": 1256,
+          "markerX": 395.77721,
+          "anchorX": 394.78576
+        },
+        {
+          "frame": 1257,
+          "markerX": 394.83163,
+          "anchorX": 395.39121
+        },
+        {
+          "frame": 1258,
+          "markerX": 393.15279,
+          "anchorX": 393.46278
+        },
+        {
+          "frame": 1259,
+          "markerX": 391.65381,
+          "anchorX": 391.9522
+        },
+        {
+          "frame": 1260,
+          "markerX": 390.50541,
+          "anchorX": 390.42842
+        },
+        {
+          "frame": 1261,
+          "markerX": 388.92643,
+          "anchorX": 389.03042
+        },
+        {
+          "frame": 1262,
+          "markerX": 387.21332,
+          "anchorX": 387.25679
+        }
+      ],
+      "trace": [
+        [
+          0,
+          2.77505,
+          0.69377,
+          2.08128,
+          2.03812
+        ],
+        [
+          2.3,
+          0,
+          0.14804,
+          1.93325,
+          null
+        ],
+        [
+          9.3,
+          0,
+          0.40474,
+          1.52851,
+          null
+        ],
+        [
+          16.1,
+          0,
+          0.37173,
+          1.15678,
+          null
+        ],
+        [
+          23.5,
+          0,
+          0.34917,
+          0.80761,
+          null
+        ],
+        [
+          30.3,
+          0,
+          0.29288,
+          0.51473,
+          null
+        ],
+        [
+          37,
+          0,
+          0.24198,
+          0.27275,
+          null
+        ],
+        [
+          44,
+          0,
+          0.18838,
+          0.08437,
+          null
+        ],
+        [
+          51.1,
+          0,
+          0.08437,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1359,
+      "state": "tracking",
+      "duration": 61,
+      "samples": 12,
+      "directPx": 2.29969,
+      "firstPx": 0.57493,
+      "peakPx": 0.57493,
+      "peakDirectPx": 2.29969,
+      "offsetPx": 1.72476,
+      "markerErrorPx": 1.75935,
+      "targetErrorPx": 0.03479,
+      "halfMs": 19.7,
+      "within1Ms": 19.7,
+      "settledMs": 67.5,
+      "trajectory": [
+        {
+          "frame": 1351,
+          "markerX": 416.6641,
+          "anchorX": 416.6119
+        },
+        {
+          "frame": 1352,
+          "markerX": null,
+          "anchorX": 413.67022
+        },
+        {
+          "frame": 1353,
+          "markerX": null,
+          "anchorX": 411.11237
+        },
+        {
+          "frame": 1354,
+          "markerX": null,
+          "anchorX": 408.90223
+        },
+        {
+          "frame": 1355,
+          "markerX": null,
+          "anchorX": 406.21439
+        },
+        {
+          "frame": 1356,
+          "markerX": null,
+          "anchorX": 404.01257
+        },
+        {
+          "frame": 1357,
+          "markerX": null,
+          "anchorX": 402.38867
+        },
+        {
+          "frame": 1358,
+          "markerX": null,
+          "anchorX": 401.87537
+        },
+        {
+          "frame": 1359,
+          "markerX": 403.79328,
+          "anchorX": 402.34828
+        },
+        {
+          "frame": 1360,
+          "markerX": 403.34867,
+          "anchorX": 403.12048
+        },
+        {
+          "frame": 1361,
+          "markerX": 402.66588,
+          "anchorX": 403.35622
+        },
+        {
+          "frame": 1362,
+          "markerX": 401.7813,
+          "anchorX": 402.47462
+        },
+        {
+          "frame": 1363,
+          "markerX": 401.0022,
+          "anchorX": 401.61926
+        },
+        {
+          "frame": 1364,
+          "markerX": 399.81948,
+          "anchorX": 400.51812
+        },
+        {
+          "frame": 1365,
+          "markerX": 398.31944,
+          "anchorX": 398.50905
+        }
+      ],
+      "trace": [
+        [
+          0,
+          2.29969,
+          0.57493,
+          1.72476,
+          1.75935
+        ],
+        [
+          5,
+          0,
+          0.20358,
+          1.52118,
+          null
+        ],
+        [
+          12.2,
+          0,
+          0.27564,
+          1.24554,
+          null
+        ],
+        [
+          19.7,
+          0,
+          0.27419,
+          0.97135,
+          null
+        ],
+        [
+          26,
+          0,
+          0.2153,
+          0.75605,
+          null
+        ],
+        [
+          29.5,
+          0.11768,
+          0.07398,
+          0.64308,
+          0.46704
+        ],
+        [
+          32.7,
+          0,
+          0.09517,
+          0.54791,
+          null
+        ],
+        [
+          40.2,
+          0,
+          0.19703,
+          0.35088,
+          null
+        ],
+        [
+          46.6,
+          0,
+          0.15099,
+          0.19989,
+          null
+        ],
+        [
+          54,
+          0,
+          0.13139,
+          0.06849,
+          null
+        ],
+        [
+          60.8,
+          0,
+          0.06721,
+          0.00128,
+          null
+        ],
+        [
+          67.5,
+          0,
+          0.00128,
+          0,
+          null
+        ]
+      ]
+    },
+    {
+      "frame": 1592,
+      "state": "tracking",
+      "duration": 50,
+      "samples": 9,
+      "directPx": 3.48967,
+      "firstPx": 0.87241,
+      "peakPx": 0.87241,
+      "peakDirectPx": 3.48967,
+      "offsetPx": 2.61726,
+      "markerErrorPx": 2.54142,
+      "targetErrorPx": 0.07731,
+      "halfMs": 16.2,
+      "within1Ms": 30.9,
+      "settledMs": 51,
+      "trajectory": [
+        {
+          "frame": 1584,
+          "markerX": 404.45649,
+          "anchorX": 404.84761
+        },
+        {
+          "frame": 1585,
+          "markerX": 402.15034,
+          "anchorX": 402.17237
+        },
+        {
+          "frame": 1586,
+          "markerX": null,
+          "anchorX": 400.18069
+        },
+        {
+          "frame": 1587,
+          "markerX": null,
+          "anchorX": 397.71988
+        },
+        {
+          "frame": 1588,
+          "markerX": null,
+          "anchorX": 395.86485
+        },
+        {
+          "frame": 1589,
+          "markerX": null,
+          "anchorX": 393.90527
+        },
+        {
+          "frame": 1590,
+          "markerX": null,
+          "anchorX": 392.47846
+        },
+        {
+          "frame": 1591,
+          "markerX": null,
+          "anchorX": 392.03892
+        },
+        {
+          "frame": 1592,
+          "markerX": 389.79948,
+          "anchorX": 391.46377
+        },
+        {
+          "frame": 1593,
+          "markerX": 390.11268,
+          "anchorX": 389.83671
+        },
+        {
+          "frame": 1594,
+          "markerX": null,
+          "anchorX": 389.92783
+        },
+        {
+          "frame": 1595,
+          "markerX": null,
+          "anchorX": 389.96357
+        },
+        {
+          "frame": 1596,
+          "markerX": null,
+          "anchorX": 389.99237
+        },
+        {
+          "frame": 1597,
+          "markerX": 388.50456,
+          "anchorX": 388.43925
+        },
+        {
+          "frame": 1598,
+          "markerX": 389.28034,
+          "anchorX": 388.65884
+        }
+      ],
+      "trace": [
+        [
+          0,
+          3.48967,
+          0.87241,
+          2.61726,
+          2.54142
+        ],
+        [
+          2.3,
+          0,
+          0.1785,
+          2.43875,
+          null
+        ],
+        [
+          9.2,
+          0,
+          0.50954,
+          1.92921,
+          null
+        ],
+        [
+          16.2,
+          0,
+          0.48099,
+          1.44823,
+          null
+        ],
+        [
+          23.2,
+          0,
+          0.42117,
+          1.02706,
+          null
+        ],
+        [
+          30.9,
+          0,
+          0.40427,
+          0.62279,
+          null
+        ],
+        [
+          37,
+          0,
+          0.2798,
+          0.34299,
+          null
+        ],
+        [
+          44.2,
+          0,
+          0.24225,
+          0.10074,
+          null
+        ],
+        [
+          51,
+          0,
+          0.10074,
+          0,
+          null
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "directPx": {
+      "n": 14,
+      "min": 2.16212,
+      "median": 31.92712,
+      "p95": 96.24503,
+      "max": 96.24503
+    },
+    "firstPx": {
+      "n": 14,
+      "min": 0.54053,
+      "median": 7.98178,
+      "p95": 24.06125,
+      "max": 24.06125
+    },
+    "peakPx": {
+      "n": 14,
+      "min": 0.54053,
+      "median": 11.44831,
+      "p95": 28.43327,
+      "max": 28.43327
+    },
+    "peakDirectPx": {
+      "n": 14,
+      "min": 2.16212,
+      "median": 31.92712,
+      "p95": 96.24503,
+      "max": 96.24503
+    },
+    "offsetPx": {
+      "n": 14,
+      "min": 1.62159,
+      "median": 23.94534,
+      "p95": 72.18378,
+      "max": 72.18378
+    },
+    "halfMs": {
+      "n": 14,
+      "min": 15.1,
+      "median": 21.8,
+      "p95": 30.1,
+      "max": 30.1
+    },
+    "within1Ms": {
+      "n": 13,
+      "min": 15.7,
+      "median": 63.6,
+      "p95": 119.1,
+      "max": 119.1
+    },
+    "settledMs": {
+      "n": 13,
+      "min": 50.2,
+      "median": 70.6,
+      "p95": 126.6,
+      "max": 126.6
+    },
+    "markerErrorPx": {
+      "n": 14,
+      "min": 1.66563,
+      "median": 24.31027,
+      "p95": 72.43354,
+      "max": 72.43354
+    },
+    "targetErrorPx": {
+      "n": 14,
+      "min": 0.03479,
+      "median": 0.30636,
+      "p95": 2.47047,
+      "max": 2.47047
+    }
+  },
+  "traceFields": [
+    "msFromFirstDraw",
+    "targetStepPx",
+    "actualStepPx",
+    "offsetPx",
+    "markerErrorPx"
+  ]
+}

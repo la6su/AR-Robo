@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-29T23:55:24.954Z",
+  "tokens": {
+    "input": 1057,
+    "output": 537
+  },
+  "roundTripMs": 1636,
+  "input": "drawing.png",
+  "prompt": "",
+  "parts": 12,
+  "clips": [
+    "Оживление",
+    "Парение",
+    "Вращение",
+    "Прыжок",
+    "Покачивание"
+  ],
+  "animatedNodes": [
+    [
+      "LumoMotion_3e40c22b57e14d0f9db6bb8485d718c0",
+      "Part4",
+      "Part5"
+    ],
+    [
+      "LumoMotion_3e40c22b57e14d0f9db6bb8485d718c0"
+    ],
+    [
+      "LumoMotion_3e40c22b57e14d0f9db6bb8485d718c0"
+    ],
+    [
+      "LumoMotion_3e40c22b57e14d0f9db6bb8485d718c0"
+    ],
+    [
+      "LumoMotion_3e40c22b57e14d0f9db6bb8485d718c0"
+    ]
+  ],
+  "demo": true,
+  "reimport": true
+}

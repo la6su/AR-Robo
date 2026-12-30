@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скат на ZET · Возврат ID</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f5f9;
+      --panel: white;
+      --fg: #1e2040;
+      --muted: #59617c;
+      --grid: #dce1ea;
+      --old: #a44c13;
+      --new: #5740cf;
+      --area: #1bbca021;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --panel: #1a2035;
+        --fg: #f6f7ff;
+        --muted: #bac2dc;
+        --grid: #3c445d;
+        --old: #ffb36e;
+        --new: #beacff;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+      margin: auto;
+      max-width: 950px;
+      padding: clamp(12px, 4vw, 36px);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 0.6em;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    small,
+    p,
+    footer {
+      color: var(--muted);
+    }
+    small {
+      font-weight: 700;
+      letter-spacing: 0.07em;
+    }
+    nav,
+    header,
+    #summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    a,
+    section {
+      background: var(--panel);
+      border-radius: 16px;
+    }
+    a {
+      color: var(--fg);
+      text-decoration: none;
+      padding: 7px 13px;
+      border: 1px solid var(--grid);
+    }
+    a[aria-current='true'] {
+      background: var(--fg);
+      color: var(--panel);
+    }
+    select {
+      font: inherit;
+      background: var(--panel);
+      color: var(--fg);
+      border: 1px solid var(--grid);
+      border-radius: 10px;
+      padding: 6px;
+      max-width: 100%;
+    }
+    #events {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    #events button {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--grid);
+      font: inherit;
+      font-size: 14px;
+      text-align: left;
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+    }
+    #events button:hover {
+      border-color: var(--new);
+    }
+    section {
+      padding: clamp(12px, 3vw, 24px);
+    }
+    header {
+      gap: 20px;
+      font-weight: 650;
+    }
+    #summary > div {
+      flex: auto;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    b {
+      font-size: 19px;
+      display: block;
+    }
+    .old {
+      color: var(--old);
+    }
+    .new {
+      color: var(--new);
+    }
+    svg {
+      width: 100%;
+      display: block;
+      touch-action: pan-y;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--muted);
+    }
+    input {
+      width: 100%;
+      accent-color: var(--new);
+      margin: 8px 0;
+    }
+    output {
+      display: block;
+      text-align: center;
+      min-height: 1.6em;
+    }
+    footer {
+      font-size: 14px;
+      padding-top: 16px;
+    }
+    @media (max-width: 550px) {
+      nav {
+        gap: 5px;
+      }
+      a {
+        padding: 6px 9px;
+      }
+      #summary > div {
+        padding: 8px;
+      }
+      b {
+        font-size: 16px;
+      }
+      header {
+        gap: 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <small>LUMO · ZET · ПОВТОР ПО ЖУРНАЛУ</small>
+  <h1>Как скат догоняет метку</h1>
+  <p id="method"></p>
+  <select id="group" aria-label="Выбор проходов" hidden>
+    <option value="changed">С предотвращённым перезапуском</option>
+    <option value="short">Все с кратким пропуском ID</option>
+    <option value="all">Все проходы</option>
+  </select>
+  <nav aria-label="Проходы"></nav>
+  <section>
+    <h2 id="head"></h2>
+    <p id="info"></p>
+    <div id="summary"></div>
+    <div id="events"></div>
+    <header><span class="old">● Прежняя версия</span><span class="new">● Новая версия</span></header>
+    <div id="charts"></div>
+    <input type="range" min="0" value="0" id="cursor" aria-label="Кадр камеры" />
+    <output id="readout" for="cursor"></output>
+  </section>
+  <footer>
+    Горизонтальная ошибка показана по кадрам камеры в масштабе 800 × 450. Положительные значения означают
+    отставание, отрицательные — опережение. Зелёная полоса отмечает допуск ±5 px. Шаг и рывок вычислены
+    на тактах экрана по двум координатам. Рывок равен длине третьей разности положения. Задержка камеры и
+    физический вывод на монитор в расчёт не входят.
+  </footer>
+  <script>
+    const { trials: data, live, count, firstStep, fastReturn, summary, responseFile } = __TRIALS__;
+    const $ = (s) => document.querySelector(s),
+      fmt = (x, n = 1) => (Number.isFinite(x) ? x.toFixed(n).replace('.', ',') : '—');
+    const groups = {
+      changed: data.filter((d) => (firstStep || fastReturn ? d.changed : d.skipped.length)),
+      short: data.filter((d) => d.gaps?.some((g) => g.short)),
+      all: data,
+    };
+    const group = $('#group');
+    const limited = (g) => g.restart && Math.abs(g.restart.before - g.restart.after) > 0.001;
+    if (live || firstStep || fastReturn) {
+      $('small').textContent =
+        live && fastReturn
+          ? 'LUMO · ZET · ПАРНЫЙ ЗАМЕР'
+          : firstStep || fastReturn
+            ? 'LUMO · ZET · ПОВТОР ПО ЖУРНАЛУ'
+            : 'LUMO · ZET · УСЛОВИЯ № 31';
+      if (firstStep || fastReturn) {
+        document.title = $('h1').textContent = fastReturn
+          ? 'Как быстро скат возвращается на метку'
+          : 'Первый шаг после паузы';
+        group.options[0].textContent = 'С изменением движения';
+      }
+      if (fastReturn) {
+        const adverse = new Set([...summary['braking.jerk'].higher, ...summary['late.jerk'].higher]);
+        groups.adverse = data.filter((d) => adverse.has(d.index));
+        groups.ahead = data.filter((d) => summary['early.overshoot'].higher.includes(d.index));
+        groups.faster = data.filter((d) => d.stableMs.after < d.stableMs.before);
+        group.add(new Option('Рывок вырос на отдельном участке', 'adverse'));
+        group.add(new Option('Выросло опережение до 120 мс', 'ahead'));
+        group.add(new Option('Раньше достигнуто совмещение', 'faster'));
+        if (live) {
+          groups.hidden = data.filter((d) => d.reappeared);
+          group.add(new Option('Повторное появление после затухания', 'hidden'));
+        }
+        group.value = 'all';
+      }
+      group.hidden = false;
+      for (const option of group.options) {
+        option.textContent += ' (' + groups[option.value].length + ')';
+        option.disabled = !groups[option.value].length;
+      }
+      group.onchange = () => {
+        const options = groups[group.value];
+        if (options.includes(t)) select();
+        else location.hash = options[0].index;
+      };
+    }
+    $('#method').textContent =
+      (live
+        ? 'На экране новая версия. Прежняя привязка рассчитана параллельно на тех же кадрах. '
+        : 'Повтор по сохранённым позам. ') +
+      'Проходов с изменениями ' +
+      groups.changed.length +
+      ' из ' +
+      count +
+      (fastReturn
+        ? '. Медиана времени до позиции повторного захвата ' +
+          fmt(summary.reachMs.before.median, 2) +
+          ' → ' +
+          fmt(summary.reachMs.after.median, 2) +
+          ' мс. Пунктир отмечает первые 120 мс. В списке можно выбрать проходы с ростом рывка на отдельных участках.'
+        : firstStep
+          ? '. Пунктир отмечает возврат ID после паузы. Знак минус на графике ошибки означает опережение.'
+          : '. Пунктир отмечает предотвращённые перезапуски.');
+    const pair = (a, b) =>
+      '<span class="old">' + fmt(a) + '</span> → <span class="new">' + fmt(b) + '</span>';
+    let t, limit, frames;
+    function select() {
+      t =
+        data.find((d) => d.index === Number(location.hash.slice(1))) ||
+        (fastReturn
+          ? data[0]
+          : firstStep
+            ? groups.changed[0]
+            : live
+              ? data.find((d) => d.exact && d.skipped.length) || data.find((d) => d.skipped.length)
+              : data.find((d) => d.index === 31)) ||
+        data[0];
+      limit = firstStep ? 360 : t.full.to;
+      frames = t.frames.filter((p) => p.ms <= limit);
+      if (!groups[group.value].includes(t)) group.value = groups.short.includes(t) ? 'short' : 'all';
+      $('nav').innerHTML = groups[group.value]
+        .map((d) => '<a href="#' + d.index + '" aria-current="' + (t === d) + '">№ ' + d.index + '</a>')
+        .join('');
+      $('#head').textContent =
+        '№ ' +
+        t.index +
+        ' · ' +
+        (t.mask ? (t.lead ? 'Раннее перекрытие' : 'Перекрытие в центре') : 'Открытая метка');
+      $('#info').textContent = t.mask
+        ? 'Отсчёт от первой отрисовки по ID после перекрытия. Совмещение в пределах 5 px три кадра подряд началось через ' +
+          fmt(t.stableMs.before) +
+          ' мс в прежней версии и через ' +
+          fmt(t.stableMs.after) +
+          ' мс в новой.'
+        : 'Отсчёт от кадра примерно за 150 мс до пересечения центра. Метка двигалась влево.';
+      const active = firstStep ? t.gaps.find(limited) : null;
+      const w = t.early || active || t.late || t.full;
+      $('#summary').innerHTML = [
+        fastReturn ? 'Среднее отставание, px' : 'Средняя ошибка, px',
+        'Пиковый шаг, px',
+        'Пиковый рывок, px/такт³',
+      ]
+        .map((l, i) => {
+          const k = [fastReturn ? 'meanLag' : 'error', 'step', 'jerk'][i];
+          return (
+            '<div>' +
+            l +
+            '<b>' +
+            pair(w.before[k], w.after[k]) +
+            '</b>' +
+            fmt(w.from, 1) +
+            '–' +
+            fmt(w.to, 1) +
+            ' мс</div>'
+          );
+        })
+        .join('');
+      const events = $('#events');
+      events.replaceChildren();
+      if (fastReturn) {
+        $('#info').innerHTML +=
+          ' Координаты метки в первом принятом кадре скат достиг через ' +
+          pair(t.reachMs.before, t.reachMs.after) +
+          ' мс.';
+        $('#optical')?.remove();
+        if (t.optical) {
+          const note = document.createElement('p');
+          note.textContent = t.reappeared
+            ? 'Скат погас во время перекрытия. Пересечение на экране и рывок через паузу не измерены. График рывка начинается с первого непрерывного участка.'
+            : 'На экране от движения метки до ската прошло ' +
+              fmt(t.optical.ray) +
+              ' мс. Отставание от видео на выходе из-за маски составило ' +
+              fmt(t.optical.revealLag) +
+              ' мс.';
+          const link = document.createElement('a');
+          link.href = responseFile + '#' + t.index;
+          link.textContent = 'Оптический замер № ' + t.index + ' →';
+          note.append(' ', link);
+          $('#info').after(note);
+          note.id = 'optical';
+        }
+        for (const [label, part] of [
+          ['Торможение', t.braking],
+          ['После коррекции', t.late],
+          ['Весь возврат', t.full],
+        ]) {
+          if (part.after.jerk == null) continue;
+          const button = document.createElement('button');
+          const grows = part.after.jerk > part.before.jerk + 0.001;
+          button.innerHTML =
+            label +
+            ' · ' +
+            part.from +
+            '–' +
+            part.to +
+            ' мс · Пик рывка ' +
+            pair(part.before.jerk, part.after.jerk) +
+            ' px/такт³' +
+            (grows ? ' ↑' : '');
+          const peak = t.ticks
+            .filter((q) => q[0] >= part.from && q[0] <= part.to)
+            .reduce((a, b) => (a[4] > b[4] ? a : b));
+          button.onclick = () => {
+            $('#cursor').value = frames.reduce(
+              (i, p, j) => (Math.abs(p.ms - peak[0]) < Math.abs(frames[i].ms - peak[0]) ? j : i),
+              0
+            );
+            draw();
+          };
+          events.append(button);
+        }
+      }
+      for (const e of fastReturn ? [] : (t.gaps?.filter((p) => p.short) ?? t.skipped)) {
+        const btn = document.createElement('button');
+        btn.innerHTML =
+          fmt(e.ms) +
+          ' мс · Кадр ' +
+          e.frame +
+          ' · ' +
+          (firstStep
+            ? 'Первый шаг ' + pair(e.restart.before, e.restart.after) + ' px'
+            : e.avoided === false
+              ? 'Обычная коррекция'
+              : 'Без перезапуска') +
+          '<br>За следующие 120 мс · Ошибка ' +
+          pair(e.before.error, e.after.error) +
+          ' px · Пик рывка ' +
+          pair(e.before.jerk, e.after.jerk) +
+          ' px/такт³';
+        btn.onclick = () => {
+          $('#cursor').value = frames.findIndex((f) => f.frame === e.frame);
+          draw();
+        };
+        events.append(btn);
+      }
+      $('#cursor').max = frames.length - 1;
+      $('#cursor').value = Math.max(
+        0,
+        fastReturn
+          ? frames.findIndex((p) => p.ms >= 50)
+          : frames.findIndex((p) => p.frame === (active?.frame ?? t.skipped[0]?.frame))
+      );
+      draw();
+    }
+    function draw() {
+      const box = $('#charts'),
+        width = Math.max(270, box.clientWidth),
+        x = (ms) => 34 + ((width - 52) * ms) / limit;
+      const current = frames[+$('#cursor').value];
+      $('#readout').innerHTML =
+        fmt(current.ms) +
+        ' мс · Кадр ' +
+        current.frame +
+        ' · ' +
+        ({ tracking: 'ID', partial: 'Частично', predicted: 'Прогноз', fading: 'Затухание' }[
+          current.state
+        ] || '—') +
+        ' · ' +
+        pair(current.a - current.source, current.b - current.source) +
+        ' px';
+      function chart(title, rows, low, high) {
+        const values = rows.filter((p) => p[0] <= limit).flatMap((p) => p.slice(1, 3));
+        high = Math.max(high, Math.ceil(Math.max(...values) / 10) * 10);
+        low = Math.min(low, Math.floor(Math.min(...values) / 10) * 10);
+        const y = (v) => 14 + (116 * (high - v)) / (high - low);
+        let svg = '<svg role="img" aria-label="' + title + '" viewBox="0 0 ' + width + ' 158">';
+        if (low < 0)
+          svg +=
+            '<rect x="34" y="' +
+            y(5) +
+            '" width="' +
+            (width - 52) +
+            '" height="' +
+            (y(-5) - y(5)) +
+            '" fill="var(--area)"/>';
+        const line = (x1, y1, x2, y2, c = 'grid', dash = '') =>
+          '<line stroke="var(--' +
+          c +
+          ')" x1="' +
+          x1 +
+          '" x2="' +
+          x2 +
+          '" y1="' +
+          y1 +
+          '" y2="' +
+          y2 +
+          '" stroke-dasharray="' +
+          dash +
+          '"/>';
+        for (const v of [low, high, low < 0 ? 0 : high / 2]) {
+          svg +=
+            line(34, y(v), width - 18, y(v)) +
+            '<text x="27" y="' +
+            (y(v) + 4) +
+            '" text-anchor="end">' +
+            v +
+            '</text>';
+        }
+        for (let i = 0; i <= 6; i += width < 460 ? 2 : 1) {
+          const ms = (i * limit) / 6;
+          svg += '<text x="' + x(ms) + '" y="149" text-anchor="middle">' + ms + '</text>';
+        }
+        for (const p of fastReturn ? [{ ms: 120 }] : firstStep ? t.gaps.filter(limited) : t.skipped)
+          if (p.ms <= limit) svg += line(x(p.ms), 7, x(p.ms), 130, 'muted', '4 4');
+        for (const k of [1, 2]) {
+          const c = k === 1 ? 'old' : 'new',
+            pts = rows.filter((p) => p[0] <= limit);
+          svg +=
+            '<polyline fill="none" stroke="var(--' +
+            c +
+            ')" stroke-width="2.4" points="' +
+            pts.map((p) => x(p[0]) + ',' + y(p[k])).join(' ') +
+            '"/>';
+          for (const p of pts)
+            svg +=
+              '<circle fill="var(--' +
+              c +
+              ')" cx="' +
+              x(p[0]) +
+              '" cy="' +
+              y(p[k]) +
+              '" r="' +
+              (k === 1 ? 3.5 : 2.5) +
+              '"/>';
+        }
+        return (
+          '<strong>' +
+          title +
+          '</strong>' +
+          svg +
+          line(x(current.ms), 7, x(current.ms), 130, 'fg') +
+          '</svg>'
+        );
+      }
+      const err = t.frames.map((p) => [p.ms, p.a - p.source, p.b - p.source]);
+      box.innerHTML =
+        chart('Ошибка по горизонтали, px', err, t.mask ? -10 : -5, t.mask ? 60 : 20) +
+        (fastReturn
+          ? chart(
+              'До позиции повторного захвата по тактам экрана, px',
+              t.presentation.map((p) => [p.ms, p.toStartA, p.toStartB]),
+              -10,
+              60
+            )
+          : firstStep && t.changed
+            ? chart(
+                'Между кадрами · Ошибка относительно последней метки, px',
+                t.presentation.filter((p) => p.ms >= 100).map((p) => [p.ms, p.a, p.b]),
+                -5,
+                10
+              )
+            : '') +
+        chart('Шаг, px', t.ticks, 0, 30) +
+        chart(
+          'Рывок, px/такт³',
+          t.ticks.map(([ms, , , a, b]) => [ms, a, b]),
+          0,
+          50
+        );
+    }
+    $('#cursor').oninput = draw;
+    $('#charts').onpointerdown = (e) => {
+      const b = $('#charts').getBoundingClientRect(),
+        at = ((e.clientX - b.x - 34) * limit) / (b.width - 52);
+      $('#cursor').value = frames.reduce(
+        (i, p, j) => (Math.abs(p.ms - at) < Math.abs(frames[i].ms - at) ? j : i),
+        0
+      );
+      draw();
+    };
+    window.onhashchange = () => {
+      if (Number(location.hash.slice(1)) !== t.index) select();
+    };
+    window.onresize = draw;
+    select();
+  </script>
+</html>

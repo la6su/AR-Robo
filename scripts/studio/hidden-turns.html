@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скат на развороте · два прохода ZET</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --paper: #fff;
+      --fg: #1f233b;
+      --sub: #595f75;
+      --grid: #e4e6f0;
+      --a: #7452e5;
+      --b: #008276;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --paper: #191e31;
+        --fg: #f6f7ff;
+        --sub: #adb3cc;
+        --grid: #343a51;
+        --a: #b9a2ff;
+        --b: #53dfce;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 945px;
+      margin: auto;
+      padding: clamp(14px, 4vw, 40px);
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      color: var(--a);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.11em;
+    }
+    h1 {
+      font-size: clamp(25px, 4vw, 36px);
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+    p,
+    small,
+    footer {
+      color: var(--sub);
+      font-size: 14px;
+    }
+    section {
+      background: var(--paper);
+      border: 1px solid var(--grid);
+      padding: clamp(14px, 3vw, 26px);
+      border-radius: 20px;
+      margin: 18px 0;
+    }
+    nav,
+    .row,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    nav {
+      margin: 12px 0 18px;
+    }
+    button,
+    select {
+      background: var(--bg);
+      color: var(--fg);
+      padding: 8px;
+      border: 1px solid var(--grid);
+      border-radius: 10px;
+      font: inherit;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    button {
+      flex: 1;
+    }
+    button:hover {
+      border-color: var(--a);
+    }
+    button[aria-pressed='true'] {
+      background: var(--a);
+      color: var(--paper);
+      font-weight: bold;
+    }
+    .a,
+    a {
+      color: var(--a);
+    }
+    .b {
+      color: var(--b);
+    }
+    svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+      margin: 12px 0;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--sub);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cards > div {
+      border-top: 2px solid currentColor;
+      padding-top: 8px;
+    }
+    strong {
+      display: block;
+      font-size: clamp(18px, 3vw, 26px);
+      line-height: 1.2;
+    }
+    #note {
+      color: var(--fg);
+    }
+    #detail {
+      margin-bottom: 0;
+    }
+    @media (max-width: 500px) {
+      small {
+        font-size: 12px;
+      }
+      button {
+        padding: 9px 4px;
+      }
+      nav {
+        gap: 4px;
+      }
+      p,
+      select {
+        font-size: 13px;
+      }
+      .cards small {
+        display: block;
+        min-height: 37px;
+      }
+    }
+  </style>
+  <header>LUMO &nbsp;/&nbsp; ZET &nbsp;·&nbsp; ДВА ПРОХОДА</header>
+  <h1>Скат при развороте за ладонью</h1>
+  <p id="intro"></p>
+  <section>
+    <div class="row">
+      <h2>Развороты по движению до и после пропуска</h2>
+      <select id="axis" aria-label="Ось графика">
+        <option value="0">Горизонталь</option>
+        <option value="1">Вертикаль</option>
+      </select>
+    </div>
+    <nav id="picks" aria-label="Кадр возврата"></nav>
+    <div class="row">
+      <b class="a">● Центр метки</b><b class="b">● Скат</b><small>Положение, px</small>
+    </div>
+    <svg
+      id="chart"
+      role="img"
+      aria-label="Положение центра метки и точки привязки ската по времени"
+    ></svg>
+    <small
+      >Ноль на оси времени — первый кадр с вернувшимся ID. Серым выделен пропуск. Разрыв линии ската
+      означает, что он исчез.</small
+    >
+    <div class="cards">
+      <div><small>Между ID</small><strong id="gap"></strong></div>
+      <div class="a"><small>Ошибка центра</small><strong id="error"></strong></div>
+      <div class="b"><small>До 1 px от метки</small><strong id="settle"></strong></div>
+    </div>
+    <p id="note"></p>
+    <div class="row">
+      <label for="all">Все возвраты на этапах с рукой</label
+      ><select id="all"></select>
+    </div>
+  </section>
+  <section>
+    <h2>Когда включался прогноз</h2>
+    <p id="check"></p>
+    <small id="detail"
+      >Расстояния приведены для кадра анализа 800 × 450. Положение метки под рукой неизвестно. Время до 1
+      px определено по кадрам с видимым ID. Оно включает интервал до следующего измерения камеры.</small
+    >
+  </section>
+  <footer>
+    <span>«Плавание» · Яндекс Браузер · 720p</span><a href="zet-hidden-turns.md">Методика</a
+    ><a href="zet-hidden-turns.json">Данные</a>
+  </footer>
+  <script>
+    const data = /* data */ null;
+    const el = (id) => document.getElementById(id);
+    const fmt = (x, u = ' px') => (x == null ? '—' : x.toFixed(1).replace('.', ',') + u);
+    const ms = (x) => fmt(x, ' мс');
+    const { runs, summary: s } = data;
+    const events = runs.flatMap((r) => r.events),
+      selected = el('all');
+    el('intro').textContent =
+      'На этапах с рукой было ' +
+      s.returns +
+      ' возвратов. В ' +
+      s.visible +
+      ' случаях скат оставался видимым, в остальных он успел погаснуть. Медианная ошибка при видимом возврате — ' +
+      fmt(s.visibleMedian) +
+      '.';
+    el('check').textContent =
+      'При перекрытиях трекер получил ' +
+      runs.reduce((sum, r) => sum + r.partial, 0) +
+      ' частичных наблюдений. ' +
+      (runs.every((r) => !r.bridges)
+        ? 'Все они получены по краям метки. Новый прогноз по оптическому потоку не включался. '
+        : '') +
+      'При повторе с затуханием скорости и без него число кадров с разной позицией составило ' +
+      runs.reduce((sum, r) => sum + r.paired.changed.length, 0) +
+      '.';
+    let current;
+    function plot() {
+      const svg = el('chart'),
+        w = svg.clientWidth,
+        h = w > 520 ? 275 : 210,
+        k = +el('axis').value;
+      const rows = current.trace,
+        first = rows[0].t,
+        last = rows.at(-1).t;
+      const values = rows.flatMap((r) => [r.marker?.[k], r.anchor?.[k]]).filter(Number.isFinite);
+      const low = Math.floor(Math.min(...values)) - 1,
+        high = Math.ceil(Math.max(...values)) + 1;
+      const X = (t) => 42 + ((w - 76) * (t - first)) / (last - first),
+        Y = (v) => h - 32 - ((h - 48) * (v - low)) / (high - low);
+      const text = (x, y, t, align = 'middle') =>
+        '<text x="' + x + '" y="' + y + '" text-anchor="' + align + '">' + t + '</text>';
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      let html =
+        '<rect fill="var(--sub)" opacity=".09" x="' +
+        X(-current.gapMs) +
+        '" y="6" width="' +
+        (X(0) - X(-current.gapMs)) +
+        '" height="' +
+        (h - 34) +
+        '" rx="6"/>';
+      for (let i = 0; i < 5; i++) {
+        const v = low + ((high - low) * i) / 4;
+        html +=
+          text(33, Y(v) + 4, fmt(v, ''), 'end') +
+          '<path stroke="var(--grid)" d="M37 ' +
+          Y(v) +
+          ' H' +
+          (w - 24) +
+          '"/>';
+      }
+      html +=
+        text(X(first), h - 8, Math.round(first) + ' мс') +
+        text(X(0), h - 8, '0') +
+        '<path stroke="var(--sub)" stroke-dasharray="4,4" d="M' +
+        X(0) +
+        ' 6 V' +
+        (h - 28) +
+        '"/>';
+      if (X(last) - X(0) > 46) html += text(X(last), h - 8, '+' + Math.round(last) + ' мс');
+      for (const [key, color, rad] of [
+        ['marker', 'var(--a)', 4.9],
+        ['anchor', 'var(--b)', 3],
+      ]) {
+        let curve = '',
+          dots = '',
+          cmd = 'M';
+        for (const r of rows) {
+          const v = r[key]?.[k];
+          if (v == null) {
+            cmd = 'M';
+            continue;
+          }
+          curve += cmd + X(r.t) + ' ' + Y(v);
+          cmd = 'L';
+          dots +=
+            '<circle cx="' +
+            X(r.t) +
+            '" cy="' +
+            Y(v) +
+            '" r="' +
+            rad +
+            '" stroke="var(--paper)" stroke-width=".7"><title>Кадр ' +
+            r.frame +
+            ' · ' +
+            ms(r.t) +
+            ' · ' +
+            fmt(v) +
+            '</title></circle>';
+        }
+        html +=
+          '<g fill="' +
+          color +
+          '"><path stroke="' +
+          color +
+          '" stroke-width="2" fill="none" d="' +
+          curve +
+          '"/>' +
+          dots +
+          '</g>';
+      }
+      svg.innerHTML = html;
+    }
+    function show(idx) {
+      current = events[idx];
+      selected.selectedIndex = idx;
+      const e = current;
+      for (const button of el('picks').children)
+        button.setAttribute('aria-pressed', Number(button.textContent) === e.frame);
+      el('gap').textContent = ms(e.gapMs);
+      el('error').textContent = fmt(e.errorPx);
+      el('settle').textContent = ms(e.markerWithin1Ms);
+      const motion = e.turn
+        ? 'Смена направления на ' + fmt(e.angle, '°') + '. '
+        : 'Выраженный разворот по соседним кадрам не подтверждён. ';
+      let detail = e.reappeared
+        ? 'Скат появился заново. Полная непрозрачность через ' + ms(e.fullMs) + '.'
+        : e.turn
+          ? 'На обратном ходу скат ' +
+            (e.pastX >= 0 ? 'отстал от метки на ' : 'опередил метку на ') +
+            fmt(Math.abs(e.pastX)) +
+            ' по горизонтали. '
+          : 'Скат оставался видимым. ';
+      if (e.within1Ms != null) detail += ' До 1 px от расчётной цели — ' + ms(e.within1Ms) + '.';
+      el('note').textContent = motion + detail;
+      plot();
+    }
+    for (const [i, e] of events.entries()) {
+      selected.add(
+        new Option(
+          'Кадр ' +
+            e.frame +
+            ' · ' +
+            (e.reappeared ? 'Появление' : e.kind === 'correction' ? 'Коррекция' : 'Малый шаг'),
+          i
+        )
+      );
+      if (!e.turn) continue;
+      const b = document.createElement('button');
+      b.textContent = e.frame;
+      b.onclick = () => show(i);
+      el('picks').append(b);
+    }
+    selected.onchange = () => show(selected.selectedIndex);
+    el('axis').onchange = plot;
+    if (events.length) {
+      show(
+        Math.max(
+          0,
+          events.findIndex((e) => e.turn && !e.reappeared)
+        )
+      );
+      addEventListener('resize', plot);
+    }
+  </script>
+</html>

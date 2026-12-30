@@ -1,0 +1,226 @@
+{
+  "source": "drift-yandex-1798611391093.json",
+  "rows": 1048,
+  "draws": 2137,
+  "analysisSize": [
+    800,
+    450
+  ],
+  "outside120ms": {
+    "draws": 2113,
+    "maxOffset": 0
+  },
+  "originalSchedule": {
+    "maxBefore": 52.3319,
+    "maxAfter": 31.706,
+    "maxOffset": 39.2489,
+    "maxFirstBefore": 52.3319,
+    "maxFirstAfter": 13.083,
+    "markerOnCorrectedHits": {
+      "n": 9,
+      "before": [
+        0.8009,
+        1.3255,
+        2.1618
+      ],
+      "after": [
+        11.1947,
+        26.469,
+        40.1257
+      ]
+    },
+    "events": [
+      {
+        "t": 34851.5,
+        "frame": 656,
+        "missed": 5,
+        "gapMs": 300,
+        "duration": 105,
+        "firstBefore": 52.3319,
+        "firstAfter": 13.083,
+        "maxBefore": 52.3319,
+        "maxAfter": 16.8695,
+        "initialOffset": 39.2489,
+        "withinOnePxMs": 125.2,
+        "exactMs": 125.2
+      },
+      {
+        "t": 34982.1,
+        "frame": 659,
+        "missed": 2,
+        "gapMs": 140,
+        "duration": 97,
+        "firstBefore": 46.8626,
+        "firstAfter": 11.7157,
+        "maxBefore": 46.8626,
+        "maxAfter": 17.5761,
+        "initialOffset": 35.147,
+        "withinOnePxMs": null,
+        "exactMs": null
+      },
+      {
+        "t": 35078.9,
+        "frame": 662,
+        "missed": 2,
+        "gapMs": 120,
+        "duration": 83,
+        "firstBefore": 33.1724,
+        "firstAfter": 8.9511,
+        "maxBefore": 33.1724,
+        "maxAfter": 15.7739,
+        "initialOffset": 26.8534,
+        "withinOnePxMs": null,
+        "exactMs": null
+      },
+      {
+        "t": 35148.1,
+        "frame": 664,
+        "missed": 1,
+        "gapMs": 80,
+        "duration": 74,
+        "firstBefore": 20.5285,
+        "firstAfter": 7.1712,
+        "maxBefore": 20.5285,
+        "maxAfter": 18.3827,
+        "initialOffset": 21.5135,
+        "withinOnePxMs": 72.3,
+        "exactMs": 97.3
+      },
+      {
+        "t": 35279.6,
+        "frame": 668,
+        "missed": 2,
+        "gapMs": 100,
+        "duration": 102,
+        "firstBefore": 50.6801,
+        "firstAfter": 12.67,
+        "maxBefore": 50.6801,
+        "maxAfter": 31.706,
+        "initialOffset": 38.0101,
+        "withinOnePxMs": 97.7,
+        "exactMs": 133.6
+      },
+      {
+        "t": 35442,
+        "frame": 673,
+        "missed": 3,
+        "gapMs": 133,
+        "duration": 97,
+        "firstBefore": 51.1773,
+        "firstAfter": 12.7943,
+        "maxBefore": 51.1773,
+        "maxAfter": 26.434,
+        "initialOffset": 38.3829,
+        "withinOnePxMs": 101.6,
+        "exactMs": 101.6
+      }
+    ]
+  },
+  "phases": 36,
+  "rangeOrder": [
+    "min",
+    "median",
+    "max"
+  ],
+  "displays": [
+    {
+      "hz": 30,
+      "maxBefore": [
+        52.3319,
+        52.3319,
+        61.7558
+      ],
+      "maxAfter": [
+        26.0241,
+        27.4395,
+        40.3886
+      ],
+      "maxOffset": [
+        26.8069,
+        34.9437,
+        39.0145
+      ],
+      "delay": [
+        0,
+        33.3333,
+        33.3333
+      ],
+      "lastWithinOnePx": [
+        88.6222,
+        104.363,
+        121.0296
+      ],
+      "lastExact": [
+        97.8815,
+        113.6222,
+        130.2889
+      ]
+    },
+    {
+      "hz": 60,
+      "maxBefore": [
+        52.3319,
+        52.3319,
+        52.3319
+      ],
+      "maxAfter": [
+        19.1555,
+        20.453,
+        22.1047
+      ],
+      "maxOffset": [
+        35.1469,
+        36.9263,
+        39.0145
+      ],
+      "delay": [
+        16.6667,
+        16.6667,
+        16.6667
+      ],
+      "lastWithinOnePx": [
+        88.6222,
+        96.4926,
+        104.8259
+      ],
+      "lastExact": [
+        97.4185,
+        105.2889,
+        113.6222
+      ]
+    },
+    {
+      "hz": 120,
+      "maxBefore": [
+        52.3319,
+        52.3319,
+        52.3319
+      ],
+      "maxAfter": [
+        16.0707,
+        16.5562,
+        17.6376
+      ],
+      "maxOffset": [
+        35.779,
+        37.7188,
+        39.1441
+      ],
+      "delay": [
+        16.6667,
+        25,
+        25
+      ],
+      "lastWithinOnePx": [
+        88.6222,
+        92.5574,
+        96.7241
+      ],
+      "lastExact": [
+        97.187,
+        101.1222,
+        105.2889
+      ]
+    }
+  ]
+}

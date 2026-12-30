@@ -1,0 +1,20 @@
+.work/
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+
+# Local artwork experiments maintained separately from the tracker
+/results/rp1/
+/scripts/rp1/
+/lab/forma/
+/lab/arc/
+/scripts/phone-tag.mjs
+
+# Interrupted ZET captures
+/results/studio/rigged/fast-return-live-yandex-1798644823857.json
+/results/studio/rigged/resume-live-yandex-1798639420623.json

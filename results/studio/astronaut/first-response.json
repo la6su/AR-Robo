@@ -1,0 +1,15 @@
+{
+  "name": "Кот-космонавт",
+  "astronaut": {
+    "species": "cat",
+    "fur": "#f5a623",
+    "suit": "#f0f0f0",
+    "trim": "#3366cc",
+    "light": "#7efae1",
+    "pattern": "plain",
+    "badge": "planet",
+    "pose": "float",
+    "headScale": 1.05,
+    "earScale": 1.1
+  }
+}

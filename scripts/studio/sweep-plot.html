@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скат на развороте · Lumo</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --paper: #fff;
+      --fg: #1f233b;
+      --sub: #595f75;
+      --grid: #e2e5f0;
+      --a: #6742d6;
+      --b: #00786b;
+      --c: #b45216;
+      --muted: #f0edff;
+      --active: #5332bc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --paper: #191e31;
+        --fg: #f6f7ff;
+        --sub: #b6bdd5;
+        --grid: #343a51;
+        --a: #b9a2ff;
+        --b: #53dfce;
+        --c: #ffb179;
+        --muted: #312b55;
+        --active: #6347ca;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 980px;
+      margin: auto;
+      padding: clamp(12px, 3vw, 30px);
+      font:
+        15px/1.45 system-ui,
+        sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(29px, 4vw, 40px);
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    #meta {
+      font-weight: 650;
+      color: var(--a);
+      font-size: 13px;
+    }
+    section {
+      padding: clamp(14px, 2.4vw, 24px);
+      background: var(--paper);
+      border: 1px solid var(--grid);
+      border-radius: 20px;
+      margin-top: 16px;
+    }
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    button,
+    select {
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      border: 1px solid var(--grid);
+      border-radius: 11px;
+      padding: 8px 11px;
+      background: var(--paper);
+      max-width: 100%;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--a);
+    }
+    button[aria-pressed='true'] {
+      background: var(--active);
+      color: #fff;
+      border-color: transparent;
+    }
+    #matrix {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 6px;
+      align-items: center;
+      text-align: center;
+      margin: 15px 0 10px;
+    }
+    #matrix button {
+      background: color-mix(in srgb, var(--a) var(--heat), var(--paper));
+      font-weight: 700;
+      font-size: 17px;
+    }
+    #matrix button[aria-pressed='true'] {
+      background: var(--active);
+    }
+    #matrix span,
+    #matrix b {
+      font-size: 14px;
+    }
+    #matrix span {
+      color: var(--sub);
+    }
+    #matrix :nth-child(4n + 1) {
+      text-align: left;
+    }
+    #picks,
+    .legend,
+    footer {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #picks {
+      margin: 14px 0;
+    }
+    #picks button {
+      flex: 1;
+      background-color: var(--bg);
+      padding: 9px 2px;
+      font-weight: 600;
+    }
+    #picks button[aria-pressed='true'] {
+      background: var(--active);
+    }
+    .legend {
+      margin-top: 16px;
+      gap: 7px 18px;
+      font-size: 13px;
+    }
+    .legend span:before {
+      content: '';
+      display: inline-block;
+      width: 19px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--ink);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    #metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    #metrics div {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    #metrics b {
+      display: block;
+      color: var(--fg);
+      font-size: clamp(18px, 3vw, 24px);
+    }
+    p,
+    footer,
+    #metrics {
+      color: var(--sub);
+      font-size: 14px;
+    }
+    #chart {
+      display: block;
+      width: 100%;
+      height: 265px;
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+    #readout {
+      background: var(--muted);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      min-height: 36px;
+    }
+    #explain {
+      margin-top: 10px;
+    }
+    footer {
+      padding: 18px 4px;
+      gap: 14px;
+    }
+    a {
+      color: var(--a);
+    }
+    @media (max-width: 580px) {
+      body {
+        font-size: 14px;
+      }
+      #matrix {
+        gap: 4px;
+      }
+      #matrix span,
+      #matrix b {
+        font-size: 12px;
+      }
+      #matrix button {
+        padding: 9px 2px;
+        font-size: 15px;
+      }
+      #picks {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #matrix span:first-child {
+        max-width: 65px;
+      }
+      #metrics div {
+        padding: 8px 6px;
+      }
+      #metrics {
+        font-size: 12px;
+        gap: 4px;
+      }
+      #metrics b {
+        font-size: 16px;
+      }
+      #chart {
+        height: 236px;
+      }
+    }
+    #paths:not([hidden]) {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .paired #matrix button {
+      padding: 9px 3px;
+      font-size: clamp(12px, 2.1vw, 17px);
+    }
+    .paired #matrix {
+      grid-template-columns: 0.82fr repeat(3, 1fr);
+    }
+    .paired #metrics b {
+      font-size: clamp(14px, 2.7vw, 22px);
+    }
+    @media (max-width: 469px) {
+      .paired #matrix button em,
+      .paired #metrics b em {
+        display: block;
+        font-style: normal;
+      }
+      .paired #matrix :nth-child(4n + 1) {
+        font-size: 11px;
+      }
+    }
+    em {
+      font-style: normal;
+    }
+  </style>
+  <header>
+    <div id="meta"></div>
+    <h1>Скат на развороте</h1>
+    <p id="subtitle"></p>
+  </header>
+  <section>
+    <div id="paths" hidden></div>
+    <div class="line">
+      <h2>Скорость и перекрытие</h2>
+      <select id="metric" aria-label="Показатель для сравнения">
+        <option value="lagPx">Отставание · медиана, px</option>
+        <option value="overshootPx">Перелёт · максимум, px</option>
+        <option value="rayTurnMs">Разворот ската · медиана, мс</option>
+      </select>
+    </div>
+    <div id="matrix"></div>
+    <p id="hint"></p>
+  </section>
+  <section>
+    <div class="line">
+      <h2 id="heading"></h2>
+      <select id="mode" aria-label="Данные графика">
+        <option value="pose">Привязка в Three.js</option>
+        <option value="optical">Что увидела камера</option>
+      </select>
+    </div>
+    <div id="picks"></div>
+    <p id="note"></p>
+    <div id="metrics"></div>
+    <div class="legend"></div>
+    <svg
+      id="chart"
+      role="img"
+      aria-label="Координата по ходу движения относительно точки разворота, пиксели и миллисекунды"
+      tabindex="0"
+    ></svg>
+    <div id="readout"></div>
+    <p id="explain"></p>
+  </section>
+  <footer>
+    <a id="raw">Исходные измерения</a><a id="export">Расчёты JSON</a><span id="quality"></span>
+  </footer>
+  <script>
+    const data = /* data */ null;
+    const $ = (id) => document.getElementById(id);
+    const fmt = (x, n = 1) => (Number.isFinite(x) ? x.toFixed(n).replace('.', ',') : '—');
+    const masks = { 0: 'Нет', 67: '67 мс', 133: '133 мс' };
+    const paired = !!data.through;
+    const velocity = data.rangeVersion === 'velocity';
+    const ink = {
+      source: 'var(--b)',
+      anchor: 'var(--a)',
+      video: 'var(--c)',
+      ray: 'var(--a)',
+      a: 'var(--c)',
+      b: 'var(--a)',
+    };
+    const names = {
+      source: 'Метка',
+      anchor: 'Привязка ската',
+      video: 'Видеофон',
+      ray: 'Скат на экране',
+      a: 'A · Было',
+      b: velocity ? 'B · Сохранение скорости' : 'B · Ограничитель',
+    };
+    const states = { tracking: 'ID 0', partial: 'Частично', predicted: 'Прогноз', fading: 'Затухание' };
+    const maxTrial = (items) => items.reduce((a, b) => (a.lagPx >= b.lagPx ? a : b));
+    function worst(items) {
+      if (velocity) {
+        const held = items.filter((t) => t.heldFrames);
+        const score = (t) => (t.straight ? -(t.delta.hidden ?? 0) : -t.b.clearance);
+        if (held.length) return held.reduce((a, b) => (score(a) >= score(b) ? a : b));
+      }
+      return items.reduce((a, b) =>
+        a.straight ? (a.delta.lag >= b.delta.lag ? a : b) : a.a.overshoot >= b.a.overshoot ? a : b
+      );
+    }
+    const focus = (t) =>
+      !paired
+        ? t.lagFrame
+        : t.trace
+            .filter((p) => Math.abs(p.t) <= 200)
+            .reduce((a, b) => (Math.abs(a.a - a.b) >= Math.abs(b.a - b.b) ? a : b)).frame;
+    let trial = paired
+        ? worst(data.trials.filter((t) => t.straight === velocity))
+        : maxTrial(data.trials),
+      focusFrame = focus(trial);
+    const same = (t) =>
+      t.speed === trial.speed && t.mask === trial.mask && t.straight === trial.straight;
+    const pair = (a, b) => fmt(a) + ' <em>→ ' + fmt(b) + '</em>';
+    if (paired) {
+      document.body.classList.add('paired');
+      document.title = document.querySelector('h1').textContent = velocity
+        ? 'Движение после потери потока'
+        : data.rangeVersion === 'guarded'
+          ? 'Прогноз с запасом хода'
+          : 'Первый ограничитель прогноза';
+      $('paths').hidden = false;
+      $('metric').innerHTML =
+        '<option value="overshoot">Перелёт · максимум, px</option><option value="lag">Пик отставания · медиана, px</option><option value="hidden">Пик без ID · медиана, px</option><option value="first">При возврате ID · медиана, px</option><option value="after">Через 125–200 мс · медиана, px</option><option value="step">Шаг при возврате · медиана, px</option><option value="centerMs">Пересечение центра · медиана, мс</option><option value="turnMs">Разворот привязки · медиана, мс</option>';
+    }
+    if (velocity) {
+      $('metric').add(new Option('До границы · минимум, px', 'clearance'));
+      $('metric').value = 'hidden';
+    }
+    $('meta').textContent = [
+      'LUMO',
+      data.device,
+      data.browser === 'yandex' ? 'Яндекс Браузер' : 'Safari',
+      data.settings.width + '×' + data.settings.height,
+      fmt(data.hz, 0) + ' кадров/с',
+    ].join('   ·   ');
+    $('subtitle').textContent =
+      (paired
+        ? 'Парных проходов ' + data.trialCount + '  ·  Исключено ' + data.rejected.length + '  ·  '
+        : data.trialCount + ' разворота на 180°  ·  ') +
+      data.frames.toLocaleString('ru') +
+      ' кадров  ·  Анализ ' +
+      data.analysisSize.join('×') +
+      ' px';
+    $('quality').textContent =
+      'Расхождение ориентира с ID 0, p95  ·  ' +
+      fmt(data.calibration.refError?.p95, 2) +
+      ' px' +
+      (data.calibration.registration
+        ? '  ·  В проходе №' +
+          data.calibration.registration.transition +
+          ' изображение сместилось на ' +
+          fmt(Math.abs(data.calibration.registration.shift)) +
+          ' px. Проход исключён. Для следующих проходов калибровка восстановлена по двум крайним положениям и центру.'
+        : '');
+    $('raw').href = encodeURIComponent(data.source);
+    $('export').href = encodeURIComponent(data.source.replace(/\.json$/, '-analysis.json'));
+    function button(parent, label, selected, action, aria) {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.setAttribute('aria-pressed', selected);
+      b.setAttribute('aria-label', aria);
+      b.onclick = action;
+      parent.append(b);
+      return b;
+    }
+    function choose(next) {
+      trial = next;
+      focusFrame = focus(trial);
+      update();
+    }
+    function pairedMatrix() {
+      const { straight } = trial;
+      const paths = $('paths');
+      paths.replaceChildren();
+      for (const path of [false, true]) {
+        const label = path ? 'Движение прямо' : 'Резкий разворот';
+        button(
+          paths,
+          label,
+          path === straight,
+          () => {
+            $('metric').value = path ? 'hidden' : 'overshoot';
+            choose(worst(data.trials.filter((t) => t.straight === path)));
+          },
+          label
+        );
+      }
+      for (const opt of $('metric').options)
+        opt.disabled = straight
+          ? ['overshoot', 'turnMs', 'clearance'].includes(opt.value)
+          : opt.value === 'centerMs';
+      const key = $('metric').value,
+        agg = key === 'overshoot' ? 'max' : key === 'clearance' ? 'min' : 'median';
+      const grid = $('matrix');
+      grid.innerHTML = '<span>Скорость¹</span><span>Открыто</span><span>67 мс</span><span>133 мс</span>';
+      for (const g of data.groups.filter((g) => g.straight === straight)) {
+        if (!g.mask) {
+          const b = document.createElement('b');
+          b.textContent = fmt(g.speed);
+          grid.append(b);
+        }
+        const entries = data.trials.filter(
+          (t) => t.speed === g.speed && t.mask === g.mask && t.straight === straight
+        );
+        const a = g.a[key]?.[agg],
+          b = g.b[key]?.[agg];
+        const cell = button(
+          grid,
+          '',
+          same(g),
+          () => choose(worst(entries)),
+          fmt(g.speed) + ', ' + masks[g.mask] + ', ' + fmt(a) + ' → ' + fmt(b)
+        );
+        cell.innerHTML = pair(a, b);
+        cell.style.setProperty('--heat', 3 + Math.min(18, 3 * Math.abs((a ?? 0) - (b ?? 0))) + '%');
+        cell.disabled = !entries.length;
+      }
+      if (velocity) {
+        const active = straight ? data.activeThrough : data.activeTurns;
+        const count = straight ? data.through.n : data.turns.n;
+        $('hint').textContent =
+          'A → B  ·  Прежний прогноз → сохранение скорости. ¹ Ширин метки в секунду. Ячейки учитывают все проходы. Сохранение скорости сработало в ' +
+          active.n +
+          ' из ' +
+          count +
+          ' проходов с перекрытием. Символом ◆ отмечены срабатывания.' +
+          (key === 'clearance' ? ' Отрицательное расстояние означает перелёт.' : '');
+        return;
+      }
+      $('hint').textContent =
+        'A → B  ·  Без ограничения → с ограничением. ¹ Скорость в ширинах метки за секунду. Время перекрытия задано по плану. Выберите ячейку, чтобы увидеть ' +
+        (straight
+          ? 'проход с наибольшим ростом отставания.'
+          : 'проход с наибольшим исходным перелётом.') +
+        (['first', 'hidden', 'step'].includes(key)
+          ? ' Прочерк означает, что ID не пропадал или не было нужных отсчётов.'
+          : '');
+    }
+    function matrix() {
+      if (paired) return pairedMatrix();
+      const key = $('metric').value,
+        agg = key === 'overshootPx' ? 'max' : 'median';
+      const grid = $('matrix');
+      grid.innerHTML =
+        '<span>Скорость, px/с</span><span>Открыто</span><span>67 мс</span><span>133 мс</span>';
+      const high = Math.max(0.01, ...data.groups.map((g) => g[key]?.[agg] ?? 0));
+      for (const s of data.speeds) {
+        const speed = fmt(s.pxPerSecond?.median, 0);
+        const b = document.createElement('b');
+        b.textContent = speed;
+        grid.append(b);
+        for (const g of data.groups.filter((g) => g.speed === s.speed)) {
+          const v = g[key]?.[agg];
+          const btn = button(
+            grid,
+            fmt(v, key === 'rayTurnMs' ? 0 : 1),
+            same(g),
+            () => choose(maxTrial(data.trials.filter((t) => g.speed === t.speed && g.mask === t.mask))),
+            speed + ' px/с, перекрытие ' + masks[g.mask] + ', ' + fmt(v)
+          );
+          btn.style.setProperty('--heat', 3 + (19 * (v ?? 0)) / high + '%');
+        }
+      }
+      $('hint').textContent =
+        {
+          lagPx: 'Пик отставания привязки от метки за первые 200 мс после разворота.',
+          overshootPx: 'Самый дальний выход привязки за точку разворота.',
+          rayTurnMs:
+            'Время между разворотом метки и видимым разворотом ската с шагом около одного кадра.',
+        }[key] + ' В ячейке шесть проходов. Выберите её, чтобы открыть проход с наибольшим отставанием.';
+    }
+    const chart = $('chart');
+    function update() {
+      matrix();
+      const t = trial,
+        opt = $('mode').value === 'optical';
+      $('heading').textContent =
+        'Проход №' +
+        t.index +
+        '  ·  ' +
+        (t.dir === 1 ? 'вправо' : 'влево') +
+        (t.straight ? '' : ' и обратно');
+      const picks = $('picks');
+      picks.replaceChildren();
+      for (const d of data.trials.filter(same))
+        button(
+          picks,
+          (velocity && d.heldFrames ? '◆ ' : '') + '№' + d.index + (d.dir > 0 ? ' →' : ' ←'),
+          d === t,
+          () => choose(d),
+          'Проход ' + d.index
+        );
+      $('note').textContent =
+        fmt(t.pxPerSecond, 0) +
+        ' px/с   ·   ' +
+        (t.mask
+          ? 'Полное перекрытие по таймеру ' +
+            fmt(t.scheduledMs) +
+            ' мс   ·   Кадров с перекрытием ' +
+            t.coverFrames
+          : 'Без перекрытия') +
+        '   ·   Кадров без ID ' +
+        t.missingId +
+        (paired ? '   ·   На экране ' + (t.baseline ? 'A' : 'B') : '') +
+        (velocity
+          ? '   ·   ' +
+            (t.heldFrames
+              ? 'B сохраняет скорость'
+              : t.flowFrames
+                ? 'Поток без продолжения'
+                : 'Без перехода на поток')
+          : '');
+      $('metrics').innerHTML = (
+        paired
+          ? [
+              ['Отставание, px', pair(t.a.lag, t.b.lag)],
+              t.straight
+                ? ['Пик без ID, px', pair(t.a.hidden, t.b.hidden)]
+                : ['Перелёт, px', pair(t.a.overshoot, t.b.overshoot)],
+              ['При возврате, px', pair(t.a.first, t.b.first)],
+            ]
+          : [
+              ['Пик отставания', fmt(t.lagPx) + ' px'],
+              ['Перелёт', fmt(t.overshootPx) + ' px'],
+              ['Разворот ската', fmt(t.rayTurnMs, 0) + ' мс'],
+            ]
+      )
+        .map(([label, v]) => '<div>' + label + '<b>' + v + '</b></div>')
+        .join('');
+      const keys = opt
+        ? ['source', 'video', 'ray']
+        : paired
+          ? ['source', 'a', 'b']
+          : ['source', 'anchor'];
+      document.querySelector('.legend').innerHTML =
+        keys.map((k) => '<span style="--ink:' + ink[k] + '">' + names[k] + '</span>').join('') +
+        (t.mask ? '<span style="--ink:var(--grid)">Полное перекрытие</span>' : '');
+      $('explain').textContent =
+        (t.straight
+          ? 'Ноль времени — пересечение центра меткой. Рост координаты соответствует движению вперёд. '
+          : 'Ноль времени — крайнее положение метки, которое увидела ZET. Выше 0 px — выход за точку разворота. ') +
+        (opt
+          ? 'Здесь показано движение, снятое с монитора. Центр силуэта зависит от взмахов плавников.'
+          : paired
+            ? 'Обе привязки рассчитаны на одном кадре после коррекции. На монитор выводилась одна версия.'
+            : 'Привязка взята из отрисованной позы для каждого кадра камеры. Задержка видеотракта в неё не входит.') +
+        ' Выберите точку мышью, касанием или стрелками.';
+      draw();
+    }
+    function draw() {
+      const t = trial,
+        keys =
+          $('mode').value === 'optical'
+            ? ['source', 'video', 'ray']
+            : paired
+              ? ['source', 'a', 'b']
+              : ['source', 'anchor'];
+      const points = t.trace.filter((p) => p.t >= -210 && p.t <= 339);
+      const W = chart.clientWidth,
+        H = chart.clientHeight,
+        L = 37,
+        R = W - 14,
+        T = 24,
+        B = H - 32;
+      const rel = (p, k) => (p[k] == null ? null : t.dir * (p[k] - t.limit));
+      const ys = points.flatMap((p) => keys.map((k) => rel(p, k))).filter(Number.isFinite);
+      const step = Math.max(...ys) - Math.min(...ys) > 68 ? 20 : 10;
+      const low = Math.floor(Math.min(...ys) / step) * step,
+        high = Math.ceil(Math.max(5, ...ys) / step) * step;
+      const x = (v) => L + ((v + 215) / 565) * (R - L),
+        y = (v) => T + ((high - v) / (high - low)) * (B - T);
+      const line = (a, b, c, d, stroke = 'var(--grid)', attr = '') =>
+        '<line x1="' +
+        a +
+        '" y1="' +
+        b +
+        '" x2="' +
+        c +
+        '" y2="' +
+        d +
+        '" stroke="' +
+        stroke +
+        '" ' +
+        attr +
+        '/>';
+      const text = (u, v, str, align = 'middle') =>
+        '<text x="' +
+        u +
+        '" y="' +
+        v +
+        '" fill="var(--sub)" font-size="11" text-anchor="' +
+        align +
+        '">' +
+        str +
+        '</text>';
+      let html = text(L - 8, T - 12, 'px', 'end') + text(R + 8, B + 22, 'мс', 'end');
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        if (p.flag < 0.015) continue;
+        const left = x((p.t + (points[i - 1]?.t ?? p.t - 33)) / 2),
+          right = x((p.t + (points[i + 1]?.t ?? p.t + 33)) / 2);
+        html +=
+          '<rect x="' +
+          left +
+          '" width="' +
+          (right - left) +
+          '" y="' +
+          T +
+          '" height="' +
+          (B - T) +
+          '" fill="var(--grid)" opacity="0.7"/>';
+      }
+      for (let v = low; v <= high; v += step)
+        html +=
+          line(L, y(v), R, y(v), v ? 'var(--grid)' : 'var(--sub)', v ? '' : 'stroke-dasharray="6 4"') +
+          text(L - 7, y(v) + 4, v, 'end');
+      for (let ms = -200; ms <= 300; ms += 100)
+        html +=
+          line(
+            x(ms),
+            T,
+            x(ms),
+            B,
+            ms ? 'var(--grid)' : 'var(--sub)',
+            ms ? '' : 'stroke-dasharray="3 4"'
+          ) + text(x(ms), B + 22, ms);
+      const idx = Math.max(
+          0,
+          points.findIndex((p) => p.frame === focusFrame)
+        ),
+        p = points[idx];
+      html += line(x(p.t), T, x(p.t), B, 'var(--a)', 'opacity=".6"');
+      for (const k of keys) {
+        let path = '',
+          dots = '',
+          previous;
+        for (const d of points) {
+          const v = rel(d, k);
+          if (v == null) {
+            previous = null;
+            continue;
+          }
+          const u = x(d.t),
+            w = y(v);
+          path += (previous && d.t - previous.t <= 80 ? ' L' : ' M') + u + ',' + w;
+          previous = d;
+          dots +=
+            '<circle cx="' +
+            u +
+            '" cy="' +
+            w +
+            '" r="' +
+            (d === p ? 4.7 : 2.6) +
+            '" fill="' +
+            ink[k] +
+            '" stroke="var(--paper)" stroke-width="1"/>';
+        }
+        html +=
+          '<path d="' +
+          path +
+          '" stroke="' +
+          ink[k] +
+          '" stroke-width="2.6" fill="none" stroke-linejoin="round"/>' +
+          dots;
+      }
+      chart.innerHTML = html;
+      $('readout').textContent = [
+        'Кадр ' + p.frame,
+        fmt(p.t, 0) + ' мс',
+        velocity && p.retainedMs
+          ? 'B · Прогноз по скорости'
+          : velocity && p.flow
+            ? 'Оптический поток'
+            : (states[p.state] ?? p.state),
+        ...keys.map((k) => names[k] + ' ' + fmt(rel(p, k)) + ' px'),
+      ].join('   ·   ');
+      function select(d) {
+        if (d && d.frame !== focusFrame) {
+          focusFrame = d.frame;
+          draw();
+        }
+      }
+      chart.onpointerdown = chart.onpointermove = (e) => {
+        const u = e.clientX - chart.getBoundingClientRect().left;
+        select(points.reduce((a, b) => (Math.abs(x(a.t) - u) < Math.abs(x(b.t) - u) ? a : b)));
+      };
+      chart.onkeydown = (e) => {
+        if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+          e.preventDefault();
+          select(points[idx + (e.key === 'ArrowRight' ? 1 : -1)]);
+        }
+      };
+    }
+    $('mode').onchange = update;
+    $('metric').onchange = matrix;
+    window.addEventListener('resize', draw);
+    update();
+  </script>
+</html>

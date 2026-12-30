@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumo · От рисунка до AR</title>
+<style>
+@font-face{font-family:Onest;src:url(../../../lab/studio/latin.woff2)}@font-face{font-family:Onest;src:url(../../../lab/studio/cyrillic.woff2);unicode-range:U+0400-052F}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fc;color:#1f2033;font:15px/1.53 Onest,system-ui,sans-serif}
+main{width:min(1040px,93%);margin:24px auto 80px}
+header,.brand,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:770;font-size:26px;letter-spacing:-1px;gap:8px}.brand img{width:34px}
+a{color:#6344df;text-decoration:none}a:hover{text-decoration:underline}
+nav a,.button{background:white;border:1px solid #e4e3ef;border-radius:12px;padding:10px 15px;font-weight:600}
+nav .open{background:#6944ed;color:white;border:0}
+h1{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.05em;line-height:1.04;margin:36px 0 12px}
+h2{font-size:24px;letter-spacing:-.04em;margin:0}p{margin:10px 0 16px}
+.intro{color:#676883;font-size:16px;max-width:78ch}
+.art{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:#fffcf4;box-shadow:inset 0 0 0 1px #e6e5ed}
+figure+figure{background:#e5e3fa}
+figure img{display:block;width:100%;height:clamp(230px,33vw,368px);object-fit:contain}
+figure+figure img{object-fit:cover}
+figcaption{position:absolute;top:15px;left:15px;padding:6px 12px;background:#fffe;border-radius:10px;font-size:13px;font-weight:600}
+section{padding:24px;margin-top:18px;border:1px solid #e5e6f0;background:white;border-radius:22px}
+small,.description{font-size:13px;color:#686a85}.legend{display:flex;gap:15px;margin-top:15px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;background:var(--c);border-radius:4px;margin-right:6px}
+.chart{margin-top:20px;position:relative}
+.track{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}
+canvas{height:25px;display:block;width:100%;border-radius:6px;cursor:crosshair;margin-top:4px}
+#cursor{position:absolute;top:23px;bottom:0;border-left:2px solid #202038;pointer-events:none}
+input{width:100%;margin:12px 0 0;accent-color:#6643ec}
+#detail{border-radius:12px;background:#f4f3fc;font-variant-numeric:tabular-nums;padding:12px 14px;margin:8px 0 16px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+th,td{padding:10px 4px;border-bottom:1px solid #eeeff5}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#74758b}td:last-child{font-weight:600}
+.foot{margin-top:20px;font-size:14px;justify-content:flex-start}
+@media(max-width:640px){.art{gap:9px}figure,section{border-radius:15px}figure img{height:205px}figcaption{top:6px;left:7px;padding:3px 6px;font-size:11px}body{font-size:14px}nav{gap:7px}nav a{font-size:13px;padding:8px 11px}section{padding:15px}.track{font-size:12px}th,td{font-size:12px}h2{font-size:20px}.legend{gap:8px}}
+</style></head>
+<body><main>
+<header><div class="brand"><img src="../../../lab/studio/lumo.svg" alt="">Lumo</div><nav><a href="flight-fit.glb" download>Скачать GLB</a><a href="http://127.0.0.1:8079/studio/?sample=flight" class="open">Открыть в 3D и AR ↗</a></nav></header>
+<h1>От рисунка до полёта</h1>
+<p class="intro">Модель получила рисунок без подписи. За 1,64 с студия получила 12 деталей. Three.js собрал ракету и пять анимаций. У наружного и внутреннего пламени отдельные дорожки масштаба и положения.</p>
+<div class="art"><figure><a href="drawing.png"><img src="drawing.png" alt="Рисунок ракеты"></a><figcaption>01 · Рисунок</figcaption></figure><figure><a href="fit.png"><img src="model.png" alt="Ракета в Three.js"></a><figcaption>02 · Модель</figcaption></figure></div>
+<p class="description">Код сборки уточняет форму стыка цилиндрического корпуса с носом и положение боковых деталей. <a href="flight.png">Первая сборка</a> · <a href="fit-demo.png">Синтетическое демо AR</a> · <a href="../../../lab/studio/flight.json">Описание модели</a></p>
+<section><h2>Как ZET держала метку</h2>
+<p>Две версии обработали одни и те же 438 кадров с почти неподвижной меткой ID 0. Прежняя версия возвращалась к уменьшенному изображению сразу после распознавания. Новая повторяет поиск в исходном разрешении и запоминает удачный масштаб.</p>
+<div class="legend"><small><i style="--c:#29b399"></i>Код прочитан</small><small><i style="--c:#ff9370"></i>Пропуск</small><small>Потяните ползунок для проверки кадра</small></div>
+<div class="chart">
+<div class="track"><span>Прежний алгоритм</span><strong>361 из 438</strong></div><canvas id="before" width="1752" height="32"></canvas>
+<div class="track"><span>Адаптивное разрешение</span><strong>438 из 438</strong></div><canvas id="after" width="1752" height="32"></canvas>
+<div id="cursor"></div></div>
+<input type="range" min="0" max="437" value="0" id="sample" aria-label="Кадр ZET">
+<div id="detail"></div>
+<table><thead><tr><th>Метрика</th><th>Прежде</th><th>Теперь</th></tr></thead>
+<tbody><tr><td>Самая длинная серия распознаваний</td><td>6,50 с</td><td>43,67 с</td></tr>
+<tr><td>Прерывания после захвата</td><td>30</td><td>0</td></tr>
+<tr><td>Обработка трекером, медиана</td><td>1,8 мс</td><td>2,7 мс</td></tr>
+<tr><td>Обработка трекером, p95</td><td>6,5 мс</td><td>3,8 мс</td></tr></tbody></table>
+<p class="description">Здесь учитывается только чтение кода. Прогноз и частичное сопровождение не добавляют кадров. Частота 10,01 Гц. Медианная ошибка репроекции 0,66 px. В 22 кадрах исправлен один бит. Время трекера измерено внутри Worker, без доставки кадра из камеры и вывода на экран. Детекторы запускались последовательно в фиксированном порядке.</p></section>
+<section><h2>Что случилось при перекрытии</h2>
+<p>В отдельной серии к живому потоку добавляли программные маски. Одиночный пропуск закрыл прогноз. Когда маска закрыла половину метки на шесть кадров, все шесть поз рассчитаны по видимым ячейкам. При полном перекрытии на 12 кадров ракета плавно исчезла. Повторный захват произошёл через 200 мс после снятия маски.</p>
+<p>Затем метка сместилась вправо раньше программного сдвига. Чистого живого замера половины метки за краем нет. На синтетической проекции по четырём измеренным углам все четыре кадра с половиной метки за краем получили позу. При возврате на одном кадре яркость наложения снизилась до 84%.</p>
+<p class="description">Далее поиск на исходном разрешении продлён на 16 пропусков после потери. Изменение проверено на тестовой последовательности, эффект на физической камере ещё не измерялся.</p></section>
+<div class="foot"><a href="zet-1798588811635.json">Кадры в числах</a><a href="summary.json">Сводка JSON</a><a href="provider.png">Подключение модели</a><a href="README.md">Методика</a></div>
+</main><script src="timeline.js"></script></body></html>

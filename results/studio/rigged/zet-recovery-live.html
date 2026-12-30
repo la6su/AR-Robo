@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скат на ZET · Возвраты после перекрытия</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --paper: #fff;
+      --fg: #1f233b;
+      --sub: #595f75;
+      --grid: #e4e6f0;
+      --a: #7452e5;
+      --b: #008276;
+      --gap: #b35314;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --paper: #191e31;
+        --fg: #f6f7ff;
+        --sub: #adb3cc;
+        --grid: #303650;
+        --a: #b9a2ff;
+        --b: #53dfce;
+        --gap: #ffac73;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 970px;
+      margin: auto;
+      padding: clamp(14px, 4vw, 44px);
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.16;
+      margin: 9px 0;
+      letter-spacing: -0.034em;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+    header {
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      color: var(--a);
+      font-size: 13px;
+    }
+    p,
+    small,
+    footer,
+    summary {
+      color: var(--sub);
+      font-size: 14px;
+    }
+    section,
+    details {
+      background: var(--paper);
+      padding: clamp(12px, 2.4vw, 24px);
+      border: 1px solid var(--grid);
+      border-radius: 20px;
+      margin: 16px 0;
+    }
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    nav {
+      margin: 14px 0;
+    }
+    button {
+      border: 1px solid var(--grid);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--fg);
+      font: inherit;
+      padding: 8px 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+    button[aria-pressed='true'] {
+      color: var(--paper);
+      background: var(--a);
+      border-color: transparent;
+      font-weight: bold;
+    }
+    button:hover {
+      border-color: var(--a);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .cards div {
+      border-top: 2px solid currentColor;
+      padding-top: 8px;
+    }
+    strong {
+      display: block;
+      font-size: clamp(18px, 3vw, 27px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      margin: 16px 0;
+      overflow: visible;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--sub);
+    }
+    .a,
+    a {
+      color: var(--a);
+    }
+    .b {
+      color: var(--b);
+    }
+    .c {
+      color: var(--gap);
+    }
+    table {
+      border-collapse: collapse;
+      font-size: 13px;
+      width: 100%;
+      margin-top: 10px;
+    }
+    th,
+    td {
+      text-align: right;
+      white-space: nowrap;
+      padding: 7px;
+      border-top: 1px solid var(--grid);
+    }
+    tr td:first-child,
+    tr th:first-child {
+      text-align: left;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+      color: var(--fg);
+    }
+    #note {
+      margin-bottom: 0;
+    }
+    @media (max-width: 600px) {
+      small {
+        font-size: 12px;
+      }
+      nav button {
+        flex: 1 1 27%;
+      }
+      p {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <header>LUMO &nbsp;/&nbsp; РЕАЛЬНАЯ КАМЕРА &nbsp;·&nbsp; ZET</header>
+  <h1>Скат после перекрытия рукой</h1>
+  <p id="info"></p>
+  <section>
+    <div class="row">
+      <h2>Выберите кадр возврата</h2>
+      <small id="meta"></small>
+    </div>
+    <nav id="pick" aria-label="Номер кадра"></nav>
+    <div class="cards">
+      <div class="a"><small>Шаг цели</small><strong id="direct"></strong></div>
+      <div class="b"><small>Шаг ската</small><strong id="step"></strong></div>
+      <div class="c"><small>До 1 px</small><strong id="settle"></strong></div>
+    </div>
+    <h2>Шаг за одну отрисовку, px</h2>
+    <svg
+      id="chart"
+      role="img"
+      aria-label="Изменение положения цели и ската и расстояние между ними"
+    ></svg>
+    <div class="row">
+      <b class="a">● Целевая поза</b><b class="b">● Скат</b><b class="c">● Расхождение</b>
+    </div>
+    <p id="note"></p>
+  </section>
+  <details>
+    <summary id="total"></summary>
+    <div style="overflow: auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Кадр</th>
+            <th>Возврат</th>
+            <th>Между ID</th>
+            <th>Шаг цели</th>
+            <th>Шаг ската</th>
+            <th>До отрисовки</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <p>
+      «До отрисовки» показывает время обработки первого кадра с ID до завершения вызова Three.js. После
+      исчезновения модели расстояние между позициями не описывает видимый рывок.
+    </p>
+  </details>
+  <p>
+    Пик шага берётся за весь переход. Ноль времени совпадает с первой отрисовкой после повторного чтения
+    ID. Цель и скат измерены одновременно в координатах 800 × 450. Положение физической метки под рукой
+    неизвестно.
+  </p>
+  <footer>
+    <span>Яндекс · 1280 × 720 · «Плавание»</span><a href="zet-recovery-live.md">Методика</a
+    ><a href="zet-recovery-live.json">Данные</a>
+  </footer>
+  <script>
+    const data = {"frames":1346,"hits":1104,"draws":2252,"durationMs":51186.100000000006,"longestHoldMs":10659.100000000002,"losses":17,"uncorrected":{"n":2190,"min":0,"median":0,"p95":0,"max":0},"smooth":{"frames":485,"hits":485,"markerErrorPx":{"n":485,"min":0.02729338234076428,"median":0.5451854948642066,"p95":1.3256457857616062,"max":2.1562010360209154}},"phases":[{"name":"move","frames":303,"hits":303,"draws":574,"hz":30.01480863074828,"rtMs":[2.5,3.4],"losses":0,"errorPx":{"n":303,"min":0.02729338234076428,"median":0.4581837143636101,"p95":1.2716174599728876,"max":1.8025488059000487},"maxOffset":0,"movingJoints":6},{"name":"swipe","frames":647,"hits":474,"draws":1082,"hz":24.879166586431996,"rtMs":[2.7,8.3],"losses":15,"errorPx":{"n":474,"min":0.05125268797284278,"median":0.7076399641321024,"p95":2.265753846919674,"max":44.863237058491926},"maxOffset":44.578743982048174,"movingJoints":6},{"name":"cover","frames":214,"hits":145,"draws":280,"hz":23.649848996269316,"rtMs":[2.8,7.3],"losses":2,"errorPx":{"n":145,"min":0.044034940890839216,"median":0.623394685230881,"p95":1.2116587350642056,"max":3.10129736694975},"maxOffset":0,"movingJoints":6},{"name":"finish","frames":182,"hits":182,"draws":316,"hz":29.96143086523978,"rtMs":[2.1,2.8],"losses":0,"errorPx":{"n":182,"min":0.041888924609764684,"median":0.7282561337950775,"p95":1.4565923159683234,"max":2.1562010360209154},"maxOffset":0,"movingJoints":6}],"returns":[{"frame":651,"kind":"direct","missed":5,"gapMs":200,"previousOpacity":0.836946,"lastDrawGapMs":27.599999999998545,"reacquisitionDrawMs":3.599999999998545,"stepPx":0.9264769330102052,"directPx":0.9264769330102052,"markerErrorPx":0.067071433852201,"nextHit":true,"duration":0},{"frame":657,"kind":"direct","missed":2,"gapMs":100,"previousOpacity":1,"lastDrawGapMs":33,"reacquisitionDrawMs":4.30000000000291,"stepPx":0.11831701145650973,"directPx":0.11831701145650973,"markerErrorPx":0.23257358744161552,"nextHit":true,"duration":0},{"frame":722,"kind":"correction","missed":6,"gapMs":234,"previousOpacity":0.837517,"lastDrawGapMs":34.599999999998545,"reacquisitionDrawMs":3.899999999997817,"stepPx":14.859573074163333,"directPx":59.43831705621042,"markerErrorPx":44.863237058491926,"nextHit":false,"duration":92},{"frame":733,"kind":"nearFade","missed":10,"gapMs":366,"previousOpacity":0.0372462,"lastDrawGapMs":35.70000000000073,"reacquisitionDrawMs":5,"stepPx":181.0643350282457,"directPx":181.0643350282457,"markerErrorPx":0.46463157572146513,"nextHit":true,"duration":0},{"frame":788,"kind":"correction","missed":4,"gapMs":167,"previousOpacity":1,"lastDrawGapMs":31.700000000000728,"reacquisitionDrawMs":4.5,"stepPx":1.9640475498317007,"directPx":7.856188068936484,"markerErrorPx":5.979726128275629,"nextHit":true,"duration":50},{"frame":824,"kind":"lost","missed":11,"gapMs":507,"previousOpacity":0.0288154,"lastDrawGapMs":127.39999999999782,"reacquisitionDrawMs":9.5,"stepPx":19.159439200712516,"directPx":19.159439200712516,"markerErrorPx":0.6320410980222414,"nextHit":false,"duration":0},{"frame":829,"kind":"correction","missed":4,"gapMs":300,"previousOpacity":0.220425,"lastDrawGapMs":3.400000000001455,"reacquisitionDrawMs":10.5,"stepPx":3.5008957645151098,"directPx":14.003573428639546,"markerErrorPx":10.591982266865513,"nextHit":true,"duration":53},{"frame":848,"kind":"correction","missed":6,"gapMs":280,"previousOpacity":0.651596,"lastDrawGapMs":36.70000000000073,"reacquisitionDrawMs":8.5,"stepPx":0.5089353524761359,"directPx":2.0357208829552085,"markerErrorPx":1.6487900848259722,"nextHit":true,"duration":50},{"frame":883,"kind":"lost","missed":20,"gapMs":989,"previousOpacity":0.0168739,"lastDrawGapMs":653.7999999999993,"reacquisitionDrawMs":8,"stepPx":14.64442190836161,"directPx":14.64442190836161,"markerErrorPx":0.541543558322573,"nextHit":true,"duration":0},{"frame":917,"kind":"lost","missed":15,"gapMs":690,"previousOpacity":0.0183974,"lastDrawGapMs":195.29999999999927,"reacquisitionDrawMs":7.900000000001455,"stepPx":8.015493606821737,"directPx":8.015493606821737,"markerErrorPx":0.7703326104828019,"nextHit":false,"duration":0},{"frame":919,"kind":"direct","missed":1,"gapMs":120,"previousOpacity":1,"lastDrawGapMs":29.299999999995634,"reacquisitionDrawMs":9.099999999998545,"stepPx":0.6203237227448434,"directPx":0.6203237227448434,"markerErrorPx":0.5466301291597069,"nextHit":true,"duration":0},{"frame":972,"kind":"lost","missed":14,"gapMs":684,"previousOpacity":0.0192957,"lastDrawGapMs":298.20000000000437,"reacquisitionDrawMs":5.900000000001455,"stepPx":15.533014194408619,"directPx":15.533014194408619,"markerErrorPx":0.30052317099015746,"nextHit":true,"duration":0},{"frame":1003,"kind":"lost","missed":16,"gapMs":670,"previousOpacity":0.0381743,"lastDrawGapMs":264.1999999999971,"reacquisitionDrawMs":4.900000000001455,"stepPx":5.220825809974896,"directPx":5.220825809974896,"markerErrorPx":0.27403664612159556,"nextHit":true,"duration":0},{"frame":1095,"kind":"lost","missed":13,"gapMs":600,"previousOpacity":0.012493,"lastDrawGapMs":254.5,"reacquisitionDrawMs":4.69999999999709,"stepPx":6.725196154120719,"directPx":6.725196154120719,"markerErrorPx":0.3121287089935243,"nextHit":true,"duration":0},{"frame":1126,"kind":"lost","missed":18,"gapMs":950,"previousOpacity":0.0372462,"lastDrawGapMs":528.2000000000044,"reacquisitionDrawMs":5,"stepPx":128.5781017758456,"directPx":128.5781017758456,"markerErrorPx":0.29805455661612446,"nextHit":true,"duration":0},{"frame":1132,"kind":"correction","missed":1,"gapMs":120,"previousOpacity":1,"lastDrawGapMs":18.69999999999709,"reacquisitionDrawMs":5.399999999994179,"stepPx":3.690263406438607,"directPx":14.761044659593024,"markerErrorPx":9.994223893023758,"nextHit":true,"duration":55},{"frame":1222,"kind":"lost","missed":14,"gapMs":659.9660000000003,"previousOpacity":0.0400614,"lastDrawGapMs":336.09999999999854,"reacquisitionDrawMs":7.69999999999709,"stepPx":35.701674185317984,"directPx":35.701674185317984,"markerErrorPx":0.30375512909065994,"nextHit":true,"duration":0},{"frame":1245,"kind":"lost","missed":10,"gapMs":490,"previousOpacity":0.00843307,"lastDrawGapMs":109.69999999999709,"reacquisitionDrawMs":5.099999999998545,"stepPx":1.3618512480444076,"directPx":1.3618512480444076,"markerErrorPx":0.11961307573652162,"nextHit":false,"duration":0},{"frame":1249,"kind":"correction","missed":3,"gapMs":240,"previousOpacity":0.66519,"lastDrawGapMs":29.400000000001455,"reacquisitionDrawMs":8.60000000000582,"stepPx":1.1118306291877678,"directPx":4.44730609611031,"markerErrorPx":3.5264991503577146,"nextHit":true,"duration":50},{"frame":1381,"kind":"lost","missed":31,"gapMs":1706,"previousOpacity":0.0206807,"lastDrawGapMs":1398.1000000000058,"reacquisitionDrawMs":12.400000000001455,"stepPx":15.345162196510005,"directPx":15.345162196510005,"markerErrorPx":1.259766846344341,"nextHit":true,"duration":0},{"frame":1480,"kind":"lost","missed":38,"gapMs":1960,"previousOpacity":0.0195234,"lastDrawGapMs":1553.5999999999985,"reacquisitionDrawMs":7.5,"stepPx":13.84582796969904,"directPx":13.84582796969904,"markerErrorPx":0.182115928446067,"nextHit":true,"duration":0}],"corrections":[{"frame":722,"state":"tracking","duration":92,"samples":17,"directPx":59.43831705621042,"firstPx":14.859573074163333,"peakPx":14.859573074163333,"peakDirectPx":59.43831705621042,"offsetPx":44.578743982048174,"markerErrorPx":44.863237058491926,"targetErrorPx":0.32097531302737353,"halfMs":24.100000000002183,"within1Ms":87.20000000000073,"settledMs":93.40000000000146,"trace":[[0,59.43831705621042,14.859573074163333,44.578743982048174,44.863237058491926],[3.2999999999992724,0,2.448243920404949,42.13050006165604,null],[10.200000000000728,0,4.755943412583882,37.374556649080134,null],[16.900000000001455,0,4.562156221020951,32.812400428059185,null],[24.100000000002183,0,4.484827425620755,28.327573002438783,null],[30.900000000001455,0,4.141058551976743,24.186514450465992,null],[36.10000000000218,0,3.0161570341744577,21.170357416297907,null],[38.5,0,1.4017211951383595,19.768636221168578,null],[44.79999999999927,0,3.386926174689932,16.381710046478656,null],[52,0,3.505586247534063,12.876123798946633,null],[58.79999999999927,0,3.168511265878695,9.707612533069051,null],[63.20000000000073,0,1.8589966500776736,7.848615882994872,null],[65.70000000000073,0,1.0737921220143003,6.77482376099184,null],[72.90000000000146,0,2.557891377599928,4.216932383391946,null],[79.60000000000218,0,2.037700148819689,2.1792322345725488,null],[87.20000000000073,0,1.6479719454529624,0.5312602891238988,null],[93.40000000000146,0,0.5312602891238988,0,null]]},{"frame":788,"state":"tracking","duration":50,"samples":10,"directPx":7.856188068936484,"firstPx":1.9640475498317007,"peakPx":2.694309774320642,"peakDirectPx":7.856188068936484,"offsetPx":5.892140519106809,"markerErrorPx":5.979726128275629,"targetErrorPx":0.1040980053723252,"halfMs":16.900000000001455,"within1Ms":37.099999999998545,"settledMs":50.79999999999927,"trace":[[0,7.856188068936484,1.9640475498317007,5.892140519106809,5.979726128275629],[2.099999999998545,0,0.4018451648334381,5.490295354277405,null],[9.200000000000728,0,1.1630699485843496,4.3272254056958985,null],[16.900000000001455,0,1.1679303363214826,3.1592950693786097,null],[23.299999999999272,0,0.8600449539995078,2.2992501154289315,null],[30.099999999998545,0,0.8198094916503623,1.4794406237831663,null],[32.099999999998545,2.4753870040864308,2.694309774320642,1.251551161279491,2.1151127081842565],[37.099999999998545,0,0.48836097724941163,0.7631901840301835,null],[44.29999999999927,0,0.5363930268935476,0.22679715716912807,null],[50.79999999999927,0,0.22679715716912807,0,null]]},{"frame":829,"state":"tracking","duration":53,"samples":10,"directPx":14.003573428639546,"firstPx":3.5008957645151098,"peakPx":3.5008957645151098,"peakDirectPx":14.003573428639546,"offsetPx":10.502677664124523,"markerErrorPx":10.591982266865513,"targetErrorPx":0.21142461826376177,"halfMs":17.5,"within1Ms":45.29999999999927,"settledMs":59.29999999999927,"trace":[[0,14.003573428639546,3.5008957645151098,10.502677664124523,10.591982266865513],[3.899999999997817,0,1.137660334018923,9.365017330112089,null],[11.200000000000728,0,1.9824447893446926,7.3825725407678915,null],[17.5,0,1.6251335219606329,5.757439018808576,null],[24.799999999999272,0,1.659497471043531,4.097941547765161,null],[31.299999999999272,0,1.3273592388272113,2.7705823089379686,null],[39,0,1.3294142037003105,1.4411681052534717,null],[45.29999999999927,0,0.8595659542466472,0.5816021510448416,null],[52.099999999998545,0,0.5543837804265168,0.027218370634546837,null],[59.29999999999927,0,0.027218370634546837,0,null]]},{"frame":848,"state":"tracking","duration":50,"samples":10,"directPx":2.0357208829552085,"firstPx":0.5089353524761359,"peakPx":0.5089353524761359,"peakDirectPx":2.0357208829552085,"offsetPx":1.5267855304855116,"markerErrorPx":1.6487900848259722,"targetErrorPx":0.12656599613550137,"halfMs":12.5,"within1Ms":12.5,"settledMs":53.69999999999709,"trace":[[0,2.0357208829552085,0.5089353524761359,1.5267855304855116,1.6487900848259722],[5.299999999999272,0,0.2405287795670157,1.286256750924926,null],[12.5,0,0.2985428776574614,0.9877138733965248,null],[19,0,0.2459576331403673,0.7417562402837874,null],[26,0,0.23402059246996532,0.5077356478522783,null],[29.399999999997817,0.04550873542520872,0.14999784831789226,0.4008288263087091,0.7801130749468679],[32.89999999999782,0,0.09813490153864997,0.3026939247821327,null],[39.79999999999927,0,0.1640758909773133,0.13861803381957888,null],[46.79999999999927,0,0.11504749106347686,0.02357054305697778,null],[53.69999999999709,0,0.02357054305697778,0,null]]},{"frame":1132,"state":"tracking","duration":55,"samples":11,"directPx":14.761044659593024,"firstPx":3.690263406438607,"peakPx":13.033266538212944,"peakDirectPx":14.761044659593024,"offsetPx":11.07078125315464,"markerErrorPx":9.994223893023758,"targetErrorPx":1.0832091224790816,"halfMs":15.900000000001455,"within1Ms":50.30000000000291,"settledMs":57.10000000000582,"trace":[[0,14.761044659593024,3.690263406438607,11.07078125315464,9.994223893023758],[1.8000000000029104,0,0.5092930001482336,10.56148825300679,null],[9.10000000000582,0,2.1212760177072756,8.440212235299548,null],[15.900000000001455,0,1.7788448891626338,6.6613673461384835,null],[22.400000000001455,0,1.6093980662657834,5.051969279884817,null],[29.700000000004366,0,1.5775292850530187,3.4744399948337263,null],[31.900000000001455,12.633943911641335,13.033266538212944,3.013375069270289,2.094381498639963],[37.10000000000582,0,0.9406401719042168,2.0727348974000073,null],[43.400000000001455,0,1.0004155137741195,1.0723193836259675,null],[50.30000000000291,0,0.7957591325269068,0.27656025112080385,null],[57.10000000000582,0,0.27656025112080385,0,null]]},{"frame":1249,"state":"tracking","duration":50,"samples":10,"directPx":4.44730609611031,"firstPx":1.1118306291877678,"peakPx":1.1118306291877678,"peakDirectPx":4.44730609611031,"offsetPx":3.3354754669311752,"markerErrorPx":3.5264991503577146,"targetErrorPx":0.19626095897921358,"halfMs":12.5,"within1Ms":29.89999999999418,"settledMs":54.89999999999418,"trace":[[0,4.44730609611031,1.1118306291877678,3.3354754669311752,3.5264991503577146],[5.899999999994179,0,0.5819893340087663,2.753486132923124,null],[12.5,0,0.5956925452781865,2.1577935876491847,null],[20.19999999999709,0,0.630792580806075,1.5270010068431465,null],[26.5,0,0.45910962623321727,1.0678913806188242,null],[29.89999999999418,0.12448655268743102,0.2835146121454795,0.8438131744053341,1.3621495992517296],[33.19999999999709,0,0.20575417978745236,0.638058994764577,null],[40.599999999998545,0,0.37049755046423244,0.26756144434502366,null],[47.299999999995634,0,0.22801500586582812,0.03954643852485823,null],[54.89999999999418,0,0.03954643852485823,0,null]]}],"summary":{"directPx":{"n":6,"min":2.0357208829552085,"median":10.929880748788015,"p95":59.43831705621042,"max":59.43831705621042},"firstPx":{"n":6,"min":0.5089353524761359,"median":2.7324716571734053,"p95":14.859573074163333,"max":14.859573074163333},"peakPx":{"n":6,"min":0.5089353524761359,"median":3.097602769417876,"p95":14.859573074163333,"max":14.859573074163333},"peakDirectPx":{"n":6,"min":2.0357208829552085,"median":10.929880748788015,"p95":59.43831705621042,"max":59.43831705621042},"offsetPx":{"n":6,"min":1.5267855304855116,"median":8.197409091615665,"p95":44.578743982048174,"max":44.578743982048174},"halfMs":{"n":6,"min":12.5,"median":16.400000000001455,"p95":24.100000000002183,"max":24.100000000002183},"within1Ms":{"n":6,"min":12.5,"median":41.19999999999891,"p95":87.20000000000073,"max":87.20000000000073},"settledMs":{"n":6,"min":50.79999999999927,"median":56,"p95":93.40000000000146,"max":93.40000000000146},"markerErrorPx":{"n":6,"min":1.6487900848259722,"median":7.986975010649694,"p95":44.863237058491926,"max":44.863237058491926},"targetErrorPx":{"n":6,"min":0.1040980053723252,"median":0.2038427886214877,"p95":1.0832091224790816,"max":1.0832091224790816}},"traceFields":["msFromFirstDraw","targetStepPx","actualStepPx","offsetPx","markerErrorPx"]};
+    const el = (id) => document.getElementById(id);
+    const fmt = (x, u = ' px') => (x == null ? '—' : x.toFixed(1).replace('.', ',') + u);
+    const ms = (x) => fmt(x, ' мс');
+    const names = {
+      lost: 'После потери',
+      correction: 'С коррекцией',
+      direct: 'Малый шаг',
+      nearFade: 'После затухания',
+    };
+    el('total').textContent = 'Все возвраты · ' + data.returns.length;
+    el('info').textContent =
+      fmt(data.durationMs / 1000, ' с') +
+      ' съёмки · ' +
+      data.frames +
+      ' кадров · ' +
+      data.draws +
+      ' отрисовок · ' +
+      data.returns.length +
+      ' возвратов, из них ' +
+      data.corrections.length +
+      ' с плавной коррекцией';
+    for (const r of data.returns) {
+      const tr = el('list').insertRow();
+      if (r.kind === 'correction') tr.className = 'b';
+      if (r.kind === 'nearFade') tr.className = 'c';
+      for (const s of [
+        r.frame,
+        names[r.kind],
+        ms(r.gapMs),
+        fmt(r.directPx),
+        fmt(r.stepPx),
+        ms(r.reacquisitionDrawMs),
+      ])
+        tr.insertCell().textContent = s;
+    }
+    let selected = 0;
+    function select(i) {
+      selected = i;
+      const c = data.corrections[i],
+        r = data.returns.find((r) => r.frame === c.frame);
+      [...el('pick').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+      el('meta').textContent = 'Пропущено кадров — ' + r.missed + ' · ' + ms(r.gapMs) + ' между ID';
+      el('direct').textContent = fmt(c.peakDirectPx);
+      el('step').textContent = fmt(c.peakPx);
+      el('settle').textContent = ms(c.within1Ms);
+      el('note').textContent =
+        'Первый шаг ската составил ' +
+        fmt(c.firstPx) +
+        '. Позиции совпали через ' +
+        ms(c.settledMs) +
+        '. ' +
+        (!r.nextHit ? 'На следующем кадре ID уже не читался. Здесь скат догонял прогноз.' : '');
+      const svg = el('chart'),
+        w = svg.clientWidth;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' 306');
+      const end = Math.ceil(c.trace.at(-1)[0] / 20) * 20;
+      const X = (t) => 35 + ((w - 64) * t) / end;
+      const text = (x, y, s, anchor = 'middle') =>
+        '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '">' + s + '</text>';
+      let html = '';
+      for (const [keys, base] of [
+        [[1, 2], 110],
+        [[3], 272],
+      ]) {
+        const max = Math.max(
+          2,
+          Math.ceil(Math.max(...c.trace.flatMap((p) => keys.map((k) => p[k]))) / 2) * 2
+        );
+        const Y = (v) => base - (96 * v) / max;
+        for (let n = 0; n <= 2; n++) {
+          const v = (n * max) / 2;
+          html +=
+            text(24, Y(v) + 4, v, 'end') +
+            '<path stroke="var(--grid)" d="M32 ' +
+            Y(v) +
+            ' H' +
+            (w - 18) +
+            '"/>';
+        }
+        for (let t = 0; t <= end; t += 20) html += text(X(t), base + 20, t === end ? t + ' мс' : t);
+        for (const k of keys) {
+          const color = ['', 'var(--a)', 'var(--b)', 'var(--gap)'][k];
+          const pts = c.trace.map((p) => [X(p[0]), Y(p[k])]);
+          html +=
+            '<polyline stroke="' +
+            color +
+            '" stroke-width="2.2" fill="none" points="' +
+            pts.join(' ') +
+            '"/>';
+          html += pts
+            .map(
+              ([x, y], j) =>
+                '<circle cx="' +
+                x +
+                '" cy="' +
+                y +
+                '" r="3.6" fill="' +
+                color +
+                '" stroke="var(--paper)"><title>' +
+                ms(c.trace[j][0]) +
+                ' · ' +
+                fmt(c.trace[j][k]) +
+                '</title></circle>'
+            )
+            .join('');
+        }
+      }
+      svg.innerHTML = html + text(0, 157, 'Расстояние между скатом и целью, px', 'start');
+    }
+    data.corrections.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.textContent = c.frame;
+      b.onclick = () => select(i);
+      el('pick').append(b);
+    });
+    if (data.corrections.length) {
+      select(0);
+      addEventListener('resize', () => select(selected));
+    } else document.querySelector('section').hidden = true;
+  </script>
+</html>

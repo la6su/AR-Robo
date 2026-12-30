@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скат · Возврат на метку</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --paper: #fff;
+      --fg: #1f233b;
+      --sub: #595f75;
+      --grid: #e4e6f0;
+      --a: #7452e5;
+      --b: #008276;
+      --gap: #b35314;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --paper: #191e31;
+        --fg: #f6f7ff;
+        --sub: #adb3cc;
+        --grid: #303650;
+        --a: #b9a2ff;
+        --b: #53dfce;
+        --gap: #ffac73;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1080px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 48px);
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    header,
+    .row,
+    .legend,
+    footer,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    .row,
+    footer {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      margin: 2px 0;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 15px;
+      margin: 0;
+    }
+    small,
+    .eyebrow,
+    p,
+    footer {
+      font-size: 13px;
+      color: var(--sub);
+    }
+    .eyebrow {
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      color: var(--a);
+    }
+    a {
+      color: var(--a);
+    }
+    button,
+    select {
+      background: var(--paper);
+      color: var(--fg);
+      font: inherit;
+      padding: 8px 12px;
+      border: 1px solid var(--grid);
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--a);
+    }
+    .cards,
+    article {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    section,
+    .cards > div {
+      background: var(--paper);
+      padding: clamp(12px, 2vw, 20px);
+      border: 1px solid var(--grid);
+      border-radius: 20px;
+      min-width: 0;
+    }
+    strong {
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      display: block;
+      margin: 5px 0;
+    }
+    .before {
+      color: var(--a);
+    }
+    .after {
+      color: var(--b);
+    }
+    .delta {
+      color: var(--gap);
+    }
+    article {
+      grid-template-columns: 1.96fr 1fr;
+    }
+    .legend,
+    output {
+      font-size: 13px;
+      font-weight: 650;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+      margin: 10px auto;
+    }
+    #plot {
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--sub);
+    }
+    #xy {
+      max-width: 320px;
+    }
+    .controls {
+      margin: 12px 0 0;
+    }
+    input {
+      flex: 1;
+      min-width: 55px;
+      accent-color: var(--a);
+    }
+    #play {
+      min-width: 88px;
+      font-weight: 650;
+      background: var(--a);
+      color: var(--paper);
+      border-color: transparent;
+    }
+    #time {
+      min-width: 63px;
+      text-align: right;
+    }
+    #jump {
+      display: flex;
+      gap: 4px;
+    }
+    #jump button {
+      flex: 1;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+    #jump [aria-pressed='true'] {
+      color: var(--a);
+      font-weight: bold;
+      border-color: var(--a);
+      background: var(--bg);
+    }
+    #note {
+      min-height: 40px;
+      margin-bottom: 0;
+    }
+    #metrics {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--grid);
+      padding-top: 16px;
+    }
+    @media (max-width: 780px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      #xy {
+        max-width: 270px;
+      }
+      .cards {
+        gap: 6px;
+      }
+      .cards > div {
+        padding: 10px;
+      }
+      .cards small {
+        display: block;
+        line-height: 1.3;
+        font-size: 12px;
+      }
+      strong {
+        font-size: clamp(17px, 4.6vw, 27px);
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <div class="eyebrow">LUMO &nbsp; / &nbsp; ZET &nbsp; · &nbsp; ПОВТОР ЗАМЕРА</div>
+      <h1>Возврат ската на метку</h1>
+    </div>
+    <select id="schedule" aria-label="Расписание вывода">
+      <option value="original">По времени рендера из журнала</option>
+      <option value="30">Экран 30 Гц · расчёт</option>
+      <option value="60">Экран 60 Гц · расчёт</option>
+      <option value="120">Экран 120 Гц · расчёт</option>
+    </select>
+  </header>
+  <p>
+    Шесть повторных захватов за 0,59 с. Сравнение центра привязки до и после коррекции в координатах 800
+    × 450.
+  </p>
+  <div class="cards">
+    <div><small>Пик до коррекции</small><strong class="before" id="old"></strong></div>
+    <div><small>Пик после коррекции</small><strong class="after" id="new"></strong></div>
+    <div><small>Снижение пика</small><strong id="diff"></strong></div>
+  </div>
+  <article>
+    <section>
+      <div class="row">
+        <h2>Шаг между кадрами, px</h2>
+        <div class="legend"><span class="before">● До</span><span class="after">● После</span></div>
+      </div>
+      <svg
+        id="plot"
+        role="img"
+        aria-label="Шаг за кадр и расстояние между траекториями во времени"
+      ></svg>
+      <div id="metrics">
+        <output class="before" id="oldStep"></output><output class="after" id="newStep"></output
+        ><output class="delta" id="dist"></output>
+      </div>
+      <div class="controls">
+        <button id="play">▶ ¼×</button
+        ><input id="seek" aria-label="Отсчёт" type="range" min="0" step="1" /><output id="time"></output>
+      </div>
+      <p id="note"></p>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Траектория привязки</h2>
+        <small>Вид камеры</small>
+      </div>
+      <svg id="xy" viewBox="0 0 280 230" role="img" aria-label="Проекция центра ската на кадр"></svg>
+      <div class="row">
+        <h2>Выбрать возврат</h2>
+        <small id="frame"></small>
+      </div>
+      <p id="jump"></p>
+      <small id="detail"></small>
+    </section>
+  </article>
+  <footer>
+    <span>Яндекс · ZET USB WEBCAM · ID 0 · 1 048 кадров</span>
+    <a href="zet-recovery.md">Методика</a><a href="zet-recovery.json">Данные</a
+    ><a href="zet-drift.html">Весь замер</a>
+  </footer>
+  <script>
+    const { summary, traces } = {"summary":{"rows":1048,"draws":2137,"analysisSize":[800,450],"outside120ms":{"draws":2113,"maxOffset":0},"originalSchedule":{"maxBefore":52.3319,"maxAfter":31.706,"maxOffset":39.2489,"maxFirstBefore":52.3319,"maxFirstAfter":13.083,"markerOnCorrectedHits":{"n":9,"before":[0.8009,1.3255,2.1618],"after":[11.1947,26.469,40.1257]},"events":[{"t":34851.5,"frame":656,"missed":5,"gapMs":300,"duration":105,"firstBefore":52.3319,"firstAfter":13.083,"maxBefore":52.3319,"maxAfter":16.8695,"initialOffset":39.2489,"withinOnePxMs":125.2,"exactMs":125.2},{"t":34982.1,"frame":659,"missed":2,"gapMs":140,"duration":97,"firstBefore":46.8626,"firstAfter":11.7157,"maxBefore":46.8626,"maxAfter":17.5761,"initialOffset":35.147,"withinOnePxMs":null,"exactMs":null},{"t":35078.9,"frame":662,"missed":2,"gapMs":120,"duration":83,"firstBefore":33.1724,"firstAfter":8.9511,"maxBefore":33.1724,"maxAfter":15.7739,"initialOffset":26.8534,"withinOnePxMs":null,"exactMs":null},{"t":35148.1,"frame":664,"missed":1,"gapMs":80,"duration":74,"firstBefore":20.5285,"firstAfter":7.1712,"maxBefore":20.5285,"maxAfter":18.3827,"initialOffset":21.5135,"withinOnePxMs":72.3,"exactMs":97.3},{"t":35279.6,"frame":668,"missed":2,"gapMs":100,"duration":102,"firstBefore":50.6801,"firstAfter":12.67,"maxBefore":50.6801,"maxAfter":31.706,"initialOffset":38.0101,"withinOnePxMs":97.7,"exactMs":133.6},{"t":35442,"frame":673,"missed":3,"gapMs":133,"duration":97,"firstBefore":51.1773,"firstAfter":12.7943,"maxBefore":51.1773,"maxAfter":26.434,"initialOffset":38.3829,"withinOnePxMs":101.6,"exactMs":101.6}]},"phases":36,"rangeOrder":["min","median","max"],"displays":[{"hz":30,"maxBefore":[52.3319,52.3319,61.7558],"maxAfter":[26.0241,27.4395,40.3886],"maxOffset":[26.8069,34.9437,39.0145],"delay":[0,33.3333,33.3333],"lastWithinOnePx":[88.6222,104.363,121.0296],"lastExact":[97.8815,113.6222,130.2889]},{"hz":60,"maxBefore":[52.3319,52.3319,52.3319],"maxAfter":[19.1555,20.453,22.1047],"maxOffset":[35.1469,36.9263,39.0145],"delay":[16.6667,16.6667,16.6667],"lastWithinOnePx":[88.6222,96.4926,104.8259],"lastExact":[97.4185,105.2889,113.6222]},{"hz":120,"maxBefore":[52.3319,52.3319,52.3319],"maxAfter":[16.0707,16.5562,17.6376],"maxOffset":[35.779,37.7188,39.1441],"delay":[16.6667,25,25],"lastWithinOnePx":[88.6222,92.5574,96.7241],"lastExact":[97.187,101.1222,105.2889]}]},"traces":{"30":[{"t":34733.4,"before":[367.8619,140.2876],"after":[367.8619,140.2876],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34766.7333,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0.9163,"stepAfter":0.9163,"duration":0},{"t":34800.0667,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34833.4,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34866.7333,"before":[409.3069,170.9614],"after":[384.1937,152.7434],"offset":31.0253,"stepBefore":52.3319,"stepAfter":21.3066,"duration":105},{"t":34900.0667,"before":[409.3069,170.9614],"after":[396.789,161.8804],"offset":15.4649,"stepBefore":0,"stepAfter":15.5604,"duration":105},{"t":34933.4,"before":[409.3069,170.9614],"after":[406.0286,168.5832],"offset":4.0501,"stepBefore":0,"stepAfter":11.4148,"duration":105},{"t":34966.7333,"before":[409.3069,170.9614],"after":[409.3069,170.9614],"offset":0,"stepBefore":0,"stepAfter":4.0501,"duration":0},{"t":35000.0667,"before":[369.525,195.7305],"after":[391.4685,182.068],"offset":25.8491,"stepBefore":46.8626,"stepAfter":21.0135,"duration":97},{"t":35033.4,"before":[369.525,195.7305],"after":[379.1736,189.7231],"offset":11.3659,"stepBefore":0,"stepAfter":14.4832,"duration":97},{"t":35066.7333,"before":[369.525,195.7305],"after":[370.8832,194.8848],"offset":1.6,"stepBefore":0,"stepAfter":9.766,"duration":97},{"t":35100.0667,"before":[379.7758,227.2793],"after":[375.5416,211.8545],"offset":15.9954,"stepBefore":33.1724,"stepAfter":17.5975,"duration":81},{"t":35133.4,"before":[383.2801,238.0642],"after":[382.032,233.5177],"offset":4.7147,"stepBefore":11.3398,"stepAfter":22.6146,"duration":81},{"t":35166.7333,"before":[395.7036,254.4067],"after":[389.2581,244.5586],"offset":11.7698,"stepBefore":20.5285,"stepAfter":13.1953,"duration":70},{"t":35200.0667,"before":[400.406,253.2764],"after":[399.0653,251.2279],"offset":2.4483,"stepBefore":4.8364,"stepAfter":11.86,"duration":70},{"t":35233.4,"before":[406.7244,257.5008],"after":[406.7244,257.5008],"offset":0,"stepBefore":7.6005,"stepAfter":9.9001,"duration":0},{"t":35266.7333,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":7.1433,"stepAfter":7.1433,"duration":0},{"t":35300.0667,"before":[403.9152,211.5516],"after":[408.6039,238.3084],"offset":27.1645,"stepBefore":50.6801,"stepAfter":23.5156,"duration":102},{"t":35333.4,"before":[400.5434,200.9161],"after":[402.6746,213.0781],"offset":12.3472,"stepBefore":11.1572,"stepAfter":25.9177,"duration":102},{"t":35366.7333,"before":[398.5261,187.5163],"after":[398.8912,189.5996],"offset":2.115,"stepBefore":13.5508,"stepAfter":23.7813,"duration":102},{"t":35400.0667,"before":[396.6943,175.3485],"after":[396.6943,175.3485],"offset":0,"stepBefore":12.3049,"stepAfter":14.4195,"duration":0},{"t":35433.4,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":9.992,"stepAfter":9.992,"duration":0},{"t":35466.7333,"before":[350.9821,139.7135],"after":[372.3114,152.1347],"offset":24.6824,"stepBefore":51.1773,"stepAfter":26.4948,"duration":97},{"t":35500.0667,"before":[343.7012,139.9847],"after":[352.1355,144.8965],"offset":9.7603,"stepBefore":7.286,"stepAfter":21.4349,"duration":97},{"t":35533.4,"before":[343.7012,139.9847],"after":[344.1613,140.2527],"offset":0.5324,"stepBefore":0,"stepAfter":9.2279,"duration":97},{"t":35566.7333,"before":[334.5282,138.5197],"after":[334.5282,138.5197],"offset":0,"stepBefore":9.2893,"stepAfter":9.7877,"duration":0},{"t":35600.0667,"before":[322.5535,133.8458],"after":[322.5535,133.8458],"offset":0,"stepBefore":12.8545,"stepAfter":12.8545,"duration":0},{"t":35633.4,"before":[315.0023,134.1031],"after":[315.0023,134.1031],"offset":0,"stepBefore":7.5556,"stepAfter":7.5556,"duration":0},{"t":35666.7333,"before":[316.2835,139.275],"after":[316.2835,139.275],"offset":0,"stepBefore":5.3282,"stepAfter":5.3282,"duration":0}],"60":[{"t":34733.4,"before":[367.8619,140.2876],"after":[367.8619,140.2876],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34750.0667,"before":[367.8619,140.2876],"after":[367.8619,140.2876],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34766.7333,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0.9163,"stepAfter":0.9163,"duration":0},{"t":34783.4,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34800.0667,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34816.7333,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34833.4,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34850.0667,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34866.7333,"before":[409.3069,170.9614],"after":[384.1937,152.7434],"offset":31.0253,"stepBefore":52.3319,"stepAfter":21.3066,"duration":105},{"t":34883.4,"before":[409.3069,170.9614],"after":[390.8523,157.5737],"offset":22.7992,"stepBefore":0,"stepAfter":8.2261,"duration":105},{"t":34900.0667,"before":[409.3069,170.9614],"after":[396.789,161.8804],"offset":15.4649,"stepBefore":0,"stepAfter":7.3343,"duration":105},{"t":34916.7333,"before":[409.3069,170.9614],"after":[401.9022,165.5898],"offset":9.1479,"stepBefore":0,"stepAfter":6.317,"duration":105},{"t":34933.4,"before":[409.3069,170.9614],"after":[406.0286,168.5832],"offset":4.0501,"stepBefore":0,"stepAfter":5.0979,"duration":105},{"t":34950.0667,"before":[409.3069,170.9614],"after":[408.8251,170.6119],"offset":0.5952,"stepBefore":0,"stepAfter":3.4548,"duration":105},{"t":34966.7333,"before":[409.3069,170.9614],"after":[409.3069,170.9614],"offset":0,"stepBefore":0,"stepAfter":0.5952,"duration":0},{"t":34983.4,"before":[369.525,195.7305],"after":[398.7637,177.5259],"offset":34.4428,"stepBefore":46.8626,"stepAfter":12.4198,"duration":97},{"t":35000.0667,"before":[369.525,195.7305],"after":[391.4685,182.068],"offset":25.8491,"stepBefore":0,"stepAfter":8.5937,"duration":97},{"t":35016.7333,"before":[369.525,195.7305],"after":[384.9072,186.1532],"offset":18.12,"stepBefore":0,"stepAfter":7.7291,"duration":97},{"t":35033.4,"before":[369.525,195.7305],"after":[379.1736,189.7231],"offset":11.3659,"stepBefore":0,"stepAfter":6.7541,"duration":97},{"t":35050.0667,"before":[369.525,195.7305],"after":[374.4108,192.6885],"offset":5.7554,"stepBefore":0,"stepAfter":5.6105,"duration":97},{"t":35066.7333,"before":[369.525,195.7305],"after":[370.8832,194.8848],"offset":1.6,"stepBefore":0,"stepAfter":4.1554,"duration":97},{"t":35083.4,"before":[379.7758,227.2793],"after":[373.6544,204.9797],"offset":23.1246,"stepBefore":33.1724,"stepAfter":10.4684,"duration":81},{"t":35100.0667,"before":[379.7758,227.2793],"after":[375.5416,211.8545],"offset":15.9954,"stepBefore":0,"stepAfter":7.1291,"duration":81},{"t":35116.7333,"before":[379.7758,227.2793],"after":[377.1812,217.8273],"offset":9.8018,"stepBefore":0,"stepAfter":6.1937,"duration":81},{"t":35133.4,"before":[383.2801,238.0642],"after":[382.032,233.5177],"offset":4.7147,"stepBefore":11.3398,"stepAfter":16.4232,"duration":81},{"t":35150.0667,"before":[395.7036,254.4067],"after":[385.879,239.3955],"offset":17.9404,"stepBefore":20.5285,"stepAfter":7.0248,"duration":70},{"t":35166.7333,"before":[395.7036,254.4067],"after":[389.2581,244.5586],"offset":11.7698,"stepBefore":0,"stepAfter":6.1705,"duration":70},{"t":35183.4,"before":[400.406,253.2764],"after":[396.8273,247.8085],"offset":6.535,"stepBefore":4.8364,"stepAfter":8.2374,"duration":70},{"t":35200.0667,"before":[400.406,253.2764],"after":[399.0653,251.2279],"offset":2.4483,"stepBefore":0,"stepAfter":4.0867,"duration":70},{"t":35216.7333,"before":[400.406,253.2764],"after":[400.378,253.2337],"offset":0.0511,"stepBefore":0,"stepAfter":2.3972,"duration":70},{"t":35233.4,"before":[406.7244,257.5008],"after":[406.7244,257.5008],"offset":0,"stepBefore":7.6005,"stepAfter":7.6475,"duration":0},{"t":35250.0667,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":7.1433,"stepAfter":7.1433,"duration":0},{"t":35266.7333,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35283.4,"before":[403.9152,211.5516],"after":[410.1127,246.9186],"offset":35.9059,"stepBefore":50.6801,"stepAfter":14.7742,"duration":102},{"t":35300.0667,"before":[403.9152,211.5516],"after":[408.6039,238.3084],"offset":27.1645,"stepBefore":0,"stepAfter":8.7414,"duration":102},{"t":35316.7333,"before":[400.5434,200.9161],"after":[403.8706,219.9035],"offset":19.2766,"stepBefore":11.1572,"stepAfter":19.0038,"duration":102},{"t":35333.4,"before":[400.5434,200.9161],"after":[402.6746,213.0781],"offset":12.3472,"stepBefore":0,"stepAfter":6.9294,"duration":102},{"t":35350.0667,"before":[398.5261,187.5163],"after":[399.6538,193.9519],"offset":6.5336,"stepBefore":13.5508,"stepAfter":19.3632,"duration":102},{"t":35366.7333,"before":[398.5261,187.5163],"after":[398.8912,189.5996],"offset":2.115,"stepBefore":0,"stepAfter":4.4186,"duration":102},{"t":35383.4,"before":[396.6943,175.3485],"after":[396.6943,175.3485],"offset":0,"stepBefore":12.3049,"stepAfter":14.4195,"duration":0},{"t":35400.0667,"before":[396.6943,175.3485],"after":[396.6943,175.3485],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35416.7333,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":9.992,"stepAfter":9.992,"duration":0},{"t":35433.4,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35450.0667,"before":[350.9821,139.7135],"after":[380.1004,156.6706],"offset":33.6959,"stepBefore":51.1773,"stepAfter":17.4813,"duration":97},{"t":35466.7333,"before":[350.9821,139.7135],"after":[372.3114,152.1347],"offset":24.6824,"stepBefore":0,"stepAfter":9.0135,"duration":97},{"t":35483.4,"before":[343.7012,139.9847],"after":[358.0952,148.3671],"offset":16.6568,"stepBefore":7.286,"stepAfter":14.707,"duration":97},{"t":35500.0667,"before":[343.7012,139.9847],"after":[352.1355,144.8965],"offset":9.7603,"stepBefore":0,"stepAfter":6.8966,"duration":97},{"t":35516.7333,"before":[343.7012,139.9847],"after":[347.3492,142.1091],"offset":4.2215,"stepBefore":0,"stepAfter":5.5388,"duration":97},{"t":35533.4,"before":[343.7012,139.9847],"after":[344.1613,140.2527],"offset":0.5324,"stepBefore":0,"stepAfter":3.689,"duration":97},{"t":35550.0667,"before":[335.5556,138.6134],"after":[335.5556,138.6134],"offset":0,"stepBefore":8.2603,"stepAfter":8.7605,"duration":0},{"t":35566.7333,"before":[334.5282,138.5197],"after":[334.5282,138.5197],"offset":0,"stepBefore":1.0316,"stepAfter":1.0316,"duration":0},{"t":35583.4,"before":[322.5535,133.8458],"after":[322.5535,133.8458],"offset":0,"stepBefore":12.8545,"stepAfter":12.8545,"duration":0},{"t":35600.0667,"before":[322.5535,133.8458],"after":[322.5535,133.8458],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35616.7333,"before":[315.0023,134.1031],"after":[315.0023,134.1031],"offset":0,"stepBefore":7.5556,"stepAfter":7.5556,"duration":0},{"t":35633.4,"before":[315.0023,134.1031],"after":[315.0023,134.1031],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35650.0667,"before":[316.2835,139.275],"after":[316.2835,139.275],"offset":0,"stepBefore":5.3282,"stepAfter":5.3282,"duration":0},{"t":35666.7333,"before":[316.2835,139.275],"after":[316.2835,139.275],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35683.4,"before":[317.7305,145.3588],"after":[317.7305,145.3588],"offset":0,"stepBefore":6.2535,"stepAfter":6.2535,"duration":0}],"120":[{"t":34733.4,"before":[367.8619,140.2876],"after":[367.8619,140.2876],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34741.7333,"before":[367.8619,140.2876],"after":[367.8619,140.2876],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34750.0667,"before":[367.8619,140.2876],"after":[367.8619,140.2876],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34758.4,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0.9163,"stepAfter":0.9163,"duration":0},{"t":34766.7333,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34775.0667,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34783.4,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34791.7333,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34800.0667,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34808.4,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34816.7333,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34825.0667,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34833.4,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34841.7333,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34850.0667,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34858.4,"before":[409.3069,170.9614],"after":[380.6167,150.1485],"offset":35.4444,"stepBefore":52.3319,"stepAfter":16.8875,"duration":105},{"t":34866.7333,"before":[409.3069,170.9614],"after":[384.1937,152.7434],"offset":31.0253,"stepBefore":0,"stepAfter":4.419,"duration":105},{"t":34875.0667,"before":[409.3069,170.9614],"after":[387.6083,155.2204],"offset":26.8069,"stepBefore":0,"stepAfter":4.2184,"duration":105},{"t":34883.4,"before":[409.3069,170.9614],"after":[390.8523,157.5737],"offset":22.7992,"stepBefore":0,"stepAfter":4.0077,"duration":105},{"t":34891.7333,"before":[409.3069,170.9614],"after":[393.9163,159.7965],"offset":19.0139,"stepBefore":0,"stepAfter":3.7853,"duration":105},{"t":34900.0667,"before":[409.3069,170.9614],"after":[396.789,161.8804],"offset":15.4649,"stepBefore":0,"stepAfter":3.549,"duration":105},{"t":34908.4,"before":[409.3069,170.9614],"after":[399.4567,163.8157],"offset":12.1692,"stepBefore":0,"stepAfter":3.2957,"duration":105},{"t":34916.7333,"before":[409.3069,170.9614],"after":[401.9022,165.5898],"offset":9.1479,"stepBefore":0,"stepAfter":3.0213,"duration":105},{"t":34925.0667,"before":[409.3069,170.9614],"after":[404.1032,167.1864],"offset":6.4288,"stepBefore":0,"stepAfter":2.7191,"duration":105},{"t":34933.4,"before":[409.3069,170.9614],"after":[406.0286,168.5832],"offset":4.0501,"stepBefore":0,"stepAfter":2.3787,"duration":105},{"t":34941.7333,"before":[409.3069,170.9614],"after":[407.6314,169.7459],"offset":2.07,"stepBefore":0,"stepAfter":1.9801,"duration":105},{"t":34950.0667,"before":[409.3069,170.9614],"after":[408.8251,170.6119],"offset":0.5952,"stepBefore":0,"stepAfter":1.4747,"duration":105},{"t":34958.4,"before":[409.3069,170.9614],"after":[409.3069,170.9614],"offset":0,"stepBefore":0,"stepAfter":0.5952,"duration":0},{"t":34966.7333,"before":[409.3069,170.9614],"after":[409.3069,170.9614],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34975.0667,"before":[409.3069,170.9614],"after":[409.3069,170.9614],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34983.4,"before":[369.525,195.7305],"after":[398.7637,177.5259],"offset":34.4428,"stepBefore":46.8626,"stepAfter":12.4198,"duration":97},{"t":34991.7333,"before":[369.525,195.7305],"after":[395.029,179.8511],"offset":30.0434,"stepBefore":0,"stepAfter":4.3994,"duration":97},{"t":35000.0667,"before":[369.525,195.7305],"after":[391.4685,182.068],"offset":25.8491,"stepBefore":0,"stepAfter":4.1943,"duration":97},{"t":35008.4,"before":[369.525,195.7305],"after":[388.091,184.1709],"offset":21.8705,"stepBefore":0,"stepAfter":3.9786,"duration":97},{"t":35016.7333,"before":[369.525,195.7305],"after":[384.9072,186.1532],"offset":18.12,"stepBefore":0,"stepAfter":3.7505,"duration":97},{"t":35025.0667,"before":[369.525,195.7305],"after":[381.9296,188.0071],"offset":14.6124,"stepBefore":0,"stepAfter":3.5076,"duration":97},{"t":35033.4,"before":[369.525,195.7305],"after":[379.1736,189.7231],"offset":11.3659,"stepBefore":0,"stepAfter":3.2465,"duration":97},{"t":35041.7333,"before":[369.525,195.7305],"after":[376.6587,191.2889],"offset":8.4034,"stepBefore":0,"stepAfter":2.9625,"duration":97},{"t":35050.0667,"before":[369.525,195.7305],"after":[374.4108,192.6885],"offset":5.7554,"stepBefore":0,"stepAfter":2.648,"duration":97},{"t":35058.4,"before":[369.525,195.7305],"after":[372.4664,193.8991],"offset":3.4649,"stepBefore":0,"stepAfter":2.2905,"duration":97},{"t":35066.7333,"before":[369.525,195.7305],"after":[370.8832,194.8848],"offset":1.6,"stepBefore":0,"stepAfter":1.8649,"duration":97},{"t":35075.0667,"before":[369.525,195.7305],"after":[369.778,195.573],"offset":0.298,"stepBefore":0,"stepAfter":1.302,"duration":97},{"t":35083.4,"before":[379.7758,227.2793],"after":[372.9012,205.4775],"offset":22.8601,"stepBefore":33.1724,"stepAfter":10.3853,"duration":80},{"t":35091.7333,"before":[379.7758,227.2793],"after":[374.0073,208.9856],"offset":19.1817,"stepBefore":0,"stepAfter":3.6783,"duration":80},{"t":35100.0667,"before":[379.7758,227.2793],"after":[375.0469,212.2822],"offset":15.7251,"stepBefore":0,"stepAfter":3.4567,"duration":80},{"t":35108.4,"before":[379.7758,227.2793],"after":[376.0151,215.3529],"offset":12.5053,"stepBefore":0,"stepAfter":3.2198,"duration":80},{"t":35116.7333,"before":[379.7758,227.2793],"after":[376.9065,218.1797],"offset":9.5414,"stepBefore":0,"stepAfter":2.9639,"duration":80},{"t":35125.0667,"before":[383.2801,238.0642],"after":[381.2178,231.524],"offset":6.8576,"stepBefore":11.3398,"stepAfter":14.0235,"duration":80},{"t":35133.4,"before":[383.2801,238.0642],"after":[381.9306,233.7848],"offset":4.4871,"stepBefore":0,"stepAfter":2.3705,"duration":80},{"t":35141.7333,"before":[383.2801,238.0642],"after":[382.5347,235.7004],"offset":2.4785,"stepBefore":0,"stepAfter":2.0086,"duration":80},{"t":35150.0667,"before":[395.7036,254.4067],"after":[386.2586,240.9902],"offset":16.4076,"stepBefore":20.5285,"stepAfter":6.469,"duration":67},{"t":35158.4,"before":[395.7036,254.4067],"after":[388.0145,243.4845],"offset":13.3572,"stepBefore":0,"stepAfter":3.0504,"duration":67},{"t":35166.7333,"before":[395.7036,254.4067],"after":[389.6457,245.8016],"offset":10.5235,"stepBefore":0,"stepAfter":2.8337,"duration":67},{"t":35175.0667,"before":[400.406,253.2764],"after":[395.8443,246.7965],"offset":7.9246,"stepBefore":4.8364,"stepAfter":6.2779,"duration":67},{"t":35183.4,"before":[400.406,253.2764],"after":[397.1917,248.7106],"offset":5.5838,"stepBefore":0,"stepAfter":2.3407,"duration":67},{"t":35191.7333,"before":[400.406,253.2764],"after":[398.3718,250.3869],"offset":3.5338,"stepBefore":0,"stepAfter":2.0501,"duration":67},{"t":35200.0667,"before":[400.406,253.2764],"after":[399.3563,251.7853],"offset":1.8236,"stepBefore":0,"stepAfter":1.7102,"duration":67},{"t":35208.4,"before":[400.406,253.2764],"after":[400.0937,252.8328],"offset":0.5426,"stepBefore":0,"stepAfter":1.281,"duration":67},{"t":35216.7333,"before":[400.406,253.2764],"after":[400.406,253.2764],"offset":0,"stepBefore":0,"stepAfter":0.5426,"duration":0},{"t":35225.0667,"before":[406.7244,257.5008],"after":[406.7244,257.5008],"offset":0,"stepBefore":7.6005,"stepAfter":7.6005,"duration":0},{"t":35233.4,"before":[406.7244,257.5008],"after":[406.7244,257.5008],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35241.7333,"before":[406.7244,257.5008],"after":[406.7244,257.5008],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35250.0667,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":7.1433,"stepAfter":7.1433,"duration":0},{"t":35258.4,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35266.7333,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35275.0667,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35283.4,"before":[403.9152,211.5516],"after":[410.1127,246.9186],"offset":35.9059,"stepBefore":50.6801,"stepAfter":14.7742,"duration":102},{"t":35291.7333,"before":[403.9152,211.5516],"after":[409.3408,242.5136],"offset":31.4338,"stepBefore":0,"stepAfter":4.4721,"duration":102},{"t":35300.0667,"before":[403.9152,211.5516],"after":[408.6039,238.3084],"offset":27.1645,"stepBefore":0,"stepAfter":4.2693,"duration":102},{"t":35308.4,"before":[400.5434,200.9161],"after":[404.532,223.6775],"offset":23.1082,"stepBefore":11.1572,"stepAfter":15.187,"duration":102},{"t":35316.7333,"before":[400.5434,200.9161],"after":[403.8706,219.9035],"offset":19.2766,"stepBefore":0,"stepAfter":3.8315,"duration":102},{"t":35325.0667,"before":[400.5434,200.9161],"after":[403.2505,216.3647],"offset":15.684,"stepBefore":0,"stepAfter":3.5927,"duration":102},{"t":35333.4,"before":[400.5434,200.9161],"after":[402.6746,213.0781],"offset":12.3472,"stepBefore":0,"stepAfter":3.3367,"duration":102},{"t":35341.7333,"before":[400.5434,200.9161],"after":[402.1465,210.0646],"offset":9.2878,"stepBefore":0,"stepAfter":3.0594,"duration":102},{"t":35350.0667,"before":[398.5261,187.5163],"after":[399.6538,193.9519],"offset":6.5336,"stepBefore":13.5508,"stepAfter":16.3044,"duration":102},{"t":35358.4,"before":[398.5261,187.5163],"after":[399.2378,191.5776],"offset":4.1232,"stepBefore":0,"stepAfter":2.4104,"duration":102},{"t":35366.7333,"before":[398.5261,187.5163],"after":[398.8912,189.5996],"offset":2.115,"stepBefore":0,"stepAfter":2.0081,"duration":102},{"t":35375.0667,"before":[398.5261,187.5163],"after":[398.6325,188.1233],"offset":0.6162,"stepBefore":0,"stepAfter":1.4989,"duration":102},{"t":35383.4,"before":[396.6943,175.3485],"after":[396.6943,175.3485],"offset":0,"stepBefore":12.3049,"stepAfter":12.9209,"duration":0},{"t":35391.7333,"before":[396.6943,175.3485],"after":[396.6943,175.3485],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35400.0667,"before":[396.6943,175.3485],"after":[396.6943,175.3485],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35408.4,"before":[396.6943,175.3485],"after":[396.6943,175.3485],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35416.7333,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":9.992,"stepAfter":9.992,"duration":0},{"t":35425.0667,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35433.4,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35441.7333,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35450.0667,"before":[350.9821,139.7135],"after":[380.1004,156.6706],"offset":33.6959,"stepBefore":51.1773,"stepAfter":17.4813,"duration":97},{"t":35458.4,"before":[350.9821,139.7135],"after":[376.1051,154.3439],"offset":29.0726,"stepBefore":0,"stepAfter":4.6234,"duration":97},{"t":35466.7333,"before":[350.9821,139.7135],"after":[372.3114,152.1347],"offset":24.6824,"stepBefore":0,"stepAfter":4.3901,"duration":97},{"t":35475.0667,"before":[350.9821,139.7135],"after":[368.7306,150.0493],"offset":20.5386,"stepBefore":0,"stepAfter":4.1438,"duration":97},{"t":35483.4,"before":[343.7012,139.9847],"after":[358.0952,148.3671],"offset":16.6568,"stepBefore":7.286,"stepAfter":10.7676,"duration":97},{"t":35491.7333,"before":[343.7012,139.9847],"after":[354.9836,146.5551],"offset":13.0561,"stepBefore":0,"stepAfter":3.6008,"duration":97},{"t":35500.0667,"before":[343.7012,139.9847],"after":[352.1355,144.8965],"offset":9.7603,"stepBefore":0,"stepAfter":3.2958,"duration":97},{"t":35508.4,"before":[343.7012,139.9847],"after":[349.5781,143.4072],"offset":6.8008,"stepBefore":0,"stepAfter":2.9595,"duration":97},{"t":35516.7333,"before":[343.7012,139.9847],"after":[347.3492,142.1091],"offset":4.2215,"stepBefore":0,"stepAfter":2.5794,"duration":97},{"t":35525.0667,"before":[343.7012,139.9847],"after":[345.5069,141.0363],"offset":2.0896,"stepBefore":0,"stepAfter":2.1319,"duration":97},{"t":35533.4,"before":[343.7012,139.9847],"after":[344.1613,140.2527],"offset":0.5324,"stepBefore":0,"stepAfter":1.5572,"duration":97},{"t":35541.7333,"before":[343.7012,139.9847],"after":[343.7012,139.9847],"offset":0,"stepBefore":0,"stepAfter":0.5324,"duration":0},{"t":35550.0667,"before":[335.5556,138.6134],"after":[335.5556,138.6134],"offset":0,"stepBefore":8.2603,"stepAfter":8.2603,"duration":0},{"t":35558.4,"before":[334.5282,138.5197],"after":[334.5282,138.5197],"offset":0,"stepBefore":1.0316,"stepAfter":1.0316,"duration":0},{"t":35566.7333,"before":[334.5282,138.5197],"after":[334.5282,138.5197],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35575.0667,"before":[324.4566,134.4163],"after":[324.4566,134.4163],"offset":0,"stepBefore":10.8754,"stepAfter":10.8754,"duration":0},{"t":35583.4,"before":[322.5535,133.8458],"after":[322.5535,133.8458],"offset":0,"stepBefore":1.9868,"stepAfter":1.9868,"duration":0},{"t":35591.7333,"before":[322.5535,133.8458],"after":[322.5535,133.8458],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35600.0667,"before":[322.5535,133.8458],"after":[322.5535,133.8458],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35608.4,"before":[316.714,134.3896],"after":[316.714,134.3896],"offset":0,"stepBefore":5.8648,"stepAfter":5.8648,"duration":0},{"t":35616.7333,"before":[315.0023,134.1031],"after":[315.0023,134.1031],"offset":0,"stepBefore":1.7356,"stepAfter":1.7356,"duration":0},{"t":35625.0667,"before":[315.0023,134.1031],"after":[315.0023,134.1031],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35633.4,"before":[315.0023,134.1031],"after":[315.0023,134.1031],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35641.7333,"before":[316.8033,138.9558],"after":[316.8033,138.9558],"offset":0,"stepBefore":5.1762,"stepAfter":5.1762,"duration":0},{"t":35650.0667,"before":[316.2835,139.275],"after":[316.2835,139.275],"offset":0,"stepBefore":0.61,"stepAfter":0.61,"duration":0},{"t":35658.4,"before":[316.2835,139.275],"after":[316.2835,139.275],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35666.7333,"before":[316.2835,139.275],"after":[316.2835,139.275],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35675.0667,"before":[317.7305,145.3588],"after":[317.7305,145.3588],"offset":0,"stepBefore":6.2535,"stepAfter":6.2535,"duration":0},{"t":35683.4,"before":[317.7305,145.3588],"after":[317.7305,145.3588],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":35691.7333,"before":[317.5452,146.17],"after":[317.5452,146.17],"offset":0,"stepBefore":0.8321,"stepAfter":0.8321,"duration":0}],"original":[{"t":34747.3,"before":[367.8619,140.2876],"after":[367.8619,140.2876],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34755.3,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0.9163,"stepAfter":0.9163,"duration":0},{"t":34788.8,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34790.1,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34823.5,"before":[366.9473,140.2322],"after":[366.9473,140.2322],"offset":0,"stepBefore":0,"stepAfter":0,"duration":0},{"t":34851.5,"before":[409.3069,170.9614],"after":[377.5372,147.9145],"offset":39.2489,"stepBefore":52.3319,"stepAfter":13.083,"duration":105,"markerBefore":2.1618,"markerAfter":40.1257},{"t":34884.3,"before":[409.3069,170.9614],"after":[391.192,157.8202],"offset":22.3794,"stepBefore":0,"stepAfter":16.8695,"duration":105},{"t":34911.4,"before":[409.3069,170.9614],"after":[400.3637,164.4737],"offset":11.0486,"stepBefore":0,"stepAfter":11.3308,"duration":105},{"t":34941.8,"before":[409.3069,170.9614],"after":[407.6427,169.7541],"offset":2.056,"stepBefore":0,"stepAfter":8.9926,"duration":105},{"t":34976.7,"before":[409.3069,170.9614],"after":[409.3069,170.9614],"offset":0,"stepBefore":0,"stepAfter":2.056,"duration":0},{"t":34982.1,"before":[369.525,195.7305],"after":[399.3614,177.1537],"offset":35.147,"stepBefore":46.8626,"stepAfter":11.7157,"duration":97,"markerBefore":1.0216,"markerAfter":34.1421},{"t":35018,"before":[369.525,195.7305],"after":[384.441,186.4435],"offset":17.5708,"stepBefore":0,"stepAfter":17.5761,"duration":97},{"t":35024.7,"before":[369.525,195.7305],"after":[382.0561,187.9284],"offset":14.7614,"stepBefore":0,"stepAfter":2.8094,"duration":97},{"t":35043.9,"before":[369.525,195.7305],"after":[376.0474,191.6695],"offset":7.6832,"stepBefore":0,"stepAfter":7.0782,"duration":97},{"t":35078.9,"before":[379.7758,227.2793],"after":[376.9795,200.572],"offset":26.8534,"stepBefore":33.1724,"stepAfter":8.9511,"duration":83,"markerBefore":1.3255,"markerAfter":26.469},{"t":35115.9,"before":[379.7758,227.2793],"after":[378.6221,216.2601],"offset":11.0795,"stepBefore":0,"stepAfter":15.7739,"duration":83},{"t":35121.6,"before":[383.2801,238.0642],"after":[382.334,229.0283],"offset":9.0853,"stepBefore":11.3398,"stepAfter":13.2967,"duration":83},{"t":35148.1,"before":[395.7036,254.4067],"after":[385.6764,235.3729],"offset":21.5135,"stepBefore":20.5285,"stepAfter":7.1712,"duration":74,"markerBefore":1.8024,"markerAfter":20.4813},{"t":35173.6,"before":[400.406,253.2764],"after":[395.0856,243.1772],"offset":11.415,"stepBefore":4.8364,"stepAfter":12.2246,"duration":74,"markerBefore":0.8009,"markerAfter":11.1947},{"t":35220.4,"before":[406.7244,257.5008],"after":[406.6895,257.4345],"offset":0.0749,"stepBefore":7.6005,"stepAfter":18.3827,"duration":74},{"t":35245.4,"before":[412.6628,261.4711],"after":[412.6628,261.4711],"offset":0,"stepBefore":7.1433,"stepAfter":7.2093,"duration":0},{"t":35279.6,"before":[403.9152,211.5516],"after":[410.4759,248.9912],"offset":38.0101,"stepBefore":50.6801,"stepAfter":12.67,"duration":102,"markerBefore":1.4097,"markerAfter":37.2589},{"t":35304.6,"before":[400.5434,200.9161],"after":[404.8465,225.4727],"offset":24.9307,"stepBefore":11.1572,"stepAfter":24.1829,"duration":102,"markerBefore":1.5137,"markerAfter":25.2013},{"t":35349.3,"before":[398.5261,187.5163],"after":[399.6952,194.188],"offset":6.7733,"stepBefore":13.5508,"stepAfter":31.706,"duration":102},{"t":35377.3,"before":[396.6943,175.3485],"after":[396.7511,175.6726],"offset":0.329,"stepBefore":12.3049,"stepAfter":18.748,"duration":102},{"t":35413.2,"before":[395.2068,165.4679],"after":[395.2068,165.4679],"offset":0,"stepBefore":9.992,"stepAfter":10.3209,"duration":0},{"t":35442,"before":[350.9821,139.7135],"after":[384.1507,159.0293],"offset":38.3829,"stepBefore":51.1773,"stepAfter":12.7943,"duration":97,"markerBefore":0.8178,"markerAfter":37.7204},{"t":35479.6,"before":[343.7012,139.9847],"after":[359.5958,149.241],"offset":18.3933,"stepBefore":7.286,"stepAfter":26.434,"duration":97,"markerBefore":0.8968,"markerAfter":18.521},{"t":35525.8,"before":[343.7012,139.9847],"after":[345.3663,140.9544],"offset":1.9268,"stepBefore":0,"stepAfter":16.4665,"duration":97},{"t":35543.6,"before":[335.5556,138.6134],"after":[335.5556,138.6134],"offset":0,"stepBefore":8.2603,"stepAfter":10.0861,"duration":0,"markerBefore":2.8008,"markerAfter":2.8008},{"t":35552.9,"before":[334.5282,138.5197],"after":[334.5282,138.5197],"offset":0,"stepBefore":1.0316,"stepAfter":1.0316,"duration":0},{"t":35569.7,"before":[324.4566,134.4163],"after":[324.4566,134.4163],"offset":0,"stepBefore":10.8754,"stepAfter":10.8754,"duration":0,"markerBefore":2.4304,"markerAfter":2.4304},{"t":35580.5,"before":[322.5535,133.8458],"after":[322.5535,133.8458],"offset":0,"stepBefore":1.9868,"stepAfter":1.9868,"duration":0},{"t":35604.4,"before":[316.714,134.3896],"after":[316.714,134.3896],"offset":0,"stepBefore":5.8648,"stepAfter":5.8648,"duration":0,"markerBefore":3.3121,"markerAfter":3.3121},{"t":35615.5,"before":[315.0023,134.1031],"after":[315.0023,134.1031],"offset":0,"stepBefore":1.7356,"stepAfter":1.7356,"duration":0},{"t":35639.1,"before":[316.8033,138.9558],"after":[316.8033,138.9558],"offset":0,"stepBefore":5.1762,"stepAfter":5.1762,"duration":0,"markerBefore":3.5037,"markerAfter":3.5037},{"t":35650,"before":[316.2835,139.275],"after":[316.2835,139.275],"offset":0,"stepBefore":0.61,"stepAfter":0.61,"duration":0},{"t":35673.9,"before":[317.7305,145.3588],"after":[317.7305,145.3588],"offset":0,"stepBefore":6.2535,"stepAfter":6.2535,"duration":0,"markerBefore":5.6428,"markerAfter":5.6428},{"t":35684.6,"before":[317.5452,146.17],"after":[317.5452,146.17],"offset":0,"stepBefore":0.8321,"stepAfter":0.8321,"duration":0}]}};
+    const $ = (id) => document.getElementById(id);
+    const events = summary.originalSchedule.events,
+      origin = events[0].t;
+    const fmt = (v) => v.toFixed(1).replace('.', ',') + ' px';
+    const path = (list, color, width = 2.5, extra = '') =>
+      '<polyline points="' +
+      list.join(' ') +
+      '" fill="none" stroke="' +
+      color +
+      '" stroke-width="' +
+      width +
+      '" stroke-linejoin="round" stroke-linecap="round" ' +
+      extra +
+      '/>';
+    const label = (x, y, s, anchor = 'middle') =>
+      '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '">' + s + '</text>';
+    const dot = (x, y, color, r = 4) =>
+      '<circle cx="' +
+      x +
+      '" cy="' +
+      y +
+      '" r="' +
+      r +
+      '" fill="' +
+      color +
+      '" stroke="var(--paper)" stroke-width="1.5"/>';
+    const cols = ['var(--a)', 'var(--b)', 'var(--gap)'];
+    let data,
+      index = 0,
+      raf,
+      X,
+      Y,
+      pos;
+    function paint() {
+      const w = Math.max(300, $('plot').clientWidth),
+        h = 312;
+      $('plot').setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      X = (t) => 28 + ((w - 45) * (t - origin + 125)) / 970;
+      Y = (v, k) => (k === 2 ? 278 - v * 1.6 : 152 - 2.12 * v);
+      let grid = '',
+        curves = '';
+      for (const [k, levels] of [
+        [0, [0, 20, 40, 60]],
+        [2, [0, 20, 40]],
+      ]) {
+        for (const v of levels) {
+          const y = Y(v, k);
+          grid +=
+            path(
+              [
+                [26, y],
+                [w - 8, y],
+              ],
+              'var(--grid)',
+              1
+            ) + label(19, y + 4, v, 'end');
+        }
+      }
+      grid += label(0, 192, 'Расстояние между версиями, px', 'start');
+      for (const [i, e] of events.entries()) {
+        const x = X(e.t);
+        grid +=
+          label(x, 13, i + 1) +
+          path(
+            [
+              [x, 21],
+              [x, 152],
+            ],
+            'var(--grid)',
+            1.3,
+            'stroke-dasharray="3 4"'
+          ) +
+          path(
+            [
+              [x, 207],
+              [x, 278],
+            ],
+            'var(--grid)',
+            1.3,
+            'stroke-dasharray="3 4"'
+          );
+      }
+      for (let i = 0; i <= 800; i += 200) grid += label(X(origin + i), 302, i === 800 ? '800 мс' : i);
+      ['stepBefore', 'stepAfter', 'offset'].forEach((key, k) => {
+        curves += path(
+          data.map((p) => [X(p.t), Y(p[key], k)]),
+          cols[k],
+          2.2
+        );
+      });
+      $('plot').innerHTML = grid + curves + '<g id="cursor"></g>';
+      const all = data.flatMap((p) => [p.before, p.after]);
+      const mid = (i) => (Math.max(...all.map((a) => a[i])) + Math.min(...all.map((a) => a[i]))) / 2;
+      const cx = mid(0),
+        cy = mid(1),
+        scale = Math.min(
+          248 / Math.max(...all.map((a) => 2 * Math.abs(a[0] - cx))),
+          196 / Math.max(...all.map((a) => 2 * Math.abs(a[1] - cy)))
+        );
+      pos = ([x, y]) => [140 + (x - cx) * scale, 115 + (y - cy) * scale];
+      let trail = '';
+      for (let i = 0; i < 280; i += 16)
+        for (let j = 0; j < 230; j += 16)
+          trail += '<circle cx="' + (i + 4) + '" cy="' + (j + 4) + '" r="1.3" fill="var(--grid)"/>';
+      trail +=
+        path(
+          data.map((p) => pos(p.before)),
+          cols[0],
+          2,
+          'opacity=".58" stroke-dasharray="4 5"'
+        ) +
+        path(
+          data.map((p) => pos(p.after)),
+          cols[1],
+          2,
+          'opacity=".68"'
+        );
+      $('xy').innerHTML = trail + '<g id="pair"></g>';
+      show(index);
+    }
+    function show(i) {
+      index = i;
+      const p = data[i],
+        x = X(p.t);
+      $('seek').value = i;
+      $('time').textContent = Math.round(p.t - origin) + ' мс';
+      $('oldStep').textContent = 'До ' + fmt(p.stepBefore);
+      $('newStep').textContent = 'После ' + fmt(p.stepAfter);
+      $('dist').textContent = 'Разница ' + fmt(p.offset);
+      const a = pos(p.before),
+        b = pos(p.after);
+      $('pair').innerHTML = path([a, b], cols[2], 1.5) + dot(...a, cols[0], 9) + dot(...b, cols[1], 6);
+      $('cursor').innerHTML =
+        path(
+          [
+            [x, 21],
+            [x, 152],
+          ],
+          'var(--fg)',
+          1
+        ) +
+        path(
+          [
+            [x, 207],
+            [x, 278],
+          ],
+          'var(--fg)',
+          1
+        ) +
+        [p.stepBefore, p.stepAfter, p.offset].map((v, k) => dot(x, Y(v, k), cols[k])).join('');
+      const n = events.findLastIndex((e) => e.t <= p.t);
+      [...$('jump').children].forEach((b, j) => b.setAttribute('aria-pressed', j === n));
+      $('frame').textContent = n < 0 ? 'До возврата' : 'Кадр ' + events[n].frame;
+      $('detail').textContent =
+        n < 0
+          ? 'Метку ещё не удалось прочитать.'
+          : 'Между подтверждениями ' +
+            events[n].gapMs +
+            ' мс. ' +
+            (p.duration ? 'Длительность коррекции ' + p.duration + ' мс.' : 'Позиции совпадают.');
+    }
+    function stop() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      $('play').textContent = '▶ ¼×';
+    }
+    function choose(t) {
+      stop();
+      show(data.findIndex((p) => p.t >= t) === -1 ? data.length - 1 : data.findIndex((p) => p.t >= t));
+    }
+    function change() {
+      stop();
+      const t = data?.[index].t ?? origin,
+        mode = $('schedule').value;
+      data = traces[mode];
+      const peak = (k) => Math.max(...data.map((p) => p[k]));
+      const before = peak('stepBefore'),
+        after = peak('stepAfter');
+      $('old').textContent = fmt(before);
+      $('new').textContent = fmt(after);
+      $('diff').textContent = Math.round((1 - after / before) * 100) + ' %';
+      const display = summary.displays.find((d) => d.hz === Number(mode));
+      $('note').textContent = display
+        ? 'Показан один вариант синхронизации экрана. В 36 вариантах пик после коррекции составил от ' +
+          fmt(display.maxAfter[0]) +
+          ' до ' +
+          fmt(display.maxAfter[2]) +
+          '.'
+        : 'Ноль времени совпадает с первым возвратом. Расчёт использует исходные моменты отрисовки. В студии между ними могут появляться дополнительные кадры.';
+      $('seek').max = data.length - 1;
+      index = data.findIndex((p) => p.t >= t);
+      if (index < 0) index = data.length - 1;
+      paint();
+    }
+    $('schedule').onchange = change;
+    $('seek').oninput = (e) => {
+      stop();
+      show(+e.target.value);
+    };
+    $('plot').onpointermove = (e) => {
+      if (!raf) seek(e);
+    };
+    $('plot').onpointerdown = seek;
+    function seek(e) {
+      const rect = $('plot').getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      stop();
+      show(data.reduce((i, p, j) => (Math.abs(X(p.t) - x) < Math.abs(X(data[i].t) - x) ? j : i), 0));
+    }
+    $('play').onclick = () => {
+      if (raf) return stop();
+      if (index === data.length - 1) show(0);
+      const start = performance.now(),
+        at = data[index].t;
+      function tick(now) {
+        const t = at + (now - start) / 4;
+        while (index + 1 < data.length && data[index + 1].t <= t) show(index + 1);
+        if (index === data.length - 1) stop();
+        else raf = requestAnimationFrame(tick);
+      }
+      $('play').textContent = 'Ⅱ Пауза';
+      raf = requestAnimationFrame(tick);
+    };
+    events.forEach((e, i) => {
+      const b = document.createElement('button');
+      b.textContent = i + 1;
+      b.onclick = () => choose(e.t);
+      $('jump').append(b);
+    });
+    change();
+    window.addEventListener('resize', paint);
+  </script>
+</html>

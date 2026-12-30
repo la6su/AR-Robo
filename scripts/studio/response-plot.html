@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скат на ZET · Отставание от метки</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fff;
+      --bg: #f4f6fb;
+      --fg: #191e35;
+      --muted: #545e78;
+      --grid: #dce1ef;
+      --video: #00796b;
+      --ray: #6239d7;
+      --tag: #966019;
+      --mask: #95a1bb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #191e31;
+        --bg: #101320;
+        --fg: #f6f7ff;
+        --muted: #b6bdd5;
+        --grid: #353d58;
+        --video: #5fe7cb;
+        --ray: #bca9ff;
+        --tag: #ffb768;
+        --mask: #9da4c0;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 970px;
+      margin: auto;
+      padding: clamp(12px, 4vw, 36px);
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    small,
+    p,
+    footer {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    small {
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      color: var(--ray);
+      font-weight: 750;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -0.04em;
+      margin: 4px 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+    p {
+      margin: 8px 0;
+    }
+    section,
+    button {
+      background: var(--paper);
+      border: 1px solid var(--grid);
+      border-radius: 16px;
+    }
+    section {
+      padding: clamp(12px, 3vw, 24px);
+      margin: 16px 0;
+    }
+    button {
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      padding: 9px 14px;
+    }
+    button:hover,
+    button[aria-pressed='true'] {
+      border-color: var(--ray);
+      color: var(--ray);
+    }
+    button[aria-pressed='true'] {
+      box-shadow: inset 0 0 0 1px var(--ray);
+    }
+    nav,
+    #legend,
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav button {
+      padding: 6px 11px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+    #groups,
+    #numbers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    b {
+      font-size: 23px;
+      display: block;
+    }
+    #numbers span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    #legend {
+      gap: 16px;
+      font-weight: 600;
+      margin: 12px 0 0;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      user-select: none;
+    }
+    text {
+      fill: var(--muted);
+      font: 12px system-ui;
+    }
+    input {
+      width: 100%;
+      accent-color: var(--ray);
+      margin: 0;
+    }
+    output {
+      display: block;
+      min-height: 28px;
+      text-align: center;
+    }
+    a {
+      color: var(--ray);
+    }
+    footer {
+      justify-content: space-between;
+    }
+    @media (max-width: 620px) {
+      #groups {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      #groups button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      b {
+        font-size: 17px;
+      }
+      #numbers {
+        gap: 6px;
+      }
+      #numbers span {
+        font-size: 12px;
+      }
+      #legend,
+      output {
+        font-size: 13px;
+      }
+      #legend {
+        gap: 10px;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button {
+        padding: 5px 8px;
+      }
+    }
+  </style>
+  <small>LUMO · ZET USB WEBCAM · 720P</small>
+  <h1>Сколько скат отстаёт от метки</h1>
+  <p id="meta"></p>
+  <div id="groups" role="group" aria-label="Условия"></div>
+  <nav id="trials" aria-label="Проходы"></nav>
+  <section>
+    <h2 id="title"></h2>
+    <p id="info"></p>
+    <div id="numbers"></div>
+    <div id="legend">
+      <span style="color: var(--tag)">┄ Источник</span
+      ><span style="color: var(--video)">━ Видео метки</span
+      ><span style="color: var(--ray)">━ Скат</span>
+    </div>
+    <svg id="plot" role="img" aria-label="Горизонтальные координаты за время прохода"></svg>
+    <input type="range" min="0" id="sample" aria-label="Кадр камеры" step="1" />
+    <output id="value"></output>
+    <p id="explain"></p>
+  </section>
+  <footer>
+    <span>Яндекс Браузер · Анализ в 800 × 450 px</span><a id="raw">Журнал ZET</a
+    ><a id="calc">Расчёт JSON</a>
+  </footer>
+  <script>
+    const data = /* REPORT */ null;
+    const el = (id) => document.getElementById(id);
+    const fmt = (x) => (Number.isFinite(x) ? x.toFixed(1).replace('.', ',') : '—');
+    const ms = (x) => (Number.isFinite(x) ? fmt(x) + ' мс' : '—');
+    const key = (e) => e.mask + '/' + e.lead;
+    const names = {
+      '0/0': 'Открытая метка',
+      '133/0': 'После перекрытия',
+      '133/83': 'Раннее перекрытие',
+    };
+    el('raw').href = data.raw;
+    el('calc').href = data.raw.slice(0, -5) + '-response.json';
+    el('meta').textContent =
+      'Проходов ' +
+      data.items.length +
+      ' · ' +
+      data.frames +
+      ' кадров · Без искусственной задержки. ' +
+      (data.groups.length === 1
+        ? 'На кнопке показана медиана отставания от видео при выходе из-за маски.'
+        : 'Выберите условия. На кнопках показаны медианы отставания от видео.');
+    let t;
+    function button(parent, label, selected, action) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.setAttribute('aria-pressed', selected);
+      btn.onclick = action;
+      parent.append(btn);
+      return btn;
+    }
+    function choose(next) {
+      t = next;
+      el('groups').replaceChildren();
+      el('trials').replaceChildren();
+      for (const g of data.groups) {
+        const btn = button(el('groups'), names[g.key], key(t) === g.key, () =>
+          select(data.items.find((e) => key(e) === g.key))
+        );
+        const b = document.createElement('b');
+        b.textContent = ms((g.revealLag || g.rayMinusVideo)?.median);
+        btn.append(b);
+      }
+      for (const e of data.items.filter((e) => key(e) === key(t)))
+        button(el('trials'), '№' + e.index, e === t, () => select(e));
+      el('title').textContent = 'Проход № ' + t.index + ' · ' + names[key(t)];
+      el('info').textContent = t.mask
+        ? 'Маска 133 мс' +
+          (t.lead ? ', на 83 мс раньше' : '') +
+          ' · От открытия до отрисовки по ID прошло ' +
+          ms(t.openToDraw)
+        : 'Кадров без ID в центральных 340 мс движения — ' + t.misses;
+      const cells = t.mask
+        ? [
+            ['Метка → скат в центре', t.ray],
+            ['Метка → видео в центре', t.video],
+            ['От видео в центре', t.rayMinusVideo],
+            ['От видео на выходе', t.revealLag],
+            ['До совмещения', t.stableAfterReveal],
+            ['До отрисовки по ID', t.openToDraw],
+          ]
+        : [
+            ['Видео', t.video],
+            ['Скат', t.ray],
+            ['Разница', t.rayMinusVideo],
+          ];
+      el('numbers').innerHTML = cells
+        .map(([label, value]) => '<div><span>' + label + '</span><b>' + ms(value) + '</b></div>')
+        .join('');
+      el('explain').textContent =
+        'По вертикали — положение по горизонтали в пикселях. Время отсчитывается от пересечения центра исходной меткой. ' +
+        (t.mask
+          ? 'Серый фон отмечает закрытие метки. Пунктир показывает положение первого кадра после открытия. До совмещения считаем время от пересечения этой линии видео до первого из трёх кадров с ошибкой до 5 px.'
+          : 'Пунктир проходит через центр. Разница показывает, на сколько позже скат пересёк эту линию по сравнению с меткой на видео.') +
+        ' Цветная полоса между вертикальными линиями показывает отставание.';
+      el('sample').max = t.positions.length - 1;
+      const at = t.mask ? t.revealVideo : t.video;
+      el('sample').value = Math.max(
+        0,
+        t.positions.findIndex((p) => p[0] >= at)
+      );
+      draw();
+    }
+    function select(e) {
+      history.replaceState(null, '', '#' + e.index);
+      choose(e);
+    }
+    function draw() {
+      const pts = t.positions,
+        p = pts[+el('sample').value],
+        svg = el('plot');
+      const w = svg.clientWidth,
+        h = w < 490 ? 235 : 295;
+      const x = (a) => 38 + ((w - 68) * (a + 240)) / 720;
+      const y = (a) => 18 + ((h - 53) * (data.mid + 100 - a)) / 200;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      let html = '';
+      function line(a, b, c, d, stroke = 'grid', dash = '') {
+        html +=
+          '<line x1="' +
+          a +
+          '" y1="' +
+          b +
+          '" x2="' +
+          c +
+          '" y2="' +
+          d +
+          '" stroke="var(--' +
+          stroke +
+          ')" stroke-dasharray="' +
+          dash +
+          '"/>';
+      }
+      function band(a, b, color) {
+        html +=
+          '<rect x="' +
+          x(Math.min(a, b)) +
+          '" y="18" width="' +
+          Math.abs(x(b) - x(a)) +
+          '" height="' +
+          (h - 53) +
+          '" fill="var(--' +
+          color +
+          ')" opacity=".14"/>';
+      }
+      const masked = pts.filter((q) => q[4]);
+      if (masked.length) band(masked[0][0] - 16.7, masked.at(-1)[0] + 16.7, 'mask');
+      const a = t.mask ? t.revealVideo : t.video,
+        b = t.mask ? t.revealRay : t.ray;
+      if (Number.isFinite(a) && Number.isFinite(b)) {
+        band(a, b, 'ray');
+        line(x(a), 18, x(a), h - 35, 'video', '3 3');
+        line(x(b), 18, x(b), h - 35, 'ray', '3 3');
+      }
+      for (let d = -80; d <= 80; d += 40) {
+        const v = Math.round(data.mid + d);
+        line(38, y(v), w - 30, y(v));
+        html += '<text x="1" y="' + (y(v) + 4) + '">' + v + '</text>';
+      }
+      for (let m = -240; m <= 480; m += w < 490 ? 240 : 120) {
+        line(x(m), 18, x(m), h - 35);
+        html += '<text x="' + x(m) + '" y="' + (h - 16) + '" text-anchor="middle">' + m + '</text>';
+      }
+      html += '<text x="1" y="12">px</text><text x="' + (w - 18) + '" y="' + (h - 2) + '">мс</text>';
+      const level = t.mask ? t.revealX : data.mid;
+      if (Number.isFinite(level)) line(38, y(level), w - 30, y(level), 'muted', '5 5');
+      line(x(p[0]), 18, x(p[0]), h - 35, 'muted');
+      for (const [i, c] of [
+        [1, 'tag'],
+        [2, 'video'],
+        [3, 'ray'],
+      ]) {
+        let path = '',
+          prev = null;
+        for (const q of pts) {
+          if (!Number.isFinite(q[i])) {
+            prev = null;
+            continue;
+          }
+          path += (prev == null || q[0] - prev > 80 ? 'M' : 'L') + x(q[0]) + ' ' + y(q[i]) + ' ';
+          prev = q[0];
+        }
+        html +=
+          '<path d="' +
+          path +
+          '" stroke="var(--' +
+          c +
+          ')" stroke-width="2.6" fill="none" stroke-dasharray="' +
+          (i === 1 ? '6 5' : 'none') +
+          '"/>';
+        if (Number.isFinite(p[i]))
+          html += '<circle cx="' + x(p[0]) + '" cy="' + y(p[i]) + '" fill="var(--' + c + ')" r="4"/>';
+      }
+      svg.innerHTML = html;
+      el('value').textContent = ms(p[0]) + ' · Видео ' + fmt(p[2]) + ' px · Скат ' + fmt(p[3]) + ' px';
+      svg.onpointerdown = (e) => {
+        const u = e.clientX - svg.getBoundingClientRect().left;
+        const nearest = pts.reduce((a, b) => (Math.abs(x(a[0]) - u) < Math.abs(x(b[0]) - u) ? a : b));
+        el('sample').value = pts.indexOf(nearest);
+        draw();
+      };
+    }
+    el('sample').oninput = draw;
+    window.onresize = draw;
+    choose(data.items.find((e) => e.index === Number(location.hash.slice(1))) || data.items[0]);
+  </script>
+</html>

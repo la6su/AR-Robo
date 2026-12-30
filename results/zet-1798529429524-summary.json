@@ -1,0 +1,864 @@
+{
+  "source": "results/zet-1798529429524.json",
+  "marks": [
+    {
+      "phase": "ready",
+      "afterFrame": 100,
+      "afterPts": 9865
+    },
+    {
+      "phase": "hand",
+      "afterFrame": 158,
+      "afterPts": 15744
+    },
+    {
+      "phase": "edge",
+      "afterFrame": 406,
+      "afterPts": 40555
+    }
+  ],
+  "method": "One ZET capture. Replayed both continuity branches, checked every state and alpha against live. Operator stage changes precede chat prompts. Cropping from projected partial pose, no ground truth. Fully bridged = baseline then experiment. Skipped input intervals over 150 ms break runs. No audio or recorded images.",
+  "total": {
+    "startMs": 0,
+    "endMs": 67458,
+    "frames": 675,
+    "inputHz": 9.991,
+    "attempts": 40,
+    "partialMs": {
+      "p50": 1.337,
+      "p95": 5.459
+    },
+    "trackerMs": {
+      "p50": 1.508,
+      "p95": 5.244
+    },
+    "rawHits": 299,
+    "extraObservations": 23,
+    "intervalsOver150ms": 3,
+    "baseline": {
+      "processed": 675,
+      "detected": 299,
+      "startupFrames": 18,
+      "firstDetectionMs": 1793,
+      "firstFrameId": 19,
+      "rawMs": 0,
+      "longestRawMs": 4085,
+      "holdMs": 0,
+      "longestHoldMs": 4285,
+      "interruptions": 29,
+      "losses": 21,
+      "recovered": 27,
+      "lastRecoveryMs": 99.633,
+      "predictedFrames": 26,
+      "fadingFrames": 35
+    },
+    "experiment": {
+      "processed": 675,
+      "detected": 299,
+      "startupFrames": 18,
+      "firstDetectionMs": 1793,
+      "firstFrameId": 19,
+      "rawMs": 0,
+      "longestRawMs": 4085,
+      "holdMs": 0,
+      "longestHoldMs": 5979,
+      "interruptions": 29,
+      "losses": 16,
+      "recovered": 27,
+      "lastRecoveryMs": 99.633,
+      "predictedFrames": 20,
+      "fadingFrames": 27,
+      "partialFrames": 23
+    }
+  },
+  "afterPreparation": {
+    "startMs": 15843,
+    "endMs": 67458,
+    "frames": 517,
+    "inputHz": 9.997,
+    "attempts": 30,
+    "partialMs": {
+      "p50": 1.085,
+      "p95": 4.205
+    },
+    "trackerMs": {
+      "p50": 1.562,
+      "p95": 5.141
+    },
+    "rawHits": 188,
+    "extraObservations": 15,
+    "intervalsOver150ms": 2,
+    "baseline": {
+      "processed": 517,
+      "detected": 188,
+      "startupFrames": 0,
+      "firstDetectionMs": 0,
+      "firstFrameId": 159,
+      "rawMs": 0,
+      "longestRawMs": 2889,
+      "holdMs": 0,
+      "longestHoldMs": 4285,
+      "interruptions": 20,
+      "losses": 14,
+      "recovered": 19,
+      "lastRecoveryMs": 99.633,
+      "predictedFrames": 18,
+      "fadingFrames": 27
+    },
+    "experiment": {
+      "processed": 517,
+      "detected": 188,
+      "startupFrames": 0,
+      "firstDetectionMs": 0,
+      "firstFrameId": 159,
+      "rawMs": 0,
+      "longestRawMs": 2889,
+      "holdMs": 0,
+      "longestHoldMs": 5979,
+      "interruptions": 20,
+      "losses": 12,
+      "recovered": 19,
+      "lastRecoveryMs": 99.633,
+      "predictedFrames": 16,
+      "fadingFrames": 23,
+      "partialFrames": 15
+    }
+  },
+  "phases": {
+    "ready": {
+      "startMs": 0,
+      "endMs": 15744,
+      "frames": 158,
+      "inputHz": 9.972,
+      "attempts": 10,
+      "partialMs": {
+        "p50": 2.261,
+        "p95": 9.975
+      },
+      "trackerMs": {
+        "p50": 1.384,
+        "p95": 5.826
+      },
+      "rawHits": 111,
+      "extraObservations": 8,
+      "intervalsOver150ms": 1,
+      "baseline": {
+        "processed": 158,
+        "detected": 111,
+        "startupFrames": 18,
+        "firstDetectionMs": 1793,
+        "firstFrameId": 19,
+        "rawMs": 200,
+        "longestRawMs": 4085,
+        "holdMs": 200,
+        "longestHoldMs": 4185,
+        "interruptions": 9,
+        "losses": 7,
+        "recovered": 8,
+        "lastRecoveryMs": 199,
+        "predictedFrames": 8,
+        "fadingFrames": 8
+      },
+      "experiment": {
+        "processed": 158,
+        "detected": 111,
+        "startupFrames": 18,
+        "firstDetectionMs": 1793,
+        "firstFrameId": 19,
+        "rawMs": 200,
+        "longestRawMs": 4085,
+        "holdMs": 4584,
+        "longestHoldMs": 4683,
+        "interruptions": 9,
+        "losses": 4,
+        "recovered": 8,
+        "lastRecoveryMs": 199,
+        "predictedFrames": 4,
+        "fadingFrames": 4,
+        "partialFrames": 8
+      }
+    },
+    "hand": {
+      "startMs": 15843,
+      "endMs": 40555,
+      "frames": 248,
+      "inputHz": 9.995,
+      "attempts": 7,
+      "partialMs": {
+        "p50": 1.454,
+        "p95": 5.459
+      },
+      "trackerMs": {
+        "p50": 1.565,
+        "p95": 5.039
+      },
+      "rawHits": 74,
+      "extraObservations": 1,
+      "intervalsOver150ms": 1,
+      "baseline": {
+        "processed": 248,
+        "detected": 74,
+        "startupFrames": 0,
+        "firstDetectionMs": 0,
+        "firstFrameId": 159,
+        "rawMs": 0,
+        "longestRawMs": 2889,
+        "holdMs": 0,
+        "longestHoldMs": 2989,
+        "interruptions": 8,
+        "losses": 7,
+        "recovered": 8,
+        "lastRecoveryMs": 1395,
+        "predictedFrames": 7,
+        "fadingFrames": 13
+      },
+      "experiment": {
+        "processed": 248,
+        "detected": 74,
+        "startupFrames": 0,
+        "firstDetectionMs": 0,
+        "firstFrameId": 159,
+        "rawMs": 0,
+        "longestRawMs": 2889,
+        "holdMs": 0,
+        "longestHoldMs": 2989,
+        "interruptions": 8,
+        "losses": 7,
+        "recovered": 8,
+        "lastRecoveryMs": 1395,
+        "predictedFrames": 7,
+        "fadingFrames": 13,
+        "partialFrames": 1
+      }
+    },
+    "edge": {
+      "startMs": 40654,
+      "endMs": 67458,
+      "frames": 269,
+      "inputHz": 9.999,
+      "attempts": 23,
+      "partialMs": {
+        "p50": 1.084,
+        "p95": 1.757
+      },
+      "trackerMs": {
+        "p50": 1.554,
+        "p95": 5.169
+      },
+      "rawHits": 114,
+      "extraObservations": 14,
+      "intervalsOver150ms": 1,
+      "baseline": {
+        "processed": 269,
+        "detected": 114,
+        "startupFrames": 1,
+        "firstDetectionMs": 100,
+        "firstFrameId": 408,
+        "rawMs": 0,
+        "longestRawMs": 2690,
+        "holdMs": 0,
+        "longestHoldMs": 4285,
+        "interruptions": 11,
+        "losses": 7,
+        "recovered": 10,
+        "lastRecoveryMs": 99.633,
+        "predictedFrames": 10,
+        "fadingFrames": 14
+      },
+      "experiment": {
+        "processed": 269,
+        "detected": 114,
+        "startupFrames": 1,
+        "firstDetectionMs": 100,
+        "firstFrameId": 408,
+        "rawMs": 0,
+        "longestRawMs": 2690,
+        "holdMs": 0,
+        "longestHoldMs": 5979,
+        "interruptions": 11,
+        "losses": 5,
+        "recovered": 10,
+        "lastRecoveryMs": 99.633,
+        "predictedFrames": 8,
+        "fadingFrames": 10,
+        "partialFrames": 14
+      }
+    }
+  },
+  "events": [
+    {
+      "phase": "ready",
+      "startMs": 1893,
+      "returnMs": 2092,
+      "fromFirstMissMs": 199,
+      "misses": 2,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "ready",
+      "startMs": 2590.633,
+      "returnMs": 2690,
+      "fromFirstMissMs": 99.367,
+      "misses": 1,
+      "partial": [
+        {
+          "pts": 2590.633,
+          "edges": [],
+          "pct": 0,
+          "support": 33,
+          "residualPx": 0.988
+        }
+      ],
+      "peakOffscreenPercent": 0,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "ready",
+      "startMs": 3089,
+      "returnMs": 3288,
+      "fromFirstMissMs": 199,
+      "misses": 2,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "ready",
+      "startMs": 3487,
+      "returnMs": 3686.633,
+      "fromFirstMissMs": 199.633,
+      "misses": 2,
+      "partial": [
+        {
+          "pts": 3487,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 9.078,
+          "support": 55,
+          "residualPx": 0.711
+        },
+        {
+          "pts": 3587,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 7.718,
+          "support": 60,
+          "residualPx": 0.685
+        }
+      ],
+      "peakOffscreenPercent": 9.078,
+      "fullyBridged": [
+        false,
+        true
+      ]
+    },
+    {
+      "phase": "ready",
+      "startMs": 5580,
+      "returnMs": 5680,
+      "fromFirstMissMs": 100,
+      "misses": 1,
+      "partial": [
+        {
+          "pts": 5580,
+          "edges": [
+            "top"
+          ],
+          "pct": 4.7,
+          "support": 61,
+          "residualPx": 0.865
+        }
+      ],
+      "peakOffscreenPercent": 4.7,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "ready",
+      "startMs": 7374,
+      "returnMs": 7672,
+      "fromFirstMissMs": 298,
+      "misses": 3,
+      "partial": [
+        {
+          "pts": 7374,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 5.912,
+          "support": 63,
+          "residualPx": 0.625
+        },
+        {
+          "pts": 7473,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 4.184,
+          "support": 63,
+          "residualPx": 0.571
+        },
+        {
+          "pts": 7573,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 4.587,
+          "support": 62,
+          "residualPx": 0.682
+        }
+      ],
+      "peakOffscreenPercent": 5.912,
+      "fullyBridged": [
+        false,
+        true
+      ]
+    },
+    {
+      "phase": "ready",
+      "startMs": 7971,
+      "returnMs": 9566,
+      "fromFirstMissMs": 1595,
+      "misses": 16,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "ready",
+      "startMs": 15345,
+      "returnMs": 15544,
+      "fromFirstMissMs": 199,
+      "misses": 2,
+      "partial": [
+        {
+          "pts": 15345,
+          "edges": [],
+          "pct": 0,
+          "support": 42,
+          "residualPx": 1.011
+        }
+      ],
+      "peakOffscreenPercent": 0,
+      "fullyBridged": [
+        false,
+        true
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 17139,
+      "returnMs": 22918,
+      "fromFirstMissMs": 5779,
+      "misses": 58,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 23615,
+      "returnMs": 25010,
+      "fromFirstMissMs": 1395,
+      "misses": 14,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 25110,
+      "returnMs": 25309,
+      "fromFirstMissMs": 199,
+      "misses": 2,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 25409,
+      "returnMs": 25509,
+      "fromFirstMissMs": 100,
+      "misses": 1,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 25907,
+      "returnMs": 26904,
+      "fromFirstMissMs": 997,
+      "misses": 10,
+      "partial": [
+        {
+          "pts": 25907,
+          "edges": [],
+          "pct": 0,
+          "support": 60,
+          "residualPx": 0.649
+        }
+      ],
+      "peakOffscreenPercent": 0,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 29893,
+      "returnMs": 31886,
+      "fromFirstMissMs": 1993,
+      "misses": 20,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 32085,
+      "returnMs": 37565,
+      "fromFirstMissMs": 5480,
+      "misses": 55,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "hand",
+      "startMs": 39160,
+      "returnMs": 40555,
+      "fromFirstMissMs": 1395,
+      "misses": 14,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 40654,
+      "returnMs": 40754,
+      "fromFirstMissMs": 100,
+      "misses": 1,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 41153,
+      "returnMs": 41252,
+      "fromFirstMissMs": 99,
+      "misses": 1,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 41551,
+      "returnMs": 44242,
+      "fromFirstMissMs": 2691,
+      "misses": 27,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 44441,
+      "returnMs": 44540,
+      "fromFirstMissMs": 99,
+      "misses": 1,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 45238,
+      "returnMs": 45537,
+      "fromFirstMissMs": 299,
+      "misses": 3,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 46932,
+      "returnMs": 47032,
+      "fromFirstMissMs": 100,
+      "misses": 1,
+      "partial": [
+        {
+          "pts": 46932,
+          "edges": [],
+          "pct": 0,
+          "support": 44,
+          "residualPx": 0.959
+        }
+      ],
+      "peakOffscreenPercent": 0,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 49822,
+      "returnMs": 51017,
+      "fromFirstMissMs": 1195,
+      "misses": 12,
+      "partial": [
+        {
+          "pts": 49822,
+          "edges": [
+            "right"
+          ],
+          "pct": 28.127,
+          "support": 47,
+          "residualPx": 1.057
+        }
+      ],
+      "peakOffscreenPercent": 28.127,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 53409,
+      "returnMs": 54006.633,
+      "fromFirstMissMs": 597.633,
+      "misses": 6,
+      "partial": [
+        {
+          "pts": 53409,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 25.679,
+          "support": 42,
+          "residualPx": 0.688
+        },
+        {
+          "pts": 53508,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 34.277,
+          "support": 47,
+          "residualPx": 0.398
+        },
+        {
+          "pts": 53608,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 30.831,
+          "support": 53,
+          "residualPx": 0.435
+        },
+        {
+          "pts": 53708,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 33.54,
+          "support": 48,
+          "residualPx": 0.429
+        },
+        {
+          "pts": 53807,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 32.086,
+          "support": 51,
+          "residualPx": 0.374
+        },
+        {
+          "pts": 53907,
+          "edges": [
+            "bottom"
+          ],
+          "pct": 23.322,
+          "support": 55,
+          "residualPx": 0.449
+        }
+      ],
+      "peakOffscreenPercent": 34.277,
+      "fullyBridged": [
+        false,
+        true
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 55800,
+      "returnMs": 56099,
+      "fromFirstMissMs": 299,
+      "misses": 3,
+      "partial": [
+        {
+          "pts": 55800,
+          "edges": [
+            "left"
+          ],
+          "pct": 14.883,
+          "support": 52,
+          "residualPx": 1.027
+        },
+        {
+          "pts": 55900,
+          "edges": [
+            "left"
+          ],
+          "pct": 19.065,
+          "support": 54,
+          "residualPx": 0.879
+        }
+      ],
+      "peakOffscreenPercent": 19.065,
+      "fullyBridged": [
+        false,
+        true
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 56597,
+      "returnMs": 65964,
+      "fromFirstMissMs": 9367,
+      "misses": 94,
+      "partial": [
+        {
+          "pts": 56597,
+          "edges": [
+            "top"
+          ],
+          "pct": 19.763,
+          "support": 52,
+          "residualPx": 1.046
+        },
+        {
+          "pts": 56697,
+          "edges": [
+            "top"
+          ],
+          "pct": 39.711,
+          "support": 37,
+          "residualPx": 0.983
+        },
+        {
+          "pts": 56797,
+          "edges": [
+            "top"
+          ],
+          "pct": 49.328,
+          "support": 32,
+          "residualPx": 0.87
+        },
+        {
+          "pts": 56896,
+          "edges": [
+            "top"
+          ],
+          "pct": 55.836,
+          "support": 29,
+          "residualPx": 0.679
+        }
+      ],
+      "peakOffscreenPercent": 55.836,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 66163,
+      "returnMs": 66262.633,
+      "fromFirstMissMs": 99.633,
+      "misses": 1,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "edge",
+      "startMs": 67060,
+      "returnMs": null,
+      "fromFirstMissMs": null,
+      "misses": 5,
+      "partial": [],
+      "peakOffscreenPercent": null,
+      "fullyBridged": [
+        false,
+        false
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "source": "Synthetic grayscale pixels, adaptive AprilTag WASM, simulated timestamps, no camera or render.",
+  "width": 640,
+  "height": 480,
+  "fps": 30,
+  "marker_m": 0.08,
+  "motion": {
+    "exposure_s": "1/120",
+    "samples": 5,
+    "runs": [
+      {
+        "frames": 40,
+        "peak_px_s": 1038.25192,
+        "raw_hits": 40,
+        "visible_outputs": 40,
+        "states": {
+          "tracking": 40
+        },
+        "roi_retries": 0,
+        "raw_center_p95_px": 0.61308,
+        "output_on_hits_p95_px": 0.61308,
+        "output_all_visible_p95_px": 0.61308,
+        "without_hit_shown": 0,
+        "without_hit_p95_px": null,
+        "without_hit_max_px": null
+      },
+      {
+        "frames": 40,
+        "peak_px_s": 1723.65151,
+        "raw_hits": 39,
+        "visible_outputs": 40,
+        "states": {
+          "tracking": 39,
+          "predicted": 1
+        },
+        "roi_retries": 1,
+        "raw_center_p95_px": 1.00782,
+        "output_on_hits_p95_px": 1.00782,
+        "output_all_visible_p95_px": 1.00782,
+        "without_hit_shown": 1,
+        "without_hit_p95_px": 26.46406,
+        "without_hit_max_px": 26.46406
+      },
+      {
+        "frames": 40,
+        "peak_px_s": 2392.15588,
+        "raw_hits": 26,
+        "visible_outputs": 35,
+        "states": {
+          "searching": 1,
+          "tracking": 26,
+          "predicted": 5,
+          "fading": 4,
+          "lost": 4
+        },
+        "roi_retries": 11,
+        "raw_center_p95_px": 2.68561,
+        "output_on_hits_p95_px": 2.68561,
+        "output_all_visible_p95_px": 135.47833,
+        "without_hit_shown": 9,
+        "without_hit_p95_px": 135.90264,
+        "without_hit_max_px": 135.90264
+      }
+    ]
+  },
+  "short_hand": {
+    "frames": 40,
+    "peak_px_s": 169.64979,
+    "raw_hits": 36,
+    "visible_outputs": 40,
+    "states": {
+      "tracking": 36,
+      "predicted": 4
+    },
+    "roi_retries": 1,
+    "raw_center_p95_px": 0.07114,
+    "output_on_hits_p95_px": 0.61027,
+    "output_all_visible_p95_px": 0.73833,
+    "without_hit_shown": 4,
+    "without_hit_p95_px": 2.72062,
+    "without_hit_max_px": 2.72062,
+    "mask_frames": 4,
+    "exactly_half_frames": 0,
+    "masked_raw_hits": 0,
+    "masked_outputs": 4,
+    "masked_min_alpha": 1,
+    "first_hidden_frame_offset": null,
+    "extra_frames_to_decode": 0,
+    "return_raw_error_px": 0.05012,
+    "return_center_error_px": 0.05012
+  },
+  "long_hand": {
+    "frames": 72,
+    "peak_px_s": 169.64979,
+    "raw_hits": 36,
+    "visible_outputs": 46,
+    "states": {
+      "tracking": 36,
+      "predicted": 4,
+      "fading": 6,
+      "lost": 26
+    },
+    "roi_retries": 1,
+    "raw_center_p95_px": 0.05639,
+    "output_on_hits_p95_px": 0.12732,
+    "output_all_visible_p95_px": 14.3643,
+    "without_hit_shown": 10,
+    "without_hit_p95_px": 20.24611,
+    "without_hit_max_px": 20.24611,
+    "mask_frames": 36,
+    "exactly_half_frames": 0,
+    "masked_raw_hits": 0,
+    "masked_outputs": 10,
+    "masked_min_alpha": 0,
+    "first_hidden_frame_offset": 10,
+    "extra_frames_to_decode": 0,
+    "return_raw_error_px": 0.0265,
+    "return_center_error_px": 0.0265
+  },
+  "right_edge": {
+    "frames": 40,
+    "peak_px_s": 720,
+    "raw_hits": 33,
+    "visible_outputs": 40,
+    "states": {
+      "tracking": 33,
+      "predicted": 4,
+      "fading": 3
+    },
+    "roi_retries": 1,
+    "raw_center_p95_px": 0,
+    "output_on_hits_p95_px": 0,
+    "output_all_visible_p95_px": 6.72,
+    "without_hit_shown": 7,
+    "without_hit_p95_px": 17.28,
+    "without_hit_max_px": 17.28,
+    "mask_frames": 6,
+    "exactly_half_frames": 4,
+    "masked_raw_hits": 0,
+    "masked_outputs": 6,
+    "masked_min_alpha": 0.62384,
+    "first_hidden_frame_offset": null,
+    "extra_frames_to_decode": 0,
+    "return_raw_error_px": 2.58271,
+    "return_center_error_px": 2.58271
+  },
+  "stationary": {
+    "frames": 300,
+    "seconds": 10,
+    "noise": "uniform integer -16..15 plus sinusoidal exposure ±8",
+    "metric": "RMS spread about sample mean, SO(3) angle about mean quaternion. Tip is 80 mm above the tag.",
+    "raw": {
+      "center_px": 0.01848,
+      "position_mm": 0.14485,
+      "tip_px": 0.24521,
+      "angle_deg": 0.11147
+    },
+    "output": {
+      "center_px": 0.00567,
+      "position_mm": 0.03859,
+      "tip_px": 0.07175,
+      "angle_deg": 0.03303
+    },
+    "raw_center_error_p95_px": 0.03746,
+    "output_center_error_p95_px": 0.01986
+  }
+}

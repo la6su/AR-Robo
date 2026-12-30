@@ -1,0 +1,84 @@
+{
+  "width": 800,
+  "height": 450,
+  "unit": "ms, px",
+  "session": {
+    "processed": 65,
+    "detected": 43,
+    "startupFrames": 22,
+    "firstDetectionMs": 737,
+    "firstFrameId": 23,
+    "rawMs": 1417,
+    "longestRawMs": 1417,
+    "holdMs": 1417,
+    "longestHoldMs": 1417,
+    "interruptions": 0,
+    "losses": 0,
+    "recovered": 0,
+    "lastRecoveryMs": null,
+    "predictedFrames": 0,
+    "fadingFrames": 0
+  },
+  "all": {
+    "frames": 65,
+    "msP50": 18,
+    "roundtripP50": 20,
+    "roundtripP95": 23,
+    "rmsPxP50": 0.9578650568444889,
+    "averageRoi": 0.6424182905982906
+  },
+  "onTarget": {
+    "frames": 43,
+    "msP50": 18,
+    "roundtripP50": 19,
+    "roundtripP95": 22,
+    "rmsPxP50": 0.9578650568444889,
+    "averageRoi": 0.45946950904392764
+  },
+  "localOnly": {
+    "frames": 42,
+    "msP50": 18,
+    "roundtripP50": 19,
+    "roundtripP95": 22,
+    "rmsPxP50": 0.9547284224501461,
+    "averageRoi": 0.44659973544973547
+  },
+  "preLock": {
+    "frames": 22,
+    "msP50": 19,
+    "roundtripP50": 20,
+    "roundtripP95": 24,
+    "rmsPxP50": null,
+    "averageRoi": 1
+  },
+  "hamming": [
+    0
+  ],
+  "firstCorners": [
+    [
+      220.1845855712891,
+      213.53666687011722
+    ],
+    [
+      442.1708068847656,
+      215.10798645019528
+    ],
+    [
+      442.11538696289057,
+      3.032907009124727
+    ],
+    [
+      220.41261291503903,
+      -1.43088889122008
+    ]
+  ],
+  "K": {
+    "fx": 688,
+    "fy": 688,
+    "cx": 400,
+    "cy": 225
+  },
+  "firstTimestamp": 5174,
+  "lastTimestamp": 7328,
+  "note": "Durations use input timestamps. Startup is relative to first logged frame. Only measured poses in export. No timing of physical entry available."
+}

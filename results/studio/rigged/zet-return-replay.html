@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Возврат ската · Повтор замера ZET</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --paper: #fff;
+      --fg: #1f233b;
+      --sub: #595f75;
+      --grid: #e4e6f0;
+      --a: #7452e5;
+      --b: #008276;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101320;
+        --paper: #191e31;
+        --fg: #f6f7ff;
+        --sub: #adb3cc;
+        --grid: #303650;
+        --a: #b9a2ff;
+        --b: #53dfce;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1070px;
+      margin: auto;
+      padding: clamp(16px, 4vw, 48px);
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.5 system-ui;
+      font-variant-numeric: tabular-nums;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      margin: 7px 0;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+    small,
+    p,
+    footer {
+      font-size: 14px;
+      color: var(--sub);
+    }
+    header {
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      color: var(--a);
+      font-size: 13px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    section {
+      padding: clamp(14px, 2.4vw, 24px);
+      background: var(--paper);
+      border: 1px solid var(--grid);
+      border-radius: 20px;
+      min-width: 0;
+    }
+    section:last-child {
+      grid-column: 1/-1;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    .a,
+    a {
+      color: var(--a);
+    }
+    .b {
+      color: var(--b);
+    }
+    svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+      margin: 10px 0;
+    }
+    svg text {
+      font: 12px system-ui;
+      fill: var(--sub);
+    }
+    select {
+      font: inherit;
+      background: var(--bg);
+      border: 1px solid var(--grid);
+      border-radius: 10px;
+      padding: 6px;
+      color: var(--fg);
+    }
+    button {
+      cursor: pointer;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--grid);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font: inherit;
+    }
+    button[aria-pressed='true'] {
+      background: var(--a);
+      border-color: transparent;
+      color: var(--paper);
+    }
+    #turns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 15px auto;
+    }
+    #turns button {
+      flex: 1;
+    }
+    #turntext {
+      font-size: 16px;
+    }
+    @media (max-width: 780px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      #turns button {
+        flex: 1 1 17%;
+      }
+    }
+  </style>
+  <header>
+    LUMO &nbsp; / &nbsp; ZET &nbsp; · &nbsp; ПОВТОР ЗАМЕРА
+    <span><span class="a">● Было</span> &nbsp; <span class="b">● Стало</span></span>
+  </header>
+  <h1>Скат после перекрытия рукой</h1>
+  <p>
+    1 346 кадров камеры · 2 252 отрисовки · 21 возврат. В 12 случаях скат плавно появляется на новой
+    позиции.
+  </p>
+  <article>
+    <section>
+      <div class="row">
+        <h2>Пик шага ската, px</h2>
+        <small>Кадры 1130–1134</small>
+      </div>
+      <svg id="step" role="img" aria-label="Шаг за отрисовку до и после торможения"></svg>
+      <p>
+        На пропуске 1131 пик уменьшился с 22,2 до 14,3 px. На возврате 1132 шаг вырос с 3,7 до 9,3 px. В
+        обоих вариантах скат догнал цель за 57,1 мс.
+      </p>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Непрозрачность, %</h2>
+        <select id="hz" aria-label="Частота экрана">
+          <option value="30">30 Гц</option>
+          <option value="60" selected>60 Гц</option>
+          <option value="144">144 Гц</option>
+        </select>
+      </div>
+      <svg id="rise" role="img" aria-label="Появление при выбранной частоте экрана"></svg>
+      <p id="info"></p>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Прогноз при развороте</h2>
+        <small>Выберите пропущенный кадр</small>
+      </div>
+      <div id="turns"></div>
+      <output id="turntext"></output>
+      <p>
+        Скрыли от трекера по одному кадру с известным центром метки. В девяти пробах после смены
+        направления ошибка уменьшилась шесть раз, выросла дважды и один раз не изменилась.
+      </p>
+    </section>
+  </article>
+  <footer>
+    <span>Яндекс · 800 × 450 · «Плавание»</span><a href="zet-return-replay.md">Методика</a
+    ><a href="zet-return-replay.json">Данные</a><a href="zet-recovery-live.html">Исходный замер</a>
+  </footer>
+  <script>
+    const data = {"frames":1346,"draws":2252,"baselineErrorPx":{"n":2252,"median":0,"p95":0,"max":0.09597196036346858},"smoothChangePx":{"n":485,"median":0,"p95":0,"max":0},"predictedStep":{"before":{"n":66,"median":0.9634641414233998,"p95":9.683815252099764,"max":22.1741892558195},"after":{"n":66,"median":0.9025445901356527,"p95":9.683815252099764,"max":15.750951321904347}},"braked":14,"reappearances":12,"revealMs":80,"refresh":[{"hz":30,"samples":[[0,0.1],[33.333333333333336,0.4385416666666666],[66.66666666666667,0.9333333333333332],[100,1]],"maxOpacityStep":{"n":36,"median":0.5055217978395061,"p95":0.5297550154320987,"max":0.529935860339506},"halfMs":{"n":36,"median":53.24074074074075,"p95":68.51851851851853,"max":69.44444444444446},"fullMs":{"n":36,"median":96.75925925925927,"p95":112.03703703703704,"max":112.96296296296296}},{"hz":60,"samples":[[0,0.1],[16.666666666666668,0.20091145833333335],[33.333333333333336,0.4385416666666666],[50,0.715234375],[66.66666666666667,0.9333333333333332],[83.33333333333334,1],[100.00000000000001,1],[116.66666666666669,1]],"maxOpacityStep":{"n":36,"median":0.274123203607253,"p95":0.2771674262152779,"max":0.2771749614197532},"halfMs":{"n":36,"median":45.138888888888886,"p95":52.777777777777786,"max":53.24074074074075},"fullMs":{"n":36,"median":88.19444444444446,"p95":95.83333333333334,"max":96.29629629629632}},{"hz":144,"samples":[[0,0.1],[6.944444444444445,0.11916767638406636],[13.88888888888889,0.17196120273919752],[20.833333333333336,0.2513163248697917],[27.77777777777778,0.3501687885802469],[34.72222222222222,0.4614543396749614],[41.666666666666664,0.5781087239583332],[48.61111111111111,0.6930676872347608],[55.55555555555555,0.799266975308642],[62.49999999999999,0.889642333984375],[69.44444444444444,0.957129509066358],[76.38888888888889,0.9946642463589892],[83.33333333333333,1],[90.27777777777777,1],[97.22222222222221,1],[104.16666666666666,1],[111.1111111111111,1],[118.05555555555554,1]],"maxOpacityStep":{"n":36,"median":0.1167183768329525,"p95":0.11715543795044606,"max":0.1181485085255686},"halfMs":{"n":36,"median":40.4128086419753,"p95":43.59567901234568,"max":43.788580246913575},"fullMs":{"n":36,"median":83.42978395061728,"p95":86.61265432098764,"max":86.80555555555554}}],"firstErrorPx":{"before":{"n":21,"median":0.541543558322573,"p95":10.591984686073939,"max":44.86323085229201},"after":{"n":21,"median":0.541543558322573,"p95":10.591984686073939,"max":44.86323085229201}},"correctedErrorPx":{"before":{"n":6,"median":7.986976402901233,"p95":44.86323085229201,"max":44.86323085229201},"after":{"n":6,"median":7.998258549237031,"p95":44.86323085229201,"max":44.86323085229201}},"correctedWithin1Ms":{"before":{"n":6,"median":41.19999999999891,"p95":87.20000000000073,"max":87.20000000000073},"after":{"n":6,"median":41.19999999999891,"p95":87.20000000000073,"max":87.20000000000073}},"correctedSettledMs":{"before":{"n":6,"median":56,"p95":93.40000000000146,"max":93.40000000000146},"after":{"n":6,"median":56,"p95":93.40000000000146,"max":93.40000000000146}},"peak120Px":{"before":{"n":6,"median":3.772472357948276,"p95":14.859579264052577,"max":14.859579264052577},"after":{"n":6,"median":3.772472357948276,"p95":14.859579264052577,"max":14.859579264052577}},"focus":[{"frame":1130,"dt":0,"step":{"before":11.605144615902041,"after":11.605144615902041},"offset":{"before":0,"after":0},"error":{"before":1.715887330227324,"after":1.715887330227324}},{"frame":1130,"dt":30.89999999999418,"step":{"before":0,"after":0},"offset":{"before":0,"after":0}},{"frame":1130,"dt":72.79999999999563,"step":{"before":0,"after":0},"offset":{"before":0,"after":0}},{"frame":1131,"dt":78.89999999999418,"step":{"before":22.1741892558195,"after":14.261178840285302},"offset":{"before":0,"after":0}},{"frame":1131,"dt":114.69999999999709,"step":{"before":0,"after":0},"offset":{"before":0,"after":0}},{"frame":1132,"dt":133.39999999999418,"step":{"before":3.6902611648982466,"after":9.250226697397041},"offset":{"before":11.070783494694778,"after":11.07078123648984},"error":{"before":9.994226121804251,"after":10.016790414475848}},{"frame":1132,"dt":135.1999999999971,"step":{"before":0.5390036570104086,"after":0.5390035470651239},"offset":{"before":10.531779837684368,"after":10.531777689424716}},{"frame":1132,"dt":142.5,"step":{"before":2.0915679086982535,"after":2.0915674820628003},"offset":{"before":8.440211928986116,"after":8.440210207361915}},{"frame":1132,"dt":149.29999999999563,"step":{"before":1.8043176335109772,"after":1.8043172654684143},"offset":{"before":6.635894295475138,"after":6.635892941893502}},{"frame":1132,"dt":155.79999999999563,"step":{"before":1.5839247547340711,"after":1.5839244316470817},"offset":{"before":5.051969540741068,"after":5.051968510246419}},{"frame":1132,"dt":163.09999999999854,"step":{"before":1.5980270264351655,"after":1.5980267004715314},"offset":{"before":3.453942514305902,"after":3.453941809774888}},{"frame":1133,"dt":165.29999999999563,"step":{"before":13.015430765889864,"after":13.065514654640928},"offset":{"before":3.0133688406076127,"after":3.013368225944236},"error":{"before":2.094375226472285,"after":2.1259625385208025}},{"frame":1133,"dt":170.5,"step":{"before":0.9578859326844187,"after":0.957885737296006},"offset":{"before":2.055482907923194,"after":2.05548248864823}},{"frame":1133,"dt":176.79999999999563,"step":{"before":0.9831705595811508,"after":0.9831703590351181},"offset":{"before":1.0723123483420431,"after":1.0723121296131117}},{"frame":1133,"dt":183.6999999999971,"step":{"before":0.7957576059176857,"after":0.7957574436001348},"offset":{"before":0.27655474242435757,"after":0.2765546860129769}},{"frame":1133,"dt":190.5,"step":{"before":0.27655474242435757,"after":0.2765546860129769},"offset":{"before":0,"after":0}},{"frame":1134,"dt":236.5,"step":{"before":9.317797095564016,"after":9.317797095564016},"offset":{"before":0,"after":0},"error":{"before":1.507877993292557,"after":1.507877993292557}}],"events":[{"frame":651,"kind":"direct","reset":false,"opacity":[1,0.6909561712000282],"step":{"before":0.9264769330102052,"after":0.9264769330102052},"markerError":{"before":0.067071433852201,"after":0.067071433852201},"change":0,"before":{"within1":0,"settled":0,"peak":0.9264769330102052},"after":{"within1":0,"settled":0,"peak":0.9264769330102052}},{"frame":657,"kind":"direct","reset":false,"opacity":[1,1],"step":{"before":0.11831701145650973,"after":0.14610304635583146},"markerError":{"before":0.23257358744161552,"after":0.23257358744161552},"change":0,"before":{"within1":0,"settled":0,"peak":0.11831701145650973},"after":{"within1":0,"settled":0,"peak":0.14610304635583146}},{"frame":722,"kind":"correction","reset":false,"opacity":[1,0.6458670534250192],"step":{"before":14.859579264052577,"after":14.859579264052577},"markerError":{"before":44.86323085229201,"after":44.86323085229201},"change":0,"before":{"within1":87.20000000000073,"settled":93.40000000000146,"peak":14.859579264052577},"after":{"within1":87.20000000000073,"settled":93.40000000000146,"peak":14.859579264052577}},{"frame":733,"kind":"nearFade","reset":true,"opacity":[1,0.1],"step":{"before":181.0643350282457,"after":181.0643350282457},"markerError":{"before":0.46463157572146513,"after":0.46463157572146513},"change":0,"before":{"within1":0,"settled":0,"peak":181.0643350282457},"after":{"within1":0,"settled":0,"peak":181.0643350282457}},{"frame":788,"kind":"correction","reset":false,"opacity":[1,1],"step":{"before":1.9640470172341487,"after":1.9640470172341487},"markerError":{"before":5.979726683998214,"after":5.979726683998214},"change":0,"before":{"within1":37.099999999998545,"settled":50.79999999999927,"peak":4.044051358736678},"after":{"within1":37.099999999998545,"settled":50.79999999999927,"peak":4.044051358736678}},{"frame":824,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":19.159439200712516,"after":19.159439200712516},"markerError":{"before":0.6320410980222414,"after":0.6320410980222414},"change":0,"before":{"within1":0,"settled":0,"peak":19.159439200712516},"after":{"within1":0,"settled":0,"peak":19.159439200712516}},{"frame":829,"kind":"correction","reset":false,"opacity":[1,0.24113158727499268],"step":{"before":3.5008933571598733,"after":3.5008933571598733},"markerError":{"before":10.591984686073939,"after":10.591984686073939},"change":0,"before":{"within1":45.29999999999927,"settled":59.29999999999927,"peak":3.5008933571598733},"after":{"within1":45.29999999999927,"settled":59.29999999999927,"peak":3.5008933571598733}},{"frame":848,"kind":"correction","reset":false,"opacity":[1,0.44160659379999523],"step":{"before":0.5089302207388059,"after":0.5089302207388059},"markerError":{"before":1.6487952624506435,"after":1.6487952624506435},"change":0,"before":{"within1":12.5,"settled":53.69999999999709,"peak":0.5089302207388059},"after":{"within1":12.5,"settled":53.69999999999709,"peak":0.5089302207388059}},{"frame":883,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":14.64442190836161,"after":15.777685311834404},"markerError":{"before":0.541543558322573,"after":0.541543558322573},"change":0,"before":{"within1":0,"settled":0,"peak":14.64442190836161},"after":{"within1":0,"settled":0,"peak":15.777685311834404}},{"frame":917,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":8.015493606821737,"after":8.015493606821737},"markerError":{"before":0.7703326104828019,"after":0.7703326104828019},"change":0,"before":{"within1":0,"settled":0,"peak":8.015493606821737},"after":{"within1":0,"settled":0,"peak":8.015493606821737}},{"frame":919,"kind":"direct","reset":false,"opacity":[1,1],"step":{"before":0.6203237227448434,"after":0.6203237227448434},"markerError":{"before":0.5466301291597069,"after":0.5466301291597069},"change":0,"before":{"within1":0,"settled":0,"peak":0.6203237227448434},"after":{"within1":0,"settled":0,"peak":0.6203237227448434}},{"frame":972,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":15.533014194408619,"after":15.533014194408619},"markerError":{"before":0.30052317099015746,"after":0.30052317099015746},"change":0,"before":{"within1":0,"settled":0,"peak":15.533014194408619},"after":{"within1":0,"settled":0,"peak":15.533014194408619}},{"frame":1003,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":5.220825809974896,"after":5.220825809974896},"markerError":{"before":0.27403664612159556,"after":0.27403664612159556},"change":0,"before":{"within1":0,"settled":0,"peak":5.220825809974896},"after":{"within1":0,"settled":0,"peak":5.220825809974896}},{"frame":1095,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":6.725196154120719,"after":9.401290933907283},"markerError":{"before":0.3121287089935243,"after":0.3121287089935243},"change":0,"before":{"within1":0,"settled":0,"peak":6.725196154120719},"after":{"within1":0,"settled":0,"peak":9.401290933907283}},{"frame":1126,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":128.5781017758456,"after":128.5781017758456},"markerError":{"before":0.29805455661612446,"after":0.29805455661612446},"change":0,"before":{"within1":0,"settled":0,"peak":128.5781017758456},"after":{"within1":0,"settled":0,"peak":128.5781017758456}},{"frame":1132,"kind":"correction","reset":false,"opacity":[1,1],"step":{"before":3.6902611648982466,"after":9.250226697397041},"markerError":{"before":9.994226121804251,"after":10.016790414475848},"change":3.599126583547726,"before":{"within1":50.30000000000291,"settled":57.10000000000582,"peak":13.015430765889864},"after":{"within1":50.30000000000291,"settled":57.10000000000582,"peak":13.065514654640928}},{"frame":1222,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":35.701674185317984,"after":35.701674185317984},"markerError":{"before":0.30375512909065994,"after":0.30375512909065994},"change":0,"before":{"within1":0,"settled":0,"peak":35.701674185317984},"after":{"within1":0,"settled":0,"peak":35.701674185317984}},{"frame":1245,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":1.3618512480444076,"after":1.3618512480444076},"markerError":{"before":0.11961307573652162,"after":0.11961307573652162},"change":0,"before":{"within1":0,"settled":0,"peak":1.3618512480444076},"after":{"within1":0,"settled":0,"peak":1.3618512480444076}},{"frame":1249,"kind":"correction","reset":false,"opacity":[1,0.45677926427494225],"step":{"before":1.1118265240275658,"after":1.1118265240275658},"markerError":{"before":3.52650330498105,"after":3.52650330498105},"change":0,"before":{"within1":29.89999999999418,"settled":54.89999999999418,"peak":1.1118265240275658},"after":{"within1":29.89999999999418,"settled":54.89999999999418,"peak":1.1118265240275658}},{"frame":1381,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":15.345162196510005,"after":13.023260949245538},"markerError":{"before":1.259766846344341,"after":1.259766846344341},"change":0,"before":{"within1":0,"settled":0,"peak":15.345162196510005},"after":{"within1":0,"settled":0,"peak":13.023260949245538}},{"frame":1480,"kind":"lost","reset":true,"opacity":[1,0.1],"step":{"before":13.84582796969904,"after":13.84582796969904},"markerError":{"before":0.182115928446067,"after":0.182115928446067},"change":0,"before":{"within1":0,"settled":0,"peak":13.84582796969904},"after":{"within1":0,"settled":0,"peak":13.84582796969904}}],"masked":{"all":{"before":{"n":461,"median":0.9545519615008882,"p95":2.833993093255562,"max":5.42433321263616},"after":{"n":461,"median":0.9527269347836252,"p95":2.833993093255562,"max":5.42433321263616},"better":16,"worse":10},"turns":{"before":{"n":9,"median":2.7030445571392363,"p95":4.502308375896978,"max":4.502308375896978},"after":{"n":9,"median":2.4729465018229755,"p95":4.502308375896978,"max":4.502308375896978},"better":6,"worse":2},"events":[{"frame":419,"reversed":true,"before":0.6698508804011623,"after":0.4086764640651822},{"frame":498,"reversed":true,"before":1.5266898536886029,"after":0.845486053087086},{"frame":499,"reversed":true,"before":3.7151729734192904,"after":3.5713500712096002},{"frame":557,"reversed":true,"before":2.7030445571392363,"after":2.3843825838549972},{"frame":626,"reversed":true,"before":2.425586385113472,"after":2.2772504657470996},{"frame":1560,"reversed":true,"before":2.7767277640691495,"after":2.832157886111848},{"frame":1567,"reversed":true,"before":2.1268415482985112,"after":2.4729465018229755},{"frame":1646,"reversed":true,"before":3.66915548967163,"after":3.0727561679602555},{"frame":1647,"reversed":true,"before":4.502308375896978,"after":4.502308375896978}]}};
+    const el = (id) => document.getElementById(id);
+    const fmt = (n, d = 1) => n.toFixed(d).replace('.', ',');
+    const text = (x, y, s, align = 'middle') =>
+      '<text x="' + x + '" y="' + y + '" text-anchor="' + align + '">' + s + '</text>';
+    function render(id, max, divisions, draw) {
+      const svg = el(id),
+        w = svg.clientWidth,
+        Y = (n) => 192 - (164 * n) / max;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' 225');
+      let out = '';
+      for (let i = 0; i <= divisions; i++) {
+        const n = (i * max) / divisions;
+        out +=
+          text(26, Y(n) + 4, n, 'end') +
+          '<path stroke="var(--grid)" d="M32 ' +
+          Y(n) +
+          ' H' +
+          (w - 6) +
+          '"/>';
+      }
+      svg.innerHTML = out + draw(w, Y);
+    }
+    function plot() {
+      render('step', 25, 5, (w, Y) => {
+        const frames = [...new Set(data.focus.map((p) => p.frame))];
+        const stride = (w - 36) / frames.length;
+        return frames
+          .map((f, i) => {
+            const x = 32 + stride * (i + 0.5),
+              bw = Math.min(23, stride * 0.34);
+            return (
+              text(x, 214, f) +
+              ['before', 'after']
+                .map((key, j) => {
+                  const v = Math.max(...data.focus.filter((p) => p.frame === f).map((p) => p.step[key]));
+                  const xpos = x + (j ? 1 : -1) * (bw / 2 + 1);
+                  return (
+                    '<rect x="' +
+                    (xpos - bw / 2) +
+                    '" y="' +
+                    Y(v) +
+                    '" width="' +
+                    bw +
+                    '" height="' +
+                    (192 - Y(v)) +
+                    '" rx="3" fill="var(--' +
+                    (j ? 'b' : 'a') +
+                    ')"><title>' +
+                    fmt(v, 2) +
+                    ' px</title></rect>' +
+                    text(xpos, Y(v) - 6, fmt(v, w < 395 ? 0 : 1))
+                  );
+                })
+                .join('')
+            );
+          })
+          .join('');
+      });
+      const r = data.refresh.find((o) => o.hz === +el('hz').value);
+      render('rise', 100, 4, (w, Y) => {
+        const X = (t) => 36 + ((w - 62) * t) / 120;
+        let d = 'M' + X(0) + ' ' + Y(0);
+        for (const [t, a] of r.samples) d += ' H' + X(t) + ' V' + Y(100 * a);
+        return (
+          '<path d="M' +
+          X(0) +
+          ' ' +
+          Y(0) +
+          ' V' +
+          Y(100) +
+          ' H' +
+          X(120) +
+          '" fill="none" stroke="var(--a)" stroke-width="3"/><path d="' +
+          d +
+          ' H' +
+          X(120) +
+          '" fill="none" stroke="var(--b)" stroke-width="3"/>' +
+          [0, 30, 60, 90, 120].map((t) => text(X(t), 214, t + (t === 120 ? ' мс' : ''))).join('')
+        );
+      });
+      el('info').textContent =
+        'Модель экрана. Показан один вариант синхронизации. По 36 вариантам медиана времени до 50% — ' +
+        fmt(r.halfMs.median) +
+        ' мс. Самый большой скачок — ' +
+        fmt(100 * r.maxOpacityStep.max) +
+        ' п. п.';
+    }
+    data.masked.events.forEach((e) => {
+      const b = document.createElement('button');
+      b.textContent = e.frame;
+      b.onclick = () => {
+        for (const x of el('turns').children) x.setAttribute('aria-pressed', x === b);
+        el('turntext').innerHTML =
+          'Ошибка прогноза &nbsp; <b class="a">' +
+          fmt(e.before, 2) +
+          ' px</b> → <b class="b">' +
+          fmt(e.after, 2) +
+          ' px</b>';
+      };
+      el('turns').append(b);
+    });
+    el('turns').firstChild.click();
+    el('hz').onchange = plot;
+    window.addEventListener('resize', plot);
+    plot();
+  </script>
+</html>

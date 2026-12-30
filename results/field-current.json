@@ -1,0 +1,347 @@
+{
+  "source": "Real ZET USB WEBCAM, AVFoundation 1280x720 to 800x450 gray. No recorded images. Replay of input timestamps and measured poses with current filter.",
+  "limitations": "K estimated, size = 0.08m assumed. Position spread conditional on scale. Settled interval excludes first 3 s. No visual ground truth for motion or occlusion timing. Step RMS = difference between successive measurements.",
+  "static": {
+    "elapsedMs": 10064,
+    "observedFps": 10.035771,
+    "session": {
+      "processed": 102,
+      "detected": 102,
+      "startupFrames": 0,
+      "firstDetectionMs": 0,
+      "firstFrameId": 1,
+      "rawMs": 10064,
+      "longestRawMs": 10064,
+      "holdMs": 10064,
+      "longestHoldMs": 10064,
+      "interruptions": 0,
+      "losses": 0,
+      "recovered": 0,
+      "lastRecoveryMs": null,
+      "predictedFrames": 0,
+      "fadingFrames": 0
+    },
+    "gaps": [],
+    "scatter": {
+      "all": {
+        "raw": {
+          "samples": 102,
+          "positionMm": 0.752229,
+          "angleDeg": 0.09821,
+          "centerPx": 0.280558,
+          "stepRmsMm": 0.199229,
+          "stepRmsDeg": 0.041834
+        },
+        "filtered": {
+          "samples": 102,
+          "positionMm": 0.705398,
+          "angleDeg": 0.092365,
+          "centerPx": 0.250707,
+          "stepRmsMm": 0.12558,
+          "stepRmsDeg": 0.019943
+        }
+      },
+      "settled": {
+        "raw": {
+          "samples": 71,
+          "positionMm": 0.027839,
+          "angleDeg": 0.019988,
+          "centerPx": 0.007762,
+          "stepRmsMm": 0.02613,
+          "stepRmsDeg": 0.0238
+        },
+        "filtered": {
+          "samples": 71,
+          "positionMm": 0.02642,
+          "angleDeg": 0.011305,
+          "centerPx": 0.007883,
+          "stepRmsMm": 0.009873,
+          "stepRmsDeg": 0.008833
+        }
+      }
+    },
+    "hitsProfile": {
+      "roundtrip": {
+        "p50": null,
+        "p95": null
+      },
+      "ms": {
+        "p50": 0.906252,
+        "p95": 1.749958
+      },
+      "captureMs": {
+        "p50": null,
+        "p95": null
+      },
+      "workerMs": {
+        "p50": null,
+        "p95": null
+      },
+      "drawMs": {
+        "p50": null,
+        "p95": null
+      },
+      "readbackMs": {
+        "p50": 0,
+        "p95": 0
+      },
+      "grayMs": {
+        "p50": 0,
+        "p95": 0
+      },
+      "copyMs": {
+        "p50": 0.026961,
+        "p95": 0.085262
+      },
+      "prepareMs": {
+        "p50": 0.026961,
+        "p95": 0.085262
+      },
+      "detectMs": {
+        "p50": 0.594351,
+        "p95": 0.891305
+      },
+      "poseMs": {
+        "p50": 0.220937,
+        "p95": 0.360441
+      },
+      "outputMs": {
+        "p50": null,
+        "p95": null
+      },
+      "otherMs": {
+        "p50": null,
+        "p95": null
+      },
+      "filterMs": {
+        "p50": null,
+        "p95": null
+      },
+      "partialMs": {
+        "p50": null,
+        "p95": null
+      },
+      "roiFraction": {
+        "p50": 0.289733,
+        "p95": 0.289733
+      }
+    },
+    "medianSidePx": 153.074267
+  },
+  "motion": {
+    "elapsedMs": 20028,
+    "observedFps": 9.98602,
+    "session": {
+      "processed": 201,
+      "detected": 59,
+      "startupFrames": 0,
+      "firstDetectionMs": 0,
+      "firstFrameId": 1,
+      "rawMs": 0,
+      "longestRawMs": 4085,
+      "holdMs": 0,
+      "longestHoldMs": 4185,
+      "interruptions": 10,
+      "losses": 8,
+      "recovered": 9,
+      "lastRecoveryMs": 100,
+      "predictedFrames": 10,
+      "fadingFrames": 16
+    },
+    "gaps": [
+      {
+        "start": 4185,
+        "count": 28,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 25,
+        "nextHitMs": 2790
+      },
+      {
+        "start": 7074,
+        "count": 4,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 1,
+        "nextHitMs": 399
+      },
+      {
+        "start": 7573,
+        "count": 48,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 45,
+        "nextHitMs": 4882
+      },
+      {
+        "start": 12555,
+        "count": 20,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 17,
+        "nextHitMs": 1993
+      },
+      {
+        "start": 14647,
+        "count": 26,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 23,
+        "nextHitMs": 2591
+      },
+      {
+        "start": 17637,
+        "count": 4,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 1,
+        "nextHitMs": 398
+      },
+      {
+        "start": 18334,
+        "count": 7,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 4,
+        "nextHitMs": 698
+      },
+      {
+        "start": 19231,
+        "count": 1,
+        "bridged": 1,
+        "fading": 0,
+        "hidden": 0,
+        "nextHitMs": 99.1
+      },
+      {
+        "start": 19430,
+        "count": 1,
+        "bridged": 1,
+        "fading": 0,
+        "hidden": 0,
+        "nextHitMs": 100
+      },
+      {
+        "start": 19829,
+        "count": 3,
+        "bridged": 1,
+        "fading": 2,
+        "hidden": 0
+      }
+    ],
+    "hitsProfile": {
+      "roundtrip": {
+        "p50": null,
+        "p95": null
+      },
+      "ms": {
+        "p50": 1.035045,
+        "p95": 3.009958
+      },
+      "captureMs": {
+        "p50": null,
+        "p95": null
+      },
+      "workerMs": {
+        "p50": null,
+        "p95": null
+      },
+      "drawMs": {
+        "p50": null,
+        "p95": null
+      },
+      "readbackMs": {
+        "p50": 0,
+        "p95": 0
+      },
+      "grayMs": {
+        "p50": 0,
+        "p95": 0
+      },
+      "copyMs": {
+        "p50": 0.030419,
+        "p95": 0.102304
+      },
+      "prepareMs": {
+        "p50": 0.030419,
+        "p95": 0.102304
+      },
+      "detectMs": {
+        "p50": 0.700263,
+        "p95": 2.683609
+      },
+      "poseMs": {
+        "p50": 0.29872,
+        "p95": 0.631459
+      },
+      "outputMs": {
+        "p50": null,
+        "p95": null
+      },
+      "otherMs": {
+        "p50": null,
+        "p95": null
+      },
+      "filterMs": {
+        "p50": null,
+        "p95": null
+      },
+      "partialMs": {
+        "p50": null,
+        "p95": null
+      },
+      "roiFraction": {
+        "p50": 0.251658,
+        "p95": 1
+      }
+    },
+    "medianSidePx": 140.318496
+  },
+  "positionSweep": [
+    {
+      "positionTau": 70,
+      "samples": 102,
+      "positionMm": 0.744671,
+      "angleDeg": 0.092365,
+      "centerPx": 0.274867,
+      "stepRmsMm": 0.163701,
+      "stepRmsDeg": 0.019943
+    },
+    {
+      "positionTau": 100,
+      "samples": 102,
+      "positionMm": 0.738061,
+      "angleDeg": 0.092365,
+      "centerPx": 0.270245,
+      "stepRmsMm": 0.150317,
+      "stepRmsDeg": 0.019943
+    },
+    {
+      "positionTau": 150,
+      "samples": 102,
+      "positionMm": 0.724535,
+      "angleDeg": 0.092365,
+      "centerPx": 0.261613,
+      "stepRmsMm": 0.136701,
+      "stepRmsDeg": 0.019943
+    },
+    {
+      "positionTau": 210,
+      "samples": 102,
+      "positionMm": 0.705398,
+      "angleDeg": 0.092365,
+      "centerPx": 0.250707,
+      "stepRmsMm": 0.12558,
+      "stepRmsDeg": 0.019943
+    },
+    {
+      "positionTau": 300,
+      "samples": 102,
+      "positionMm": 0.674546,
+      "angleDeg": 0.092365,
+      "centerPx": 0.235193,
+      "stepRmsMm": 0.11274,
+      "stepRmsDeg": 0.019943
+    }
+  ]
+}
