@@ -36,7 +36,7 @@ Both loops use a simulated camera. The detector receives pixels and estimates th
 2. Tap **Start camera** and allow camera access. Aim at the **AprilTag** on the right, with all four corners in view. [Enlarge the marker](https://la6su.github.io/AR-Robo/studio/marker.html) if needed.
 3. Switch between **Flat** and **Upright** to change how Ray sits on the marker. Tap **×** to stop the camera.
 
-**One screen?** [Print the SVG](lab/tag36h11-0.svg) at actual size, with an 80 mm black square and its white margin. A screen works for a quick preview. For measurements, use a print at the configured size.
+**One screen?** [Print the A4 sheet with both codes](docs/AR-Robo-marker.pdf) or [download the SVG](lab/tag36h11-0.svg). Print at 100% and check that the black square measures 80 mm across. Leave the white margin intact.
 
 The demo processes video on your device and requests no audio. It needs no account, API key, or installation. Use a current browser with WebGL 2, WebAssembly SIMD and OffscreenCanvas. If an in-app browser blocks the camera, open the link in Safari or Chrome.
 

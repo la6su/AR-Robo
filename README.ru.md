@@ -2,6 +2,8 @@
 
 [English](README.md) · [Попробовать AR с телефона](https://la6su.github.io/AR-Robo/) · [Демо без камеры](https://la6su.github.io/AR-Robo/?demo=1) · [Трекер](https://la6su.github.io/AR-Robo/tracker.html?partial=1) · [Студия](https://la6su.github.io/AR-Robo/studio/?sample=ray)
 
+[Распечатать лист A4 с QR-кодом и меткой](docs/AR-Robo-marker.pdf). Выберите масштаб 100%. Сторона чёрного квадрата должна быть 80 мм.
+
 **Версия `tracker-v1.0.0`** · Прототип для одной подвижной плоской метки. [Результаты проверки на ZET и ограничения](results/studio/rigged/zet-fast-return-live.md)
 
 ## Быстрый запуск
