@@ -1,0 +1,144 @@
+{
+  "name": "Зелёный дух",
+  "action": "hover",
+  "parts": [
+    {
+      "id": "body",
+      "shape": "sphere",
+      "color": "#3cc9a0",
+      "size": [
+        2.4,
+        2.2,
+        1.8
+      ]
+    },
+    {
+      "id": "ear",
+      "shape": "leaf",
+      "color": "#5b9cf6",
+      "size": [
+        1,
+        1.2,
+        0.3
+      ],
+      "rotation": [
+        0,
+        0,
+        -30
+      ],
+      "parent": "body",
+      "mount": "right",
+      "at": [
+        0.8,
+        0.2
+      ],
+      "inset": 0.35,
+      "pair": true,
+      "motion": "flap"
+    },
+    {
+      "id": "ear_dot",
+      "shape": "sphere",
+      "color": "#f9c846",
+      "size": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "parent": "ear",
+      "mount": "front",
+      "at": [
+        0,
+        0.3
+      ]
+    },
+    {
+      "id": "ear_dot2",
+      "shape": "sphere",
+      "color": "#f9c846",
+      "size": [
+        0.25,
+        0.25,
+        0.1
+      ],
+      "parent": "ear",
+      "mount": "front",
+      "at": [
+        0.3,
+        -0.1
+      ]
+    },
+    {
+      "id": "eye",
+      "shape": "eye",
+      "color": "#2b2d42",
+      "size": [
+        0.35,
+        0.4,
+        0.15
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        0.4,
+        0.1
+      ],
+      "pair": true,
+      "motion": "blink"
+    },
+    {
+      "id": "cheek",
+      "shape": "box",
+      "color": "#ff7e8a",
+      "size": [
+        0.4,
+        0.2,
+        0.1
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        0.6,
+        -0.2
+      ],
+      "pair": true
+    },
+    {
+      "id": "mouth",
+      "shape": "smile",
+      "color": "#2b2d42",
+      "size": [
+        0.5,
+        0.2,
+        0.1
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        0,
+        -0.1
+      ]
+    },
+    {
+      "id": "highlight",
+      "shape": "capsule",
+      "color": "#ffffff",
+      "size": [
+        0.15,
+        0.4,
+        0.1
+      ],
+      "rotation": [
+        0,
+        0,
+        45
+      ],
+      "parent": "body",
+      "mount": "front",
+      "at": [
+        -0.4,
+        0.5
+      ]
+    }
+  ]
+}

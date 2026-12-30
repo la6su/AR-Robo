@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f8fc" />
+    <title>Meet Ray in AR · AR-Robo</title>
+    <meta
+      name="description"
+      content="Put a swimming, hand-drawn ray on an AprilTag using your phone’s camera. Try the tracker without a camera or open Lumo Studio to make your own model."
+    />
+    <link rel="icon" href="studio/lumo.svg" />
+    <link rel="preload" href="studio/latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./" aria-label="AR-Robo home">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <path
+            d="M12 3H6a3 3 0 0 0-3 3v6m19-9h6a3 3 0 0 1 3 3v6M3 22v6a3 3 0 0 0 3 3h6m10 0h6a3 3 0 0 0 3-3v-6"
+          />
+          <path class="spark" d="M17 5Q17 17 29 17Q17 17 17 29Q17 17 5 17Q17 17 17 5Z" /></svg
+        >AR-Robo
+      </a>
+      <nav>
+        <a href="./tracker.html?partial=1" lang="en" title="Tracker lab · Russian UI"
+          >Tracker<span> lab</span><i data-icon="external"></i
+        ></a>
+        <a href="studio/?sample=ray" title="Lumo Studio · Russian UI"
+          ><span>Lumo </span>Studio<i data-icon="external"></i
+        ></a>
+        <a class="github" href="https://github.com/la6su/AR-Robo" aria-label="Source on GitHub"
+          ><i data-icon="code"></i><span>GitHub</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="poster" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">Meet Ray<span>.</span></h1>
+          <p>A drawing that swims in augmented reality.</p>
+        </div>
+        <div id="stage">
+          <svg class="orbit" viewBox="0 0 580 380" aria-hidden="true">
+            <g transform="rotate(-16 290 190)" fill="none" stroke="#8280f4" stroke-width="1.5">
+              <ellipse cx="290" cy="190" rx="254" ry="115" stroke-dasharray="6 7" />
+              <circle cx="64" cy="138" r="6" fill="#8280f4" />
+              <circle cx="509" cy="248" r="8" fill="#e7e6ff" stroke-width="3" />
+            </g>
+            <path fill="#5850ee" d="M101 51Q103 79 127 79Q103 82 101 107Q98 82 75 79Q98 77 101 51" />
+            <path fill="#ffb331" d="M473 30Q475 70 511 72Q475 74 473 114Q469 74 436 72Q469 70 473 30" />
+            <path
+              fill="#ffb331"
+              d="M124 277Q125 296 144 297Q125 298 124 317Q122 298 104 297Q122 296 124 277"
+            />
+            <path
+              fill="#5850ee"
+              d="M458 270Q460 296 484 296Q460 298 458 322Q455 298 433 296Q455 294 458 270"
+            />
+          </svg>
+          <div id="surface">
+            <video id="video" playsinline muted hidden></video>
+            <canvas id="feed" hidden></canvas>
+            <canvas
+              id="model"
+              tabindex="0"
+              aria-label="Swimming ray. Drag or use arrow keys to rotate."
+            ></canvas>
+          </div>
+          <div id="loading" role="status">Loading Ray…</div>
+          <button id="mode3" class="hud" aria-label="Close AR"><i data-icon="close"></i></button>
+          <div id="status" hidden>
+            <div id="trackingLabel"></div>
+            <div id="cameraInfo" hidden>
+              <select id="cameraChoice" aria-label="Choose camera"></select
+              ><span id="fps"></span>
+            </div>
+          </div>
+          <div class="hud tools">
+            <button id="placement" hidden>Upright</button>
+            <button id="flip" hidden aria-label="Switch camera"><i data-icon="flip"></i></button>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="play" aria-label="Pause animation" title="Pause animation" disabled>
+            <i data-icon="pause"></i>
+          </button>
+          <span><i data-icon="rotate"></i> Drag to rotate</span>
+          <button id="reset" title="Reset view" aria-label="Reset view" disabled>
+            <i data-icon="reset"></i>
+          </button>
+        </div>
+        <p class="phoneTip">Aim at the black marker on another screen or a printout.</p>
+        <div class="actions">
+          <button class="primary" id="startAR" disabled><i data-icon="scan"></i>Start camera</button>
+          <button id="testAR" disabled><i data-icon="play"></i>Try without camera</button>
+        </div>
+        <p role="alert" id="arError" hidden></p>
+        <div id="notice" role="status" hidden></div>
+      </section>
+      <aside aria-label="Marker and setup">
+        <div class="scan">
+          <a href="phone.svg" title="Enlarge QR code"
+            ><img src="phone.svg" alt="QR code to open AR-Robo on a phone" width="148" height="148"
+          /></a>
+          <div>
+            <h2>Scan to open</h2>
+            <p>Scan the QR code with your phone. Tap <b>Start camera</b> and allow access.</p>
+          </div>
+        </div>
+        <div class="target">
+          <h2>
+            <span class="desktop">Aim at this marker</span><span class="mobile">Need the marker?</span>
+          </h2>
+          <p class="desktop">Keep the entire black square in view.</p>
+          <p class="mobile">Open this page on a second screen or print the marker at actual size.</p>
+          <a class="tag" href="studio/marker.html" title="Show the marker on its own"
+            ><img src="tag36h11-0.svg" alt="AprilTag 36h11 marker, ID 0"
+          /></a>
+          <div class="links">
+            <a href="studio/marker.html"><i data-icon="expand"></i>Enlarge</a>
+            <a href="tag36h11-0.svg" download="AR-Robo-ID-0.svg"><i data-icon="download"></i>Save SVG</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span><i data-icon="shield"></i>Camera frames stay on your device.</span>
+      <a href="studio/?draw=rigged">Edit Ray in Lumo Studio<i data-icon="external"></i></a>
+    </footer>
+    <script type="module" src="studio/demo.js"></script>
+  </body>
+</html>

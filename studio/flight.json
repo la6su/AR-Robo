@@ -1,0 +1,235 @@
+{
+  "name": "Ракета",
+  "parts": [
+    {
+      "shape": "capsule",
+      "color": "#48c9b0",
+      "size": [
+        1.4,
+        2,
+        1.4
+      ],
+      "position": [
+        0,
+        1.6,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "cone",
+      "color": "#f47c7c",
+      "size": [
+        1.4,
+        1.2,
+        1.4
+      ],
+      "position": [
+        0,
+        3.2,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "cylinder",
+      "color": "#34495e",
+      "size": [
+        1,
+        0.4,
+        1
+      ],
+      "position": [
+        0,
+        0.4,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "cone",
+      "motion": "pulse",
+      "color": "#f39c12",
+      "size": [
+        0.8,
+        1.2,
+        0.8
+      ],
+      "position": [
+        0,
+        -0.4,
+        0
+      ],
+      "rotation": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "cone",
+      "motion": "pulse",
+      "color": "#f1c40f",
+      "size": [
+        0.4,
+        0.8,
+        0.4
+      ],
+      "position": [
+        0,
+        -0.3,
+        0.2
+      ],
+      "rotation": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "triangle",
+      "color": "#9b59b6",
+      "size": [
+        0.8,
+        1.6,
+        0.4
+      ],
+      "position": [
+        -1,
+        0.8,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        -15
+      ]
+    },
+    {
+      "shape": "triangle",
+      "color": "#9b59b6",
+      "size": [
+        0.8,
+        1.6,
+        0.4
+      ],
+      "position": [
+        1,
+        0.8,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        15
+      ]
+    },
+    {
+      "shape": "cylinder",
+      "color": "#f47c7c",
+      "size": [
+        1.45,
+        0.3,
+        1.45
+      ],
+      "position": [
+        0,
+        0.75,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "torus",
+      "color": "#f1c40f",
+      "size": [
+        0.9,
+        0.9,
+        0.2
+      ],
+      "position": [
+        0,
+        2.2,
+        0.65
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "sphere",
+      "color": "#2980b9",
+      "size": [
+        0.7,
+        0.7,
+        0.2
+      ],
+      "position": [
+        0,
+        2.2,
+        0.65
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "sphere",
+      "color": "#ffffff",
+      "size": [
+        0.2,
+        0.2,
+        0.1
+      ],
+      "position": [
+        -0.15,
+        2.35,
+        0.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "shape": "star",
+      "color": "#f1c40f",
+      "size": [
+        0.5,
+        0.5,
+        0.1
+      ],
+      "position": [
+        0,
+        1.4,
+        0.65
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
