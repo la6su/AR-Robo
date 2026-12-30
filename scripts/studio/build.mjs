@@ -3,12 +3,12 @@ import { copyFile, mkdir } from 'node:fs/promises';
 const out = 'lab/studio';
 await mkdir(out, { recursive: true });
 await build({
-  entryPoints: ['src/studio/app.js'],
+  entryPoints: ['src/studio/app.js', 'src/studio/demo.js'],
   bundle: true,
   minify: true,
   format: 'esm',
   target: 'es2022',
-  outfile: out + '/app.js',
+  outdir: out,
   legalComments: 'eof',
   logLevel: 'info',
 });

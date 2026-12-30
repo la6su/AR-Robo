@@ -146,7 +146,19 @@ export function createLightHint() {
   };
 }
 
-export function cameraError(e) {
+export function cameraError(e, english = false) {
+  if (english) {
+    switch (e?.name) {
+      case 'NotAllowedError':
+      case 'SecurityError':
+        return 'Camera access is off. Allow it in your browser’s site settings, or try the demo below.';
+      case 'NotFoundError':
+      case 'OverconstrainedError':
+        return 'No camera found. Connect a camera or try the demo below.';
+      default:
+        return 'Camera unavailable. Close other camera apps or try the demo below.';
+    }
+  }
   switch (e?.name) {
     case 'NotAllowedError':
     case 'SecurityError':

@@ -53,6 +53,8 @@
     "bench:partial": "node scripts/partial-bench.js",
     "bench:roi": "PLAYWRIGHT_BROWSERS_PATH=\"$PWD/.work/hold/browsers\" node scripts/roi-profile.js",
     "build:studio": "node scripts/studio/build.mjs",
+    "build:pages": "npm run build:studio && node scripts/pages.mjs",
+    "test:pages": "PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$PWD/.work/studio/browsers}\" node scripts/studio/pages-check.mjs",
     "test:studio": "node --test scripts/studio/protocol.test.mjs",
     "test:studio:browser": "PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$PWD/.work/studio/browsers}\" node scripts/studio/check.mjs",
     "setup:studio:browser": "PLAYWRIGHT_BROWSERS_PATH=\"${PLAYWRIGHT_BROWSERS_PATH:-$PWD/.work/studio/browsers}\" playwright install chromium --only-shell",

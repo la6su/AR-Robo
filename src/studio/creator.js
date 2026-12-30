@@ -174,27 +174,28 @@ export function setupCreator($, onCreated, notify, view) {
   $('settings').onclose = () => {
     key.value = '';
   };
-  fetch('/api/lumo/config', { signal: AbortSignal.timeout(3000) })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (!data || !Array.isArray(data.configured)) return;
-      config = data;
-      if (data.ssh) {
-        services.ssh = { name: 'Сервер по SSH', local: true, model: data.ssh };
-        p.add(new Option('Сервер по SSH', 'ssh'), 0);
-      }
-      if (!settings.model && !$('settings').open) {
-        if (config.ssh) settings = { provider: 'ssh', model: config.ssh, key: '', url: '' };
-        else if (config.custom)
-          settings = { provider: 'custom', model: config.model, url: config.custom, key: '' };
-        else if (config.configured.length) {
-          const provider = config.configured[0];
-          settings = { provider, model: config.model || services[provider].model, key: '', url: '' };
-        } else if (config.model) settings.model = config.model;
-        refresh();
-      }
-    })
-    .catch(() => {});
+  if (!document.documentElement.hasAttribute('data-static'))
+    fetch('/api/lumo/config', { signal: AbortSignal.timeout(3000) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.configured)) return;
+        config = data;
+        if (data.ssh) {
+          services.ssh = { name: 'Сервер по SSH', local: true, model: data.ssh };
+          p.add(new Option('Сервер по SSH', 'ssh'), 0);
+        }
+        if (!settings.model && !$('settings').open) {
+          if (config.ssh) settings = { provider: 'ssh', model: config.ssh, key: '', url: '' };
+          else if (config.custom)
+            settings = { provider: 'custom', model: config.model, url: config.custom, key: '' };
+          else if (config.configured.length) {
+            const provider = config.configured[0];
+            settings = { provider, model: config.model || services[provider].model, key: '', url: '' };
+          } else if (config.model) settings.model = config.model;
+          refresh();
+        }
+      })
+      .catch(() => {});
   $('availability').onclick = async () => {
     const button = $('availability');
     button.disabled = true;

@@ -160,10 +160,13 @@ export function fromCanvas(canvas, depth, style, name = 'Мой рисунок',
   }
 }
 
-export async function savedRay() {
+export async function savedRay(base = './') {
   const image = new Image();
-  image.src = './sketch.png';
-  const [sample] = await Promise.all([fetch('./sketch-rig.json').then((r) => r.json()), image.decode()]);
+  image.src = base + 'sketch.png';
+  const [sample] = await Promise.all([
+    fetch(base + 'sketch-rig.json').then((r) => r.json()),
+    image.decode(),
+  ]);
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;

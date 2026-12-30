@@ -90,8 +90,13 @@ export function createView(onTime, onPlay, onZoom) {
     onPage = value;
     shade.visible = !onPage;
     const b = document.getElementById('placement');
-    b.textContent = onPage ? 'На листе' : 'На столе';
-    b.title = onPage ? 'Поставить перпендикулярно листу' : 'Повернуть вдоль листа';
+    if (document.documentElement.lang === 'en') {
+      b.textContent = onPage ? 'Flat' : 'Upright';
+      b.title = onPage ? 'Stand Ray up' : 'Lay Ray flat';
+    } else {
+      b.textContent = onPage ? 'На листе' : 'На столе';
+      b.title = onPage ? 'Поставить перпендикулярно листу' : 'Повернуть вдоль листа';
+    }
     orient();
   }
   function layout() {

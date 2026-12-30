@@ -17,7 +17,18 @@ export function createPoseFilter(retainFlowVelocity) {
     return { observed, base, limited };
   };
 }
-export function connectAR(view, $, notify, openDialog) {
+export function connectAR(view, $, notify, openDialog, workerPath = '../worker.js') {
+  const en = document.documentElement.lang === 'en';
+  const searching = en ? 'Point at the marker' : 'Ищем метку…';
+  const states = en
+    ? { tracking: 'Tracking', partial: 'Partial view', predicted: 'Predicting', fading: 'Losing marker' }
+    : {
+        tracking: 'Метка найдена',
+        partial: 'Видна часть метки',
+        predicted: 'Прогноз',
+        fading: 'Теряем метку',
+      };
+
   const query = new URLSearchParams(location.search);
   const measure = query.has('measure');
   const poseProbe =
@@ -38,8 +49,8 @@ export function connectAR(view, $, notify, openDialog) {
   // deferred canvas conversion. Return the same native frame as the pose.
   const background = query.get('background');
   const canSync = typeof $('video').requestVideoFrameCallback === 'function';
-  $('videoOptions').hidden = !canSync;
-  if (canSync && background === 'native')
+  if ($('videoOptions')) $('videoOptions').hidden = !canSync;
+  if ($('videoMode') && canSync && background === 'native')
     $('videoMode').value =
       query.get('sync') === '0' ? 'raw' : query.get('flow') === '1' ? 'flow' : 'sync';
   const returnFrame =
@@ -81,17 +92,20 @@ export function connectAR(view, $, notify, openDialog) {
   function setUI(on, nativeMode = false) {
     active = on;
     $('stage').classList.toggle('ar-mode', on);
+    if (on) $('arError').hidden = true;
     $('mode3').setAttribute('aria-pressed', !on);
-    $('modeAR').setAttribute('aria-pressed', on);
-    $('showAR').querySelector('span').textContent = on ? 'Вернуться в 3D' : 'Показать в AR';
-    $('hint').hidden = $('bg').hidden = on;
-    $('palette').hidden = true;
-    $('bg').setAttribute('aria-expanded', false);
+    $('modeAR')?.setAttribute('aria-pressed', on);
+    if ($('showAR'))
+      $('showAR').querySelector('span').textContent = on ? 'Вернуться в 3D' : 'Показать в AR';
+    if ($('hint')) $('hint').hidden = on;
+    if ($('bg')) $('bg').hidden = on;
+    if ($('palette')) $('palette').hidden = true;
+    $('bg')?.setAttribute('aria-expanded', false);
     $('flip').hidden = !on || demo || devices.length < 2;
     $('placement').hidden = $('status').hidden = feed.hidden = !on;
     video.hidden = !(on && nativeMode && !demo);
     if (!video.hidden) feed.hidden = true;
-    $('trackingLabel').textContent = 'Ищем метку…';
+    $('trackingLabel').textContent = searching;
     $('status').title = '';
     $('cameraInfo').hidden = true;
     $('fps').textContent = '';
@@ -116,7 +130,7 @@ export function connectAR(view, $, notify, openDialog) {
   }
   async function start(synthetic, deviceId) {
     let intrinsics = null;
-    const file = $('intrinsics').files[0];
+    const file = $('intrinsics')?.files[0];
     if (file && !synthetic && !deviceId) {
       try {
         if (file.size > 65536) throw Error();
@@ -128,9 +142,9 @@ export function connectAR(view, $, notify, openDialog) {
         return;
       }
     }
-    $('intrinsics').value = '';
+    if ($('intrinsics')) $('intrinsics').value = '';
     stop();
-    const videoMode = $('videoMode').value;
+    const videoMode = $('videoMode')?.value ?? 'flow';
     const nativeMode = canSync && !synthetic && videoMode !== 'paired';
     const av = nativeMode && optical && query.has('av');
     const id = epoch,
@@ -145,7 +159,7 @@ export function connectAR(view, $, notify, openDialog) {
       completed = [],
       session = createSession();
     demo = synthetic;
-    $('ar').close();
+    $('ar')?.close();
     setUI(true, nativeMode);
     if (av) video.hidden = true;
     let frame = 0,
@@ -163,7 +177,7 @@ export function connectAR(view, $, notify, openDialog) {
       if (alpha > 0) requestAnimationFrame(fade);
       else {
         fading = false;
-        $('trackingLabel').textContent = 'Ищем метку…';
+        $('trackingLabel').textContent = searching;
       }
     }
     function fail(message) {
@@ -223,7 +237,8 @@ export function connectAR(view, $, notify, openDialog) {
           Number.isFinite(expected) && Math.abs(expected - start) < 250 ? expected : start;
       } catch {
         bitmap?.close?.();
-        if (demo) fail('Не удалось запустить демо.');
+        if (demo)
+          fail(en ? 'Unable to start the preview. Please reload.' : 'Не удалось запустить демо.');
         else capture.fallback(path);
       }
     }
@@ -237,12 +252,18 @@ export function connectAR(view, $, notify, openDialog) {
         window.dispatchEvent(new CustomEvent('lumo:camera', { detail: { track: capture, optical } }));
       } else if (!demo) {
         if (!window.isSecureContext)
-          return fail('Для камеры откройте студию по HTTPS или на 127.0.0.1.');
+          return fail(
+            en
+              ? 'Open the HTTPS version to use the camera.'
+              : 'Для камеры откройте студию по HTTPS или на 127.0.0.1.'
+          );
         if (!navigator.mediaDevices?.getUserMedia)
           return fail(
-            'Браузер не предоставляет доступ к камере. Откройте студию в отдельной вкладке или выберите демо.'
+            en
+              ? 'Open this page in Safari or Chrome to use the camera.'
+              : 'Браузер не предоставляет доступ к камере. Откройте студию в отдельной вкладке или выберите демо.'
           );
-        $('trackingLabel').textContent = 'Ждём доступа к камере…';
+        $('trackingLabel').textContent = en ? 'Waiting for camera access…' : 'Ждём доступа к камере…';
         const acquired = await navigator.mediaDevices.getUserMedia({
           video: {
             ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: { ideal: 'environment' } }),
@@ -258,7 +279,7 @@ export function connectAR(view, $, notify, openDialog) {
         }
         stream = acquired;
         const track = stream.getVideoTracks()[0];
-        track.onended = () => fail('Камера отключена.');
+        track.onended = () => fail(en ? 'Camera disconnected.' : 'Камера отключена.');
         capture = createCapture(
           stream,
           video,
@@ -273,10 +294,10 @@ export function connectAR(view, $, notify, openDialog) {
               detail: { track, optical, probeDraw: poseProbe ? view.probeDraw : undefined },
             })
           );
-        $('trackingLabel').textContent = 'Ищем метку…';
+        $('trackingLabel').textContent = searching;
         const choice = $('cameraChoice');
         const current = track.getSettings().deviceId;
-        choice.add(new Option(track.label || 'Камера', current || ''));
+        choice.add(new Option(track.label || (en ? 'Camera' : 'Камера'), current || ''));
         choice.disabled = true;
         $('cameraInfo').hidden = false;
         // A denied camera list must not block an already granted live stream.
@@ -287,7 +308,9 @@ export function connectAR(view, $, notify, openDialog) {
             devices = available.filter((x) => x.kind === 'videoinput' && x.deviceId);
             if (devices.length < 2) return;
             choice.replaceChildren(
-              ...devices.map((d, i) => new Option(d.label || 'Камера ' + (i + 1), d.deviceId))
+              ...devices.map(
+                (d, i) => new Option(d.label || (en ? 'Camera ' : 'Камера ') + (i + 1), d.deviceId)
+              )
             );
             const selected = devices.find(
               (d) => d.deviceId === current || (!current && d.label === track.label)
@@ -308,7 +331,7 @@ export function connectAR(view, $, notify, openDialog) {
         };
         clockRAF = requestAnimationFrame(tick);
       }
-      const workerURL = new URL('../worker.js', location.href);
+      const workerURL = new URL(workerPath, location.href);
       if (measure && query.has('compareResolution'))
         workerURL.searchParams.set('compareResolution', '1');
       if (optical) workerURL.searchParams.set('optical', '1');
@@ -316,6 +339,12 @@ export function connectAR(view, $, notify, openDialog) {
       let ready = false;
       worker.onerror = (error) => {
         console.error('AR worker', error.message || 'Module load failed');
+        if (en)
+          return fail(
+            ready
+              ? 'Tracking stopped. Try again.'
+              : 'Cannot load the tracker. Check your connection and reload.'
+          );
         fail(
           ready
             ? 'Трекер остановился при обработке кадра. Попробуйте ещё раз.'
@@ -332,6 +361,12 @@ export function connectAR(view, $, notify, openDialog) {
         if (data.error && ['video', 'track'].includes(data.path)) return capture.fallback(data.path);
         if (data.error) {
           console.error('AR tracker', data.error);
+          if (en)
+            return fail(
+              ready
+                ? 'Unable to process the video. Try a different camera.'
+                : 'The tracker could not start. Check your connection and browser support for WebAssembly SIMD and OffscreenCanvas.'
+            );
           if (ready)
             return fail(
               /OffscreenCanvas/i.test(data.error)
@@ -396,7 +431,7 @@ export function connectAR(view, $, notify, openDialog) {
             ctx.drawImage(image, 0, 0, w, h);
           } catch {
             if (data.timings.returnFrame) return capture.fallback(data.path);
-            return fail('Не удалось показать кадр камеры.');
+            return fail(en ? 'Unable to display the camera feed.' : 'Не удалось показать кадр камеры.');
           } finally {
             image.close();
           }
@@ -567,15 +602,11 @@ export function connectAR(view, $, notify, openDialog) {
               },
             })
           );
-        const state =
-          {
-            tracking: 'Метка найдена',
-            partial: 'Видна часть метки',
-            predicted: 'Прогноз',
-            fading: 'Теряем метку',
-          }[filtered.state] || 'Наведите камеру на метку';
-        const seconds = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' с';
-        const label = (demo ? 'Демо · ' : '') + state + (holdMs ? ' · ' + seconds(holdMs) : '');
+        const state = states[filtered.state] || (en ? searching : 'Наведите камеру на метку');
+        const seconds = (ms) =>
+          en ? (ms / 1000).toFixed(1) + ' s' : (ms / 1000).toFixed(1).replace('.', ',') + ' с';
+        const label =
+          (demo ? (en ? 'Demo · ' : 'Демо · ') : '') + state + (holdMs ? ' · ' + seconds(holdMs) : '');
         if ($('trackingLabel').textContent !== label) $('trackingLabel').textContent = label;
         if (!demo) {
           // A median period can still read "30" when the worker misses one in ten.
@@ -589,15 +620,21 @@ export function connectAR(view, $, notify, openDialog) {
               av ? capture : stream.getVideoTracks()[0]
             ).getSettings();
             const size = width && height ? width + ' × ' + height + ' · ' : '';
-            $('fps').textContent = Math.round(hz) + ' кадр/с';
-            $('fps').title = size + 'Обработано ' + hz.toFixed(1).replace('.', ',') + ' кадр/с';
+            $('fps').textContent = Math.round(hz) + (en ? ' fps' : ' кадр/с');
+            $('fps').title = en
+              ? size + hz.toFixed(1) + ' fps'
+              : size + 'Обработано ' + hz.toFixed(1).replace('.', ',') + ' кадр/с';
             if (!measure && lightHint(received, frameRate, hz, received - start))
-              notify('Кадры приходят редко. Попробуйте лучше осветить метку без бликов.');
+              notify(
+                en
+                  ? 'Try brighter, even light on the marker.'
+                  : 'Кадры приходят редко. Попробуйте лучше осветить метку без бликов.'
+              );
             lastRate = received;
           }
         }
         const title =
-          'Самое долгое удержание ' +
+          (en ? 'Longest hold ' : 'Самое долгое удержание ') +
           seconds(longestHoldMs) +
           (K.source === 'profile' ? ' · Профиль камеры' : '');
         if ($('status').title !== title) $('status').title = title;
@@ -605,17 +642,18 @@ export function connectAR(view, $, notify, openDialog) {
         else capture.ready();
       };
     } catch (e) {
-      fail(cameraError(e));
+      fail(cameraError(e, en));
     }
   }
   $('placement').onclick = view.switchPlacement;
   $('startAR').onclick = () => start(false);
   $('testAR').onclick = () => start(true);
   $('mode3').onclick = stop;
-  $('modeAR').onclick = () => {
-    if (!active) openDialog('ar');
-  };
-  $('showAR').onclick = () => (active ? stop() : openDialog('ar'));
+  if ($('modeAR'))
+    $('modeAR').onclick = () => {
+      if (!active) openDialog('ar');
+    };
+  if ($('showAR')) $('showAR').onclick = () => (active ? stop() : openDialog('ar'));
   $('cameraChoice').onchange = (e) => start(false, e.target.value);
   $('flip').onclick = () => {
     const current = stream?.getVideoTracks()[0].getSettings().deviceId;

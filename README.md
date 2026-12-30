@@ -1,183 +1,135 @@
-# AR-Robo · Трекинг печатного маркера в Three.js
+<a href="https://la6su.github.io/AR-Robo/"><img src="docs/images/cover.png" width="100%" alt="AR-Robo — Draw a character. Animate it. See it on a real marker."></a>
 
-**Версия `tracker-v1.0.0`** · Прототип для одной подвижной плоской метки. [Результаты проверки на ZET и ограничения](results/studio/rigged/zet-fast-return-live.md)
+<p align="center">
+  <strong><a href="https://la6su.github.io/AR-Robo/">Try AR on your phone</a></strong> &nbsp; · &nbsp;
+  <a href="https://la6su.github.io/AR-Robo/?demo=1">Watch without a camera</a> &nbsp; · &nbsp;
+  <a href="https://la6su.github.io/AR-Robo/tracker.html?partial=1">Tracker lab</a> &nbsp; · &nbsp;
+  <a href="https://la6su.github.io/AR-Robo/studio/?sample=ray">Lumo Studio</a> &nbsp; · &nbsp;
+  <a href="README.ru.md">Русский</a>
+</p>
 
-## Быстрый запуск
+**AR-Robo** tracks a printed AprilTag in the browser and places an animated Three.js model on it. The demo starts with Ray, a hand-drawn stingray. Move the marker, tilt it, or cover one edge and watch how Ray follows.
 
-Для готовой сборки нужен Node.js 22 или новее. Из корня проекта запустите `npm start`, откройте [ската в Lumo](http://127.0.0.1:8079/studio/?sample=ray&background=native&flow=1) и нажмите «Показать в AR». Разрешите доступ к камере и покажите ей [печатную метку ID 0](lab/tag36h11-0.svg).
+<table>
+<tr>
+<td width="50%"><a href="https://la6su.github.io/AR-Robo/tracker.html?partial=1"><img src="docs/images/partial-tracking.gif" width="100%" alt="The robot follows a turning tag as a mask briefly covers its right half"></a></td>
+<td width="50%"><a href="https://la6su.github.io/AR-Robo/?demo=1"><img src="docs/images/ray-tracking.gif" width="100%" alt="Ray flaps its fins above a moving marker on a dark grid"></a></td>
+</tr>
+<tr>
+<td valign="top"><strong>Tracker lab</strong><br>The orange box marks the search area. The dotted purple outline shows where the tracker estimates a partly hidden tag.</td>
+<td valign="top"><strong>Ray in AR</strong><br>The drawing keeps its original colors and outline. A skeleton animates the fins and tail while the tracker moves the entire model.</td>
+</tr>
+</table>
 
-Чтобы установить зависимости, пересобрать студию и проверить трекер на сохранённых данных без камеры, выполните
+Both loops use a simulated camera. The detector receives pixels and estimates the pose for each frame. [Run the same demo live](https://la6su.github.io/AR-Robo/?demo=1).
+
+## Try it on your phone
+
+<table>
+<tr>
+<td align="center" width="44%"><strong>1 · Open on your phone</strong><br><a href="https://la6su.github.io/AR-Robo/"><img src="lab/phone.svg" width="185" alt="QR code for the AR-Robo demo"></a></td>
+<td align="center" width="56%"><strong>2 · Point at this marker</strong><br><a href="https://la6su.github.io/AR-Robo/studio/marker.html"><img src="lab/tag36h11-0.svg" width="288" alt="AprilTag 36h11, ID 0. Keep all four corners visible for the first detection."></a></td>
+</tr>
+</table>
+
+1. Leave this page open on a second screen. Scan the **QR code** or [open the demo](https://la6su.github.io/AR-Robo/) on your phone.
+2. Tap **Start camera** and allow camera access. Aim at the **AprilTag** on the right, with all four corners in view. [Enlarge the marker](https://la6su.github.io/AR-Robo/studio/marker.html) if needed.
+3. Switch between **Flat** and **Upright** to change how Ray sits on the marker. Tap **×** to stop the camera.
+
+**One screen?** [Print the SVG](lab/tag36h11-0.svg) at actual size, with an 80 mm black square and its white margin. A screen works for a quick preview. For measurements, use a print at the configured size.
+
+The demo processes video on your device and requests no audio. It needs no account, API key, or installation. Use a current browser with WebGL 2, WebAssembly SIMD and OffscreenCanvas. If an in-app browser blocks the camera, open the link in Safari or Chrome.
+
+## From sketch to animation
+
+<a href="https://la6su.github.io/AR-Robo/studio/?sample=ray"><img src="results/studio/rigged/studio.png" width="100%" alt="Lumo Studio with the original turquoise stingray, animation timeline, five clips and model library"></a>
+
+**Lumo Studio** lets you draw a character, load a GLB, or experiment with the included models. The phone demo is in English. The full studio, tracker controls and research notes are in Russian.
+
+| Try it | What to look for |
+| --- | --- |
+| [Inspect Ray’s joints](https://la6su.github.io/AR-Robo/studio/?draw=rigged) | Toggle **Суставы** to see how the joints map to the original drawing. Adjust the depth slider and compare the mesh. |
+| [Draw your own](https://la6su.github.io/AR-Robo/studio/?draw) | Make one closed silhouette on a light background. Pick a motion and press **В студию** to open the result in 3D. |
+| [Try the rocket](https://la6su.github.io/AR-Robo/studio/?sample=flight) | Play the animation and inspect the two exhaust flames. Each has its own animation track. |
+| [Import a GLB](https://la6su.github.io/AR-Robo/studio/) | Choose **Загрузить**. Embedded clips appear in the animation list. Static meshes get simple whole-object motions. |
+
+[Ray GLB](results/studio/rigged/ray.glb) · [Swimming clip](results/studio/rigged/swim.mp4) · [Rig overlay](results/studio/rigged/map.png) · [Rocket GLB](results/studio/vision/flight-fit.glb) · [Robot GLB](results/studio/Bip.glb)
+
+The drawing tool builds a textured mesh from the contour. An optional vision model can suggest parts, depth and joints. The [rig builder](src/studio/rig.js) fits those points to the silhouette, assigns skin weights and generates animation clips. Ray ships with [saved joint data](lab/studio/sketch-rig.json), so you can explore the full example offline after cloning.
+
+## How tracking works
+
+- **Detect.** [AprilTag 3 in WebAssembly](src/bridge.c) runs in a [Web Worker](lab/worker.js). The tracker searches for tag36h11, ID 0, then narrows the search around the previous corners.
+- **Estimate pose.** The [pose solver](lab/tracker.js) compares candidate poses by reprojection error. You can supply calibrated intrinsics or let the app estimate focal length.
+- **Bridge short gaps.** [Optical flow](lab/flow.js) and [visible tag edges](lab/partial.js) help during partial occlusion. If measurements disappear, the model briefly follows the predicted pose and fades. A fresh detection brings it back with a [smooth correction](src/studio/recovery.js).
+- **Measure continuity.** The [tracker lab](https://la6su.github.io/AR-Robo/tracker.html?partial=1) separates uninterrupted ID reads from held poses. Choose **Полметки** to mask half the tag or **За край** to move it halfway out of frame. **Сохранить замеры** exports a JSON trace.
+
+<details>
+<summary><strong>Run the detector on one frame</strong></summary>
+
+Save this example as `tracker-example.mjs` in the repository root and run `node tracker-example.mjs`. It uses a generated frame, so it works without a camera.
+
+```js
+import { createTracker } from './lab/tracker.js'
+import { frame } from './lab/fixtures.js'
+
+const tracker = await createTracker({ id: 0, size: 0.08 })
+const { gray, width, height } = frame(0, 160)
+const { hit } = tracker.track({ gray, width, height })
+
+if (hit) {
+  console.log(hit.id, hit.corners)
+  console.log(hit.pose.R, hit.pose.t, hit.pose.rms)
+}
+```
+
+The input is one byte of luminance per pixel. The size is the black square’s edge in metres. The pose contains a rotation matrix, translation in metres and RMS reprojection error in pixels. Reuse the tracker across frames for adaptive search.
+
+</details>
+
+### What we measured
+
+The [ZET webcam experiment](results/studio/rigged/zet-fast-return-live.md) used 80 passes of a moving marker on a monitor, Yandex Browser and a 1280 × 720 stream at 30 fps. The camera saw the source marker, the displayed video and Ray in the same shot.
+
+| Optical measurement | Median | p95 | Valid passes |
+| --- | ---: | ---: | ---: |
+| Marker motion → displayed camera video | 107.6 ms | 128.5 ms | 80 |
+| Marker motion → Ray on screen | 159.1 ms | 193.1 ms | 78 |
+| Ray’s lag behind the displayed marker after occlusion | 51.0 ms | 79.1 ms | 78 |
+
+These timings describe this desktop setup. Phone latency depends on the camera, browser and display. In two passes Ray faded out before the measurement point, so those timings were excluded. [Raw measurements](results/studio/rigged/fast-return-live-yandex-1798644846416.json) · [Research log in Russian](README.ru.md)
+
+## Run locally
+
+Node.js 22 or later can serve the checked-in browser bundles.
+
+```sh
+git clone https://github.com/la6su/AR-Robo.git
+cd AR-Robo
+npm start
+```
+
+Open [the English demo](http://127.0.0.1:8079/demo.html), [the tracker](http://127.0.0.1:8079/?partial=1) or [Lumo Studio](http://127.0.0.1:8079/studio/?sample=ray). The server binds to loopback. For a phone, use the [hosted HTTPS demo](https://la6su.github.io/AR-Robo/).
+
+**Optional AI setup.** Copy [`.env.example`](.env.example) to `.env`, set your provider and model, and run `npm run start:configured` instead of `npm start`. Keep credentials on your local server. GitHub Pages serves static files only. Generating with AI sends the prompt and any selected drawing to the provider you choose.
+
+<details>
+<summary><strong>Rebuild, test and prepare the static site</strong></summary>
 
 ```sh
 npm ci
 npm run build:studio
 npm test
+npm run setup:studio:browser
+npm run test:studio:browser
+npm run test:pages
+npm run build:pages
 ```
 
-Для генерации через свой API скопируйте [`.env.example`](.env.example) в `.env`, укажите настройки провайдера и выполните `npm run start:configured` вместо `npm start`. [Подробная настройка ИИ](results/studio/README.md#настройка-сервера)
+The Pages build prints the path to a fresh directory under `.work/`. Its contents are served from the root of `gh-pages`. The browser tests use generated camera frames and a mock provider. To replay the recorded recovery experiment, run `npm run bench:fast-return:live`.
 
-## Трекер
+</details>
 
-**Выбор для первого релиза** — квадрат AprilTag 36h11, однопоточное ядро AprilTag 3 на C в WASM SIMD, обработка в Web Worker, поза и изображение из одного кадра. Собственная часть проекта отвечает за выбор области поиска, проверку позы, передачу кадров, интеграцию с Three.js и измерения. Переписывать декодер и обучать сеть для первой версии оснований пока нет.
+## Acknowledgements
 
-[Стенд на этом компьютере](http://127.0.0.1:8079/) · [Маркер для печати](lab/tag36h11-0.svg) · [Стенд на десктопе](results/holding.png) · [Мобильный вид](results/holding-mobile.png) · [Удержание и замеры ZET](results/holding.md)
-
-**[Эксперимент с частичной видимостью](http://127.0.0.1:8079/?partial=1)** продолжает сопровождение ранее распознанного ID 0 по видимым границам ячеек до 1,2 с. В демо доступны «Полметки» и «За край». [Результаты, ограничения и воспроизведение](results/partial.md). При обычном запуске режим выключен.
-
-## Lumo · студия моделей и анимаций
-
-[Открыть студию](http://127.0.0.1:8079/studio/) · [Инструкция и подключение ИИ](results/studio/README.md) · [Пример GLB с пятью клипами](results/studio/Bip.glb)
-
-Соберите игрушку без подключения, создайте модель по описанию или рисунку через выбранный API либо откройте свой GLB. Тот же объект с выбранной анимацией можно увидеть на метке, сохранить в браузере или скачать.
-
-В [редакторе рисунков](http://127.0.0.1:8079/studio/?draw=sketch) Lumo создаёт округлую сетку из раскрашенного контура и добавляет скелет. В режиме ИИ провайдер описывает связанные объёмы и подвижные детали. [Примеры двух режимов и анимированные GLB](results/studio/generation/README.md).
-
-[Скат с автоматической разметкой](http://127.0.0.1:8079/studio/?sample=ray) сохраняет исходный рисунок. Модель зрения размечает части и суставы, а Three.js строит сетку переменной толщины и анимирует её. [Видео, GLB и проверка сохранности рисунка](results/studio/rigged/README.md).
-
-В «Показать в AR» → «Видеофон и профиль камеры» можно выбрать совместный вывод кадра и модели или прямое видео под прозрачным WebGL. [Открыть ската с прогнозом](http://127.0.0.1:8079/studio/?sample=ray&background=native) · [Замеры на ZET в Safari и Яндексе](results/studio/rigged/zet-layers.md).
-
-[Режим «Прогноз и оптический поток»](http://127.0.0.1:8079/studio/?sample=ray&background=native&flow=1) даёт раннюю оценку резкого сдвига, стабилизирует угол и глубину и добавляет промежуточную отрисовку при плавном движении. [Сравнение задержки и дрожи на ZET](results/studio/rigged/zet-flow.md).
-
-[Проверка выдержки ZET в Safari и Яндексе](results/studio/rigged/zet-exposure.md) сравнивает автоэкспозицию и 8,3 мс при 720p30. Управление камерой через USB используется только на локальном стенде с флагом `--exposure`.
-
-[AVFoundation и NV12 в WebGL2](results/studio/rigged/zet-capture.md) · [Сравнение с getUserMedia](results/studio/rigged/zet-capture.html). Локальный тест на Mac запускается с `--av`, контроль с `--reference`. В обычной студии захват остаётся браузерным.
-
-[Дрейф ската на реальной метке](results/studio/rigged/zet-drift.md) · [График положения и поворота](results/studio/rigged/zet-drift.html). Команда `node scripts/studio/zet-web.mjs yandex --drift` запускает три этапа с обратным отсчётом.
-
-При повторном захвате ещё видимой метки студия плавно корректирует положение, глубину и поворот за 50–120 мс. [Сравнение на журнале ZET](results/studio/rigged/zet-recovery.md) · [Интерактивный график](results/studio/rigged/zet-recovery.html). Для повтора без камеры выполните `npm run bench:recovery`.
-
-[Живой замер с перекрытием рукой](results/studio/rigged/zet-recovery-live.md) · [Графики возвратов](results/studio/rigged/zet-recovery-live.html). Команда `node scripts/studio/zet-web.mjs yandex --recovery` запускает тест с подсказками и измеряет целевую и отрисованную позиции на каждом вызове Three.js.
-
-После потери студия плавно проявляет модель за 80 мс. При смене направления и неравномерной доставке кадров прогноз сокращается. [Повтор замера ZET](results/studio/rigged/zet-return-replay.md) · [Сравнение версий](results/studio/rigged/zet-return-replay.html). Команда `npm run bench:return` выполняет расчёт без камеры.
-
-[Резкие развороты и перекрытия рукой на ZET](results/studio/rigged/zet-turns-live.md) · [Графики появления и возврата](results/studio/rigged/zet-turns-live.html). Команда `node scripts/studio/zet-web.mjs yandex --turns` запускает пять этапов с подсказками и сохраняет изменения непрозрачности и прогноз до и после торможения.
-
-После частичного наблюдения по оптическому потоку студия кратко продолжает подтверждённое движение с затуханием скорости. [Проверка на сохранённых данных ZET](results/studio/rigged/zet-coast-replay.md) · [Сравнение траекторий](results/studio/rigged/zet-coast-replay.html). Команда `npm run bench:coast` выполняет повтор без камеры.
-
-[Два прохода с разворотом за ладонью](results/studio/rigged/zet-hidden-turns.md) · [График отставания и опережения](results/studio/rigged/zet-hidden-turns.html). Для повторного анализа без камеры используйте `npm run bench:hidden-turns`. Команды `node scripts/studio/zet-web.mjs yandex --hidden-turns` и `node scripts/studio/zet-web.mjs yandex --edge-turns` запускают живые серии на 69 и 35 секунд после подготовки.
-
-[Автоматический стенд с движущейся меткой и перекрытием](results/studio/rigged/zet-sweep.md) · [Сравнение 54 разворотов ската на ZET](results/studio/rigged/sweep-yandex-1798618566329-analysis.html). Команда `npm run camera:sweep` запускает новый двухминутный замер в Яндекс Браузере на Mac. Камера должна видеть всё окно. Команда `npm run bench:sweep` пересчитывает сохранённую серию без камеры.
-
-Студия плавно ограничивает дальность прогноза по размеру метки и последней скорости. [Развороты и движение прямо за преградой](results/studio/rigged/zet-range.md) · [Парные траектории до и после](results/studio/rigged/range-yandex-1798620292200-analysis.html). На Mac с ZET команда `npm run camera:range` запускает 108 проходов за три минуты. Команда `npm run bench:range` пересчитывает сохранённые результаты без камеры.
-
-В режиме AR студия показывает имя камеры и измеренную частоту кадров. При нескольких камерах нажмите на имя, чтобы выбрать источник. Студия подстраивает окно удержания под частоту потока в пределах 150–260 мс. Лабораторный стенд на главной странице использует исходный интервал 150 мс для воспроизводимости прежних тестов. [Как устроены захват и прогноз в студии](results/studio/README.md#ar-и-измерения)
-
-В режиме «Прогноз и оптический поток» студия сохраняет подтверждённую скорость при коротком пропуске и плавно тормозит в пределах 18% ширины метки. [Проверка ската на ZET](results/studio/rigged/zet-velocity.md) · [Интерактивные графики 108 проходов](results/studio/rigged/velocity-yandex-1798621122758-analysis.html). Команда `npm run camera:velocity` запускает новый замер. Команда `npm run bench:velocity` пересчитывает эту серию без камеры.
-
-При большом отставании после двух уверенных чтений ID студия быстрее завершает коррекцию положения. [Проверка возврата на данных ZET](results/studio/rigged/zet-catchup.md) · [Проход № 92 и ещё девять случаев](results/studio/rigged/velocity-yandex-1798621122758-catchup.html). Для повторного расчёта без камеры используйте `npm run bench:catchup`.
-
-[Живая проверка адаптивного возврата на ZET](results/studio/rigged/zet-catchup-live.md) · [Сравнение шага и отставания ската](results/studio/rigged/catchup-yandex-1798622650124-analysis.html). Команда `npm run camera:catchup` повторяет условия прохода № 92 и отдельно проверяет позднее открытие. Команда `npm run bench:catchup:live` пересчитывает эту серию без камеры.
-
-При повторном захвате скорость оценивается по интервалам видеокадров, а плавная коррекция следует времени отрисовки. [Повтор замера ZET с раздельными часами](results/studio/rigged/zet-clocks.md) · [График № 52 и ещё 55 возвратов](results/studio/rigged/catchup-yandex-1798622650124-clocks.html). Команда `npm run bench:clocks` сравнивает обе версии адаптивного возврата без камеры.
-
-[Торможение ската на реальной ZET](results/studio/rigged/zet-braking.md) · [80 проходов по условиям № 52 и № 57](results/studio/rigged/braking-yandex-1798624124069-analysis.html) · [32 контрольных повтора](results/studio/rigged/braking-control-yandex-1798624359009-analysis.html). Для повторного расчёта без камеры используйте `npm run bench:braking` и `npm run bench:braking:control`.
-
-При повторном захвате после двух уверенных чтений студия плавно распределяет торможение на последние такты отрисовки. [Проверка по журналам ZET](results/studio/rigged/zet-soft-brake.md) · [Проход № 11](results/studio/rigged/braking-yandex-1798624124069-soft-brake.html#11) · [Контроль № 19 и № 23](results/studio/rigged/braking-control-yandex-1798624359009-soft-brake.html#19). Команда `npm run bench:soft-brake` повторяет сравнение без камеры.
-
-[Проверка плавного торможения на реальной ZET](results/studio/rigged/zet-soft-brake-live.md) · [Графики 67 адаптивных возвратов](results/studio/rigged/soft-brake-live-yandex-1798626680318-analysis.html). В 21 повторе с близкими условиями остановка стала мягче, а ранний рывок вырос. Команда `npm run bench:soft-brake:live` проверяет сохранённые пары. Команда `npm run camera:soft-brake` открывает новый замер в Яндекс Браузере.
-
-Для крупных смещений при отрисовке около 60 Гц студия дополнительно сглаживает движение на первых тактах. [Повтор журнала ZET](results/studio/rigged/zet-jerk.md) · [Рывок в № 80](results/studio/rigged/soft-brake-live-yandex-1798626680318-jerk-limit.html#80). Команда `npm run bench:jerk` сравнивает версии с одинаковым временем завершения коррекции без камеры.
-
-[Проверка ограничения рывка на ZET](results/studio/rigged/zet-jerk-live.md) · [Ближайший повтор № 80](results/studio/rigged/jerk-live-yandex-1798630558113-analysis.html#48). В 29 повторах с близкими условиями медиана раннего пика снизилась на 33%, время совмещения сохранилось. Команда `npm run bench:jerk:live` проверяет измеренные пары, а `npm run camera:jerk` запускает 64 новых прохода в Яндекс Браузере.
-
-Если при повторном захвате цель продолжает быстро двигаться в сторону возврата, студия учитывает сдвиг между первыми подтверждениями. [Компенсация движения цели](results/studio/rigged/zet-target-motion.md) · [Графики № 26](results/studio/rigged/jerk-live-yandex-1798630558113-target-motion.html#26). Команда `npm run bench:target-motion` сравнивает версии по сохранённому журналу ZET.
-
-[Проверка компенсации на ZET](results/studio/rigged/zet-target-motion-live.md) · [Ближайший повтор № 31](results/studio/rigged/motion-live-yandex-1798631952235-analysis.html#31). В 22 парах с продолжающимся движением компенсация уменьшила ранний рывок и ошибку положения. В 17 из них поздний пик вырос около 74 мс. Команда `npm run bench:target-motion:live` проверяет измеренные пары.
-
-[Откуда взялось запаздывание](results/studio/rigged/zet-response.md). Для проверки обычного отклика ската запускайте `npm run camera:target-motion`. В 32 проходах чередуются открытая и перекрытая метки. Команда `npm run camera:target-motion:stress` повторяет 80 проходов со специально отброшенными чтениями и паузой 23 мс. Для сравнения сохранённых журналов без камеры есть `npm run bench:response`.
-
-[Проверка отклика без задержек стенда](results/studio/rigged/zet-response-live.md) · [Графики 32 проходов](results/studio/rigged/response-yandex-1798632917743-response.html). На прямой скат отстал от видео метки на 27,6 мс в медиане. При выходе из-за центральной маски отставание составило 64,9 мс. Команда `npm run bench:response:live` пересчитывает сравнение с ранними замерами и стресс-тестом.
-
-[Краткие пропуски ID](results/studio/rigged/zet-resume.md) · [Сравнение привязки в № 31](results/studio/rigged/response-yandex-1798632917743-resume.html#31). При согласованном движении метки студия сохраняет срок текущей коррекции положения. В повторе № 31 совмещение после принятого ID наступило через 131,3 мс вместо 226,2 мс. Команда `npm run bench:resume` проверяет 32 прохода по сохранённому журналу.
-
-[Проверка на ZET в условиях № 31](results/studio/rigged/zet-resume-live.md) · [Второй возврат в № 40](results/studio/rigged/resume-live-yandex-1798636869451-resume.html#40). Из 19 коротких пропусков в 80 проходах удалось избежать 11 перезапусков. Во всех 11 случаях ошибка уменьшилась, в семи вырос локальный рывок. Для замера есть команда `npm run camera:resume`, для повторного расчёта без камеры — `npm run bench:resume:live`.
-
-[Первый шаг после паузы](results/studio/rigged/zet-first-step.md) · [Графики 80 проходов](results/studio/rigged/resume-live-yandex-1798636869451-first-step.html#4). В № 4, 40 и 50 локальный пик рывка уменьшился на 9,5–16,6% без роста отставания по кадрам камеры. Начальная коррекция после перекрытия осталась прежней. Для повтора по сохранённым данным используйте `npm run bench:first-step`.
-
-[Ускоренный возврат при уверенном захвате](results/studio/rigged/zet-fast-return.md) · [Сравнение всех проходов](results/studio/rigged/resume-live-yandex-1798636869451-fast-return.html). Повтор на 80 проходах дал снижение медианы среднего отставания за первые 120 мс с 22,55 до 15,68 px. В шести проходах были небольшие локальные всплески, пик рывка за весь возврат не вырос ни в одном. Для пересчёта без камеры используйте `npm run bench:fast-return`.
-
-[Ускоренный возврат на реальной ZET](results/studio/rigged/zet-fast-return-live.md) · [Оптическая задержка](results/studio/rigged/fast-return-live-yandex-1798644846416-response.html) · [Рывок в № 39](results/studio/rigged/fast-return-live-yandex-1798644846416-fast-return.html#39). В 78 измеримых проходах из 80 медиана полной задержки составила 159,1 мс. Пара на одних и тех же кадрах показала снижение пика раннего рывка на 26,5% в медиане. Команда `npm run bench:fast-return:live` пересчитывает журнал, а `npm run camera:fast-return` запускает новый замер.
-
-## Запуск
-
-В корне проекта выполните `npm start` и откройте [127.0.0.1:8079](http://127.0.0.1:8079/). Команда запускает локальный сервер Node.js 22 или новее. Для просмотра готовой сборки установка пакетов не нужна. Для телефона разместите содержимое [lab](lab/) на статическом HTTPS-хосте с MIME `application/wasm`. Камера включается по кнопке. Обработка и экспорт статистики локальные. Поддержка WASM SIMD, Worker и OffscreenCanvas 2D обязательна, WebGL 2 нужен для робота.
-
-1. В демо движется синтетический отпечаток. Детектор получает пиксели и сам восстанавливает позу. Попробуйте уменьшить сторону до 32 px, включить границы поиска и сравнить три режима.
-2. Распечатайте [SVG](lab/tag36h11-0.svg) без подгонки к странице, на матовой бумаге с жёсткой плоской основой. Измерьте внешнюю сторону **чёрного квадрата**. Она должна быть 80 мм. Весь SVG с белыми полями имеет размер 120 × 120 мм. Не обрезайте белые поля вплотную к коду.
-3. Нажмите «Включить камеру». Бирюзовый контур показывает измеренные углы, оранжевый пунктир показывает область, в которой искали. Кнопка «Сохранить замеры» выгружает до 120 последних обработанных кадров в JSON, без изображений. Сводка удержания охватывает весь прогон. При смене режима счётчики сбрасываются.
-4. В демо нажмите «100 мс», «1 секунда» или «За край». В режиме камеры доступен отдельный замер неподвижной метки за 10 секунд с полным экспортом и загрузкой профиля камеры. [Методика и ограничения](results/holding.md).
-
-## Откуда берётся выигрыш
-
-[AprilTag](https://april.eecs.umich.edu/software/apriltag) кодирует короткий ID и задаёт известную геометрию. Если нужен URL, разместите отдельный QR-код за белым полем. Стандартный [BarcodeDetector](https://wicg.github.io/shape-detection-api/#barcode-detection-api) возвращает данные и углы поддерживаемых штрихкодов. Стандартного результата с позой AprilTag у него нет. Разработчики AprilTag обычно рекомендуют tagStandard41h12. Для сравнения с ArUco они рекомендуют [tag36h11](https://github.com/AprilRobotics/apriltag/tree/v3.4.5#choosing-a-tag-family). Мы выбрали его, чтобы разные детекторы можно было проверить на одной распечатке и одних записях.
-
-**Первое появление.** В MindAR ветка image-target использует [TF.js, WebGL и FREAK](https://github.com/hiukim/mind-ar-js/blob/master/src/image-target/detector/detector.js), [сопоставление признаков и RANSAC](https://github.com/hiukim/mind-ar-js/blob/master/src/image-target/matching/matching.js), затем [слежение по участкам эталона](https://github.com/hiukim/mind-ar-js/blob/master/src/image-target/tracker/tracker.js). [MediaPipe](https://github.com/hiukim/mind-ar-js/blob/master/src/face-target/face-mesh-helper.js) и [OpenCV](https://github.com/hiukim/mind-ar-js/blob/master/src/face-target/face-geometry/estimator.js) задействованы в ветке для лиц. Для старого проекта полезно проверить `warmupTolerance: 0` и `1`. При стандартном значении 5 показ разрешается на шестом успешном цикле. Если идёт 30 успешных циклов в секунду, дополнительные пять занимают примерно 167 мс. Это расчёт по [контроллеру MindAR](https://github.com/hiukim/mind-ar-js/blob/master/src/image-target/controller.js#L204-L251), без учёта прогрева GPU, загрузки и первого поиска. Обязательно измерить ложные появления. Прямого замера MindAR или AR.js в этой работе нет.
-
-**Устойчивое сопровождение.** Стенд выполняет повторное декодирование на каждом обработанном кадре. «Кадр 1:1» ищет контуры на всём кадре анализа. «Кадр ½» уменьшает вдвое обе оси только при поиске четырёхугольников, декодирование использует исходные пиксели. В «Авто» после захвата переходим к области вокруг прошлых углов с запасом. Для стороны меньше 72 px ищем там с полным разрешением. При срыве локального поиска повторяем поиск по всему текущему кадру. При длительном отсутствии метки каждый четвёртый поиск идёт в полном разрешении. Это стартовые эвристики. Если цель занимает почти весь кадр, экономия на обрезке исчезает. [Реализация](lab/tracker.js) · [Параметры AprilTag](https://github.com/AprilRobotics/apriltag/blob/v3.4.5/apriltag.h).
-
-**Поза.** Для ID 0 принимаем не более одной исправленной ошибки и `decision_margin ≥ 20`. Этот показатель оценивает чтение кода. Точность углов проверяется отдельно. [Ортогональные итерации AprilTag](https://github.com/AprilRobotics/apriltag/blob/v3.4.5/apriltag_pose.h) дают до двух кандидатов. Проверяем положительную глубину, считаем RMS репроекции четырёх углов, при почти равных решениях учитываем предыдущий поворот. Это уменьшает риск [переворота плоской метки](https://github.com/tobycollins/IPPE). Первый прошедший проверку результат виден сразу. Для показа робота [отдельный фильтр](lab/continuity.js) сглаживает перенос и вращение. При резком движении вес новой позы растёт до единицы. В обычном режиме при пропуске используем ограниченный прогноз до 150 мс после последней подтверждённой позы, затем плавно скрываем модель за 200 мс. При высокой скорости эти интервалы сокращаются до 34 и 55 мс. Измерения, прогноз и затухание различаются в JSON. [Счётчики](lab/metrics.js) исключают затухание из непрерывного удержания.
-
-**Синхронизация.** На каждый [requestVideoFrameCallback](https://web.dev/articles/requestvideoframecallback-rvfc) допускается максимум один кадр в работе. Занятый Worker пропускает новый запрос. Передаём [VideoFrame](https://www.w3.org/TR/webcodecs/#videoframe-interface) с запасным путём через ImageBitmap. Worker возвращает и фон, и позу одного кадра. За это платим дополнительной передачей изображения. При отдельном живом видео ошибку в один кадр на 30 Гц при движении 600 px/с видно как сдвиг на 20 px. Важность согласованных задержек подтверждает [эксперимент с симуляцией AR](https://www.frontiersin.org/journals/ict/articles/10.3389/fict.2016.00034/full). При прогнозировании нужно целиться во время съёмки показанного фона. Время вызова JS само по себе этого момента не задаёт.
-
-## Удержание и дрожание
-
-На неподвижной ZET USB WEBCAM метка обнаружена во всех 102 кадрах за 10,064 с. При повторном расчёте по измеренным позам RMS межкадрового смещения снизился с 0,199 до 0,126 мм, поворота с 0,0418° до 0,0199°. В отдельной 20-секундной серии движения самая длинная серия подтверждённых поз составила 4,085 с, с прогнозом 4,185 с. Реальная частота оказалась около 10 Гц. [Полный разбор с исходными измерениями, проверкой края кадра, перекрытия и профилем времени](results/holding.md).
-
-## Базовые замеры до добавления фильтра
-
-Десктоп macOS x64, Intel Core i7-12700KF. **Это стендовые измерения.** Реальные камеры iOS и Android, нагрев и полная задержка «движение → экран» пока не проверены.
-
-### Браузер
-
-Headless Chromium 161 с синтетической видеокамерой 640 × 480, 30 Гц, номинальная сторона 96 px. WebGL-робот включён. Для каждого режима брали последние 120 обработанных кадров из зацикленной последовательности, начальные фазы могут отличаться. Все окна дали 120/120 обнаружений. Визуальный размер окна 390 × 844 сам по себе не имитирует мобильное железо. Демо и вёрстка также проверены в десктопном WebKit 27.2.
-
-| Поиск с VideoFrame, масштаб рендера 1× | Детектор p95 | От запроса до ответа p50 | От запроса до ответа p95 |
-|---|---:|---:|---:|
-| Весь кадр 1:1 | 10,8 мс | 8,9 мс | 11,9 мс |
-| Весь кадр ½ | 6,9 мс | 6,0 мс | 8,5 мс |
-| Авто, первый прогон | 2,0 мс | 2,4 мс | 3,4 мс |
-| Авто, повтор | 2,1 мс | 3,1 мс | 4,7 мс |
-
-«Детектор» включает чтение пикселей из 2D Canvas, преобразование в яркость, поиск, декодирование и позу. «До позы» включает также создание кадра, подготовку фона, передачу и планирование. Замер заканчивается до отрисовки полученного ответа. Влияние предыдущих отрисовок на занятость браузера сохраняется.
-
-В двух прогонах «Авто» при масштабе 1× p95 с ImageBitmap составил 3,8 и 3,9 мс. Устойчивого победителя здесь нет. При 2× WebGL обрабатывает вчетверо больше пикселей. В тех тестах p95 с VideoFrame вырос до 18,3 и 18,7 мс, с ImageBitmap получились 3,7 и 4,0 мс. У VideoFrame задержка проявилась внутри Worker вне измеряемого вызова детектора. Конкретную причину нужно проверять трассировкой. В раннем прогоне до разделения этапов был и выброс p95 до 32,3 мс, он не воспроизвёлся стабильно. Выбирать путь по скорости единственного вызова захвата рискованно.
-
-[Прогоны 1×](results/browser.json) · [Прогоны 2×](results/browser-2x.json) · [Ранний прогон с отрисовкой 2×](results/initial-browser.json). Для ручной проверки есть параметры [VideoFrame, 1×](http://127.0.0.1:8079/?capture=video&renderScale=1) и [ImageBitmap, 2×](http://127.0.0.1:8079/?capture=bitmap&renderScale=2). По умолчанию используется VideoFrame при наличии поддержки и масштаб до 1,5×. Сравнивайте при одинаковом масштабе.
-
-### Изолированное ядро и фото
-
-Node.js 26.13.1 выполнял тот же WASM. Время от готового массива яркости до результата с позой включает копирование в память WASM. Для одного режима — три прохода по 120 положительным кадрам после прогрева, порядок режимов меняется. Детекции считаются за один проход. [Генератор](lab/fixtures.js) меняет наклон, масштаб и положение метки, добавляет небольшой смаз, шум и контрастный фон. [Сырые результаты](results/bench.json).
-
-| Сторона | Весь кадр 1:1, p95 | Весь кадр ½, p95 | Авто, p95 | Обнаружения 1:1 / ½ / Авто |
-|---|---:|---:|---:|---:|
-| 32 px | 9,71 мс | 5,61 мс | 1,12 мс | 120 / 114 / 120 |
-| 96 px | 10,70 мс | 5,77 мс | 1,64 мс | 120 / 120 / 120 |
-| 180 px | 10,62 мс | 6,28 мс | 3,35 мс | 120 / 120 / 120 |
-
-При 96 px p95 расстояния обнаруженного угла до соответствующего синтетического угла составил 0,138 px во всех режимах. Это ошибка 2D-локализации на синтетике. На 20 фоновых кадрах срабатываний не было. Выборка слишком мала для оценки редких ошибок. Порог локального контраста 24 подобран на стенде. Проверить риск потерь в полумраке можно сравнением с `node scripts/bench.js 5` на расширенных данных.
-
-На трёх фотографиях NASA Swarmathon сравнили позиции с [регрессионными данными AprilTag 3.4.5](https://github.com/AprilRobotics/apriltag/tree/v3.4.5/test/data). ID должен совпасть, расстояние между центрами до 4 px, каждая запись используется один раз. С уточнением границ при 1:1 совпали **46 из 47**, при ½ — **34 из 47**. При 1:1 без уточнения воспроизведены 47/47. Эталон создан для конфигурации без уточнения. Это проверка совпадений с эталонным детектором на очень маленьких метках, без независимой ручной разметки или оценки 3D-позы. [Результаты](results/photos.json) · [Описание фото и лицензия CC BY-SA 2.0](https://github.com/AprilRobotics/apriltag/blob/v3.4.5/test/data/README.md).
-
-## Что делать следующим
-
-1. **На реальных телефонах измерить геометрию и задержку.** Начать с Safari на iPhone, Chrome на среднем и топовом Android. На одном отпечатке сравнить 32, 64, 96, 180 px, наклоны 0°, 30°, 55°, 70°, смаз, блики, перекрытие рукой, пустой фон. Снять время от первого пригодного кадра до появления, p95 повторного захвата после перекрытия, долю срывов, ложные ID, дрожание неподвижной точки на модели, пропуски и p95 через 10 минут. Для полной задержки снять движущийся отпечаток и экран вместе на внешнюю скоростную камеру.
-2. **Откалибровать камеру.** Без загруженного профиля для живого видео используется приближение `fx = fy = 0.86 × max(width, height)`, центр посередине, дисторсия не учтена. Профиль нужен для конкретной камеры и режима. Матрицу K пересчитывать после масштаба, поворота и обрезки. До калибровки расстояние в метрах ориентировочное. Для следующего замера нужны разные наклоны и положения калибровочной мишени и независимая проверка профиля.
-3. **Сравнить детекторы на одних записях.** Главный кандидат — [ArUco Nano, SoftwareX 2026](https://www.sciencedirect.com/science/article/pii/S2352711026001822), с прямым чтением кода и специализированным поиском контуров. Опубликованное ускорение относится к сравнению с OpenCV. Отдельно измерить WASM, используя тот же словарь и модуль позы. [AR.js](https://github.com/AR-js-org/AR.js/blob/master/three.js/src/threex/arjs-context.js) полезен для старой печати с матричными кодами ARToolKit. Для него нужны отдельные мишени одинакового физического размера.
-4. **Улучшить точность по содержимому кода.** После декодирования известны внутренние чёрно-белые переходы. Спроецировать их на кадр, снимать профиль яркости вдоль нормали, отсекать слабые и выбивающиеся переходы, уточнять позу несколькими итерациями. Проверять по ошибке контрольной точки над бумагой и дрожанию в покое. Основа идеи — [Zhang et al., Pattern Recognition, ноябрь 2026](https://www.sciencedirect.com/science/article/pii/S0031320326006485). При частых перекрытиях раньше этого попробовать [2–4 разнесённых ID с общей оценкой позы](https://docs.opencv.org/4.13.0/db/da9/tutorial_aruco_board_detection.html).
-5. **Проверять WebGPU и ML по измеренному ограничению.** Если узкое место — полный поиск на большом кадре, попробовать в WebGPU яркость, локальный порог и отбор кандидатов, с возвратом компактного результата. Измерять вместе с Three.js, чтением результата и нагревом. Поддержку адаптера проверять на устройстве. [Safari 26](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/#webgpu) · [Chrome 146](https://developer.chrome.com/blog/new-in-webgpu-146). При устойчивых провалах на смазе и перекрытии обучить лёгкий поиск области или углов на синтетике и реальных ошибках. Вызывать при потере и проверять код и геометрию классическим методом. [PACMAN, 2026](https://github.com/twpark97/PACMAN) показывает подход для частично скрытых меток со специальным рисунком и TensorRT. Его производительность на мобильном WebGPU здесь неизвестна.
-
-## Код и воспроизведение
-
-- [Вход с камеры](lab/main.js) → [Worker](lab/worker.js) → [поиск и выбор позы](lab/tracker.js) → [C-обёртка](src/bridge.c) → [адаптивный фильтр](lab/continuity.js) → [Three.js](lab/overlay.js). Модель задаётся в единицах ширины метки. Преобразование осей камеры и модели учтено с двух сторон. При смене физического размера синхронизируйте `size` трекера, масштаб в overlay и поле экспорта.
-- `npm test` проверяет глубину, репроекцию, смену области, резкий скачок, исчезновение, другой ID, эквивалентность RGB и яркости, профили камеры, длительность серий, сглаживание и прогноз. Для проверки удержания доступны также `npm run test:field`, `npm run test:stress` и [тесты в Chromium](results/holding.md#повторение-тестов). `npm run --silent bench` печатает JSON.
-- `npm run --silent test:photos` использует системный C-компилятор и JPEG-декодер из исходников AprilTag. [Скрипт подготовки](scripts/source.sh) при необходимости загружает версию 3.4.5 с проверкой SHA-256 в `.work`.
-- Для сборки ядра использован Emscripten 7.0.5 с [SIMD](https://emscripten.org/docs/porting/simd.html). В активном окружении emsdk выполните `npm run build:wasm`. Бинарник занимает 155 405 байт до сжатия. Отдельного сравнения SIMD и скалярной сборки не выполнялось. `sh scripts/three.sh` пересобирает модуль Three.js 0.188.0. `node scripts/marker.js` обновляет SVG. Лицензии [AprilTag](lab/vendor/apriltag-LICENSE.txt) и [Three.js](lab/vendor/three-LICENSE.txt) входят в поставку.
-- Для [проверки через виртуальную камеру](scripts/browser.js) запустите `npm start` и во втором терминале выполните команды ниже. Браузерный сценарий создаёт временную последовательность Y4M и удаляет её после выполнения.
-
-```sh
-npm install --prefix .work --no-save playwright@1.66.1
-export PLAYWRIGHT_BROWSERS_PATH="$PWD/.work/browsers"
-.work/node_modules/.bin/playwright install chromium --only-shell
-node scripts/browser.js
-node scripts/browser.js --2x
-```
+Built with [AprilTag](https://github.com/AprilRobotics/apriltag), [Three.js](https://github.com/mrdoob/three.js), [Lucide](https://lucide.dev/) and [Onest](lab/studio/onest-license.txt). Vendor notices are included under [lab/vendor](lab/vendor) and [lab/studio](lab/studio).
