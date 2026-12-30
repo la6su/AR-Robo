@@ -1,0 +1,42 @@
+name: Republish AR demo
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: republish-ar-demo
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Fetch the prebuilt public site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          persist-credentials: false
+      - name: Verify the static files
+        shell: bash
+        run: |
+          set -eu
+          for file in index.html worker.js tracker.html vendor/detector.wasm studio/demo.js studio/index.html studio/app.js; do
+            test -s "$file"
+          done
+          test -z "$(find . -name '.env*' -print -quit)"
+      - name: Package the static site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
